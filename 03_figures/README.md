@@ -37,6 +37,7 @@ Scripts that draw the figures and tables of the paper. Most `.R` scripts compute
 | `Figure6.R` | Figure 6: Q_c heatmap of the 152 units with ≥ 5 genes across 106 datasets, dataset clades and unit regions, violin and raincloud panels |
 | `branch_subregion_blocks.py` | Statistics of the dataset-branch × subregion blocks of the heatmap |
 | `block_four_step_check.py` | Checks of these blocks against expression level, growth medium and other dataset features |
+| `clade_subregion_tests.py` | Regulator enrichment of the ten subregions (Table S8) and enrichment of design features in clades and branches |
 | `density_QSR/` | Blocks for modularity, within-unit edge density, between-unit edge ratio and same-subregion link density, with robustness and specificity controls |
 
 ### `FigureS9_TableS7/` — edge types by clade

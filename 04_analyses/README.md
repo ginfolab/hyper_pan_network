@@ -39,3 +39,4 @@ Each script states its inputs and usage in its header.
 | `dataset_lab.csv` | Laboratory assigned to each dataset (60 laboratories) |
 | `time_pair_support.py` | Runtime and memory of building the U ≥ 15 core network from the AP clusters |
 | `time_eclat_ap.R` | Runtime of the Eclat itemset mining and of AP clustering on example datasets |
+| `ap_runtime_six_datasets.csv`, `eclat_runtime.csv` | Measured runtimes and memory (Table S9) |

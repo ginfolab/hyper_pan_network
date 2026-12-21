@@ -1,0 +1,5 @@
+step,elapsed_s,peak_Rmem_MB,result
+read transactions,0.45,222.2,
+eclat pairs (maxlen 2) U>=15,10.661,189.2,9764 pairs
+eclat maximal itemsets U>=15,257.105,186.1,37802 maximal itemsets
+eclat closed itemsets U>=15 (with tidLists),3888.95,371,178103 closed itemsets
