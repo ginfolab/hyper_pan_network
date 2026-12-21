@@ -1,0 +1,41 @@
+# Benchmarks and robustness analyses (`04_analyses`)
+
+Each script states its inputs and usage in its header.
+
+## `operon_complex_benchmarks/`
+
+| Script | Analysis |
+|---|---|
+| `operon_aware_benchmark.R`, `operon_aware_benchmark_plot.py` | Units compared with RegulonDB operons, RC_strict, RC_extended and regulons, against random gene sets and genome-order baselines |
+| `complex_benchmark.R`, `complex_benchmark_plot.py` | Units compared with *E. coli* protein complexes (Complex Portal) |
+| `strand_blocks.R` | Strand-aware genome-order baselines (blocks of adjacent genes), sourced by the two benchmarks |
+| `unit_locus_span.R` | Number of genome loci spanned by each unit |
+| `AP_coclustering_equivalence_check.R` | Compares the hyperedge support U with a plain count of AP co-clustering per gene pair |
+
+## `U_threshold_sensitivity/`
+
+| Script | Analysis |
+|---|---|
+| `U_module_stability.R` | Rebuilds the core network at U ≥ 12, 15 and 18 and compares its Louvain modules |
+| `groups_clades/make_module_maps.R` | Gene → module maps of the networks at U ≥ 12, 15, 18 |
+| `groups_clades/run_U.sh` | Runs the unit and group pipeline (copies of `02_units_groups_Figure5` steps 10–16) at a given U |
+| `groups_clades/Usens_clades.R` | Rebuilds the Figure 6 dataset clades from a given unit table |
+| `groups_clades/compare_U.py` | Compares units, groups and clades at U ≥ 12 / 15 / 18 with those at U ≥ 15 |
+
+`run_U.sh` needs `pyfim`; set `PYFIM_DIR` if it is not on the Python path.
+
+## `dataset_covariates/`
+
+| Script | Analysis |
+|---|---|
+| `dataset_covariates.py` | Technical and design covariates (sample count, strain, mapping rate, sequencing depth, experimental design) against the Figure 6 clades and modularity |
+| `TableS6.py` | Table S6: Q_c of each unit in each dataset, with clade and region |
+
+## `laboratory_sensitivity_and_runtime/`
+
+| Script | Analysis |
+|---|---|
+| `lab_collapsed_support.py` | Support counted by laboratory instead of dataset, the core network without the largest laboratory, and random removal of the same number of datasets |
+| `dataset_lab.csv` | Laboratory assigned to each dataset (60 laboratories) |
+| `time_pair_support.py` | Runtime and memory of building the U ≥ 15 core network from the AP clusters |
+| `time_eclat_ap.R` | Runtime of the Eclat itemset mining and of AP clustering on example datasets |
