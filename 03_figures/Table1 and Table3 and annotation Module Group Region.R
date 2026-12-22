@@ -377,7 +377,7 @@ MBGD_anno <- read.table("/Users/jiangzhenbo/Desktop/Rwork/test/New_Escherichia_c
 Ec_anno <- read.table("/Users/jiangzhenbo/Desktop/Rwork/test/New_Escherichia_coli/Ec_gene_anno.txt", header = T, sep = "\t", quote = "", fill = TRUE)
 Gene_Module <- readRDS("/Users/jiangzhenbo/Desktop/Rwork/test/New_Escherichia_coli/Gephi/Escherichia_coli_single_network_node_U15Gephi.RDS") %>%
   dplyr::select(Gene = id, Module = Step_1)
-Module_Group <- read.table('/Users/jiangzhenbo/Desktop/Rwork/test/New_Escherichia_coli/Gephi/Cyto/Module(Cyto)_relation_node(最新).txt', header = TRUE, sep = "\t", check.names = FALSE, quote = "") %>%  dplyr::select(Module = Node, Group )
+Module_Group <- read.table('/Users/jiangzhenbo/Desktop/Rwork/test/New_Escherichia_coli/Gephi/Cyto/Module(Cyto)_relation_node(without labels).txt', header = TRUE, sep = "\t", check.names = FALSE, quote = "") %>%  dplyr::select(Module = Node, Group )
 Module_region <- readRDS("/Users/jiangzhenbo/Desktop/Rwork/test/New_Escherichia_coli/Module_region.rds")  %>% dplyr::select(Module = Module_Name , Region) %>% distinct()
 
 
@@ -445,7 +445,7 @@ Module_summarize <- top_candidates %>%
   select(Module, Region, anno_short, Function_color = color_name)
 
 # read first
-Cyto_node <- read.table("/Users/jiangzhenbo/Desktop/Rwork/test/New_Escherichia_coli/Gephi/Cyto/Module(Cyto)_relation_node(最新).txt", 
+Cyto_node <- read.table("/Users/jiangzhenbo/Desktop/Rwork/test/New_Escherichia_coli/Gephi/Cyto/Module(Cyto)_relation_node(without labels).txt", 
                               header = TRUE, 
                               sep = "\t", 
                               check.names = FALSE,
@@ -479,7 +479,7 @@ Cyto_node_final <- Cyto_node %>%
     anno_short = if_else(is.na(anno_short), Node_Id, anno_short)
   )  
 
-write.table(Cyto_node_final,'/Users/jiangzhenbo/Desktop/Rwork/test/New_Escherichia_coli/Gephi/Cyto/Module(Cyto)_relation_node(最新修改label和颜色).txt', sep = "\t", row.names = F, quote = F)  
+write.table(Cyto_node_final,'/Users/jiangzhenbo/Desktop/Rwork/test/New_Escherichia_coli/Gephi/Cyto/Module(Cyto)_relation_node.txt', sep = "\t", row.names = F, quote = F)  
   
 
 

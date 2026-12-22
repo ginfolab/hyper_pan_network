@@ -13,7 +13,7 @@ base_path <- "/Users/jiangzhenbo/Desktop/Rwork/test/New_Escherichia_coli"
 # 2. Prepare the reference (operons only)
 # ==============================================================================
 # read the database
-Function_term_table_raw <- readRDS(file.path(base_path, "RegulonDB/最新的RegulonDB基因注释.RDS"))
+Function_term_table_raw <- readRDS(file.path(base_path, "RegulonDB/The latest annotation of RegulonDB genes.RDS"))
 
 # [key change]: keep operons only
 Operon_table <- Function_term_table_raw %>%

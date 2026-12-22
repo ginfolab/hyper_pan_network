@@ -13,7 +13,7 @@ CG <- Sys.getenv("CPX_GENES", paste0(B, "Complex_benchmark/complex_core_genes.cs
 A <- as.data.table(readRDS(paste0(B, "Module_Gene_Region_Annotation.RDS"))); k12set <- unique(A[!is.na(B_name) & B_name != "", Ec_clustid])
 U <- fread(UNITS); ul <- U[, .(gene = unlist(strsplit(genes, ";"))), by = .(id = unit)]
 go <- fread(paste0(B, "K12_genome_order.txt"))$Ec_clustid; pos <- data.table(gene = go, idx = seq_along(go))[!duplicated(gene)]
-R <- as.data.table(readRDS(paste0(B, "RegulonDB/最新的RegulonDB基因注释.RDS")))[, .(Function_term, Term_clustid, Term_size, Type)]
+R <- as.data.table(readRDS(paste0(B, "RegulonDB/The latest annotation of RegulonDB genes.RDS")))[, .(Function_term, Term_clustid, Term_size, Type)]
 R[, Type := fcase(Type == "RC_only", "RC_strict", Type == "RC_muti", "RC_extended", default = Type)]
 tl <- unique(R[, .(gene = trimws(unlist(strsplit(Term_clustid, ",")))), by = .(Function_term, Type, Term_size)])
 if (file.exists(CG)) { cg <- fread(CG); cg[, Term_size := .N, by = term]

@@ -18,7 +18,7 @@
 # Inputs : Ec_gene2go, Ec_go2term (Annotation/), category_color_clean.txt (Gephi/Cyto/), MBGD_anno.txt;
 #          <OUT>/work/module_gene_region_anno.csv (30_), <OUT>/work/fig5_nodes_layout.txt (32_),
 #          <OUT>/units_hyper.csv, <OUT>/groups_hyper_c8_u9_g4.csv, <OUT>/Fig5_new_edges.txt;
-#          Module(Cyto)_relation_node(最新修改label和颜色).txt (only for the check on the original 617 modules)
+#          Module(Cyto)_relation_node.txt (only for the check on the original 617 modules)
 # Outputs: <OUT>/Fig5_new_nodes.txt (302 x 33), <OUT>/Fig5_group_COG_annotation.csv (65 groups),
 #          <OUT>/Fig5_COG_original80.png, <OUT>/Fig5_COG_threshold60.png
 #          printed check: original 617 modules, B 80% vs the colours of the authors' node file, and 80% -> 60% counts
@@ -35,7 +35,7 @@ from matplotlib.lines import Line2D
 D = "/Users/jiangzhenbo/Desktop/Rwork/test/New_Escherichia_coli"
 G2GO, GO2T = f"{D}/Annotation/Ec_gene2go", f"{D}/Annotation/Ec_go2term"
 COLTAB, MBGD = f"{D}/Gephi/Cyto/category_color_clean.txt", f"{D}/MBGD_anno.txt"
-NODE_FILE = f"{D}/Gephi/Cyto/Module(Cyto)_relation_node(最新修改label和颜色).txt"   # original Figure 5 colours (check only)
+NODE_FILE = f"{D}/Gephi/Cyto/Module(Cyto)_relation_node.txt"   # original Figure 5 colours (check only)
 OUT = os.environ.get("FIG56_OUT", "/Users/jiangzhenbo/Desktop/Rwork/test/Fig5_Fig6_output")
 for f in [G2GO, GO2T, COLTAB, MBGD, NODE_FILE, f"{OUT}/work/module_gene_region_anno.csv", f"{OUT}/work/fig5_nodes_layout.txt",
           f"{OUT}/units_hyper.csv", f"{OUT}/groups_hyper_c8_u9_g4.csv", f"{OUT}/Fig5_new_edges.txt"]:

@@ -92,7 +92,7 @@ final_table2 <- dataset_clade_info %>%
   )
 
 # 4. Write the final table
-output_path <- "/Users/jiangzhenbo/Desktop/Rwork/test/New_Escherichia_coli/paper图片/Table2_GSE_info_sorted_NAR_Ready.xlsx"
+output_path <- "/Users/jiangzhenbo/Desktop/Rwork/test/New_Escherichia_coli/paper_figures/Table2_GSE_info_sorted_NAR_Ready.xlsx"
 write_xlsx(final_table2, path = output_path)
 
 message(">>> Table 2 in NAR format generated. Path: ", output_path)

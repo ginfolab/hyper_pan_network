@@ -13,7 +13,7 @@ library(tidyverse)
 Module_relation_node1 <- readRDS("/Users/jiangzhenbo/Desktop/Rwork/test/New_Escherichia_coli/Gephi/Module_relation_node1.RDS")  # %>% # unused S3 modules are already removed, but modules that are regulons must also be removed 
  filter(Module_type %in% c("S1", "S3"))  #remove regulon modules
 Module_num   <- nrow(Module_relation_node1)
-Function_term_table <- readRDS("/Users/jiangzhenbo/Desktop/Rwork/test/New_Escherichia_coli/RegulonDB/最新的RegulonDB基因注释.RDS")
+Function_term_table <- readRDS("/Users/jiangzhenbo/Desktop/Rwork/test/New_Escherichia_coli/RegulonDB/The latest annotation of RegulonDB genes.RDS")
 #assign each Function_term_num dynamically 
 Function_term_num_df <- as.data.frame(table(Function_term_table$Type)) %>%
   rename(Function_term = Var1,
@@ -174,7 +174,7 @@ Module_data <- readRDS("/Users/jiangzhenbo/Desktop/Rwork/test/New_Escherichia_co
   select(Id,  Module_size) %>%
   mutate(Type = "Module") 
 
-RegulonDB_data <- readRDS("/Users/jiangzhenbo/Desktop/Rwork/test/New_Escherichia_coli/RegulonDB/最新的RegulonDB基因注释.RDS") %>%
+RegulonDB_data <- readRDS("/Users/jiangzhenbo/Desktop/Rwork/test/New_Escherichia_coli/RegulonDB/The latest annotation of RegulonDB genes.RDS") %>%
   select("Function_term","Term_size", "Type")%>%
   rename(Id = Function_term, Module_size = Term_size) 
 Module_RegulonDB_data <- rbind(Module_data,RegulonDB_data) 
@@ -400,7 +400,7 @@ library(dplyr)
 library(tidyr)
 library(purrr)
 library(stringr)
-RegulonDB_file <- readRDS("/Users/jiangzhenbo/Desktop/Rwork/test/New_Escherichia_coli/RegulonDB/最新的RegulonDB基因注释.RDS")
+RegulonDB_file <- readRDS("/Users/jiangzhenbo/Desktop/Rwork/test/New_Escherichia_coli/RegulonDB/The latest annotation of RegulonDB genes.RDS")
 Operon_file <- RegulonDB_file %>%   filter(Type == "Operon") %>% select(-Type) %>%  rename( Operon = Function_term,  Operon_size = Term_size,   Operon_clustid = Term_clustid)
 RCmuti_file <- RegulonDB_file %>% filter(Type == "RC_muti")%>%  select(-Type) %>%  rename( RCmuti =  Function_term,  RCmuti_size = Term_size,   RCmuti_clustid = Term_clustid)
 Regulon_file <- RegulonDB_file %>%   filter(Type == "Regulon")%>% select(-Type) %>% rename(Regulon = Function_term,  Regulon_size = Term_size,  Regulon_clustid = Term_clustid)
@@ -617,7 +617,7 @@ mapping_F <- Module2Function_candidate %>%
 
 #node file: add a flag for pseudo nodes
 level_order <- c("all","Operon", "RConly", "RCmuti", "Regulon")
-RegulonDB_file <- readRDS("/Users/jiangzhenbo/Desktop/Rwork/test/New_Escherichia_coli/RegulonDB/最新的RegulonDB基因注释.RDS")
+RegulonDB_file <- readRDS("/Users/jiangzhenbo/Desktop/Rwork/test/New_Escherichia_coli/RegulonDB/The latest annotation of RegulonDB genes.RDS")
 nodes <- candidate_map %>%
   pivot_longer(cols = c(Operon, RConly, RCmuti, Regulon), 
                names_to = "Type", 

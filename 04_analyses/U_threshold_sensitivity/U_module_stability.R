@@ -1,6 +1,6 @@
 # sensitivity of the core-network modules to the U threshold.
 # Rebuilds the gene-pair core network at U >= 12, 15, 18 (same table and Louvain settings as
-# "2.E.coli 的超边用单边网络进行可视化网络 for gephi" lines 49-206: weight U^2, resolution 1),
+# "E. coli hyperedges as a pairwise network for Gephi" lines 49-206: weight U^2, resolution 1),
 # takes Louvain level 1 (= the published module level S1), 20 seeds per threshold, and compares with
 # the published 617 modules (Gephi/Gephi_cluster_info.RDS, level 1).
 # Usage: Rscript U_module_stability.R <New_Escherichia_coli folder> [output folder]

@@ -6,7 +6,7 @@ rds_dir <- "/Users/jiangzhenbo/Desktop/Rwork/test/New_Escherichia_coli/PCC/"
 rds_path <- paste0(rds_dir, "Community_Performance_", suffix, ".RDS")
 
 
-Module_size <- read.table('/Users/jiangzhenbo/Desktop/Rwork/test/New_Escherichia_coli/Gephi/Cyto/Module(Cyto)_relation_node(最新修改label和颜色).txt', 
+Module_size <- read.table('/Users/jiangzhenbo/Desktop/Rwork/test/New_Escherichia_coli/Gephi/Cyto/Module(Cyto)_relation_node.txt', 
                           header = TRUE, 
                           sep = "\t", 
                           quote = "", 
@@ -186,7 +186,7 @@ rds_dir <- "/Users/jiangzhenbo/Desktop/Rwork/test/New_Escherichia_coli/PCC/"
 rds_path <- paste0(rds_dir, "Community_Performance_", suffix, ".RDS")
 
 # 2. Read module sizes
-Module_size <- read.table('/Users/jiangzhenbo/Desktop/Rwork/test/New_Escherichia_coli/Gephi/Cyto/Module(Cyto)_relation_node(最新修改label和颜色).txt', 
+Module_size <- read.table('/Users/jiangzhenbo/Desktop/Rwork/test/New_Escherichia_coli/Gephi/Cyto/Module(Cyto)_relation_node.txt', 
                           header = TRUE, 
                           sep = "\t", 
                           quote = "", 

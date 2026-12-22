@@ -18,7 +18,7 @@ Core_gene_module <- readRDS("/Users/jiangzhenbo/Desktop/Rwork/test/New_Escherich
   group_by(Module) %>%
   summarize(Ec_id = paste(Ec_id, collapse = ",")) 
 
-Core_gene_other_info <- read.table('/Users/jiangzhenbo/Desktop/Rwork/test/New_Escherichia_coli/Gephi/Cyto/Module(Cyto)_relation_node(最新).txt',header = T,sep = "\t") %>%
+Core_gene_other_info <- read.table('/Users/jiangzhenbo/Desktop/Rwork/test/New_Escherichia_coli/Gephi/Cyto/Module(Cyto)_relation_node(without labels).txt',header = T,sep = "\t") %>%
   select(Module = Node, Size, Group) %>%
   mutate(Module = str_replace_all(Module, "S1_M", "Module_")) 
 Core_network_node_table <- Core_gene_module %>% left_join(Core_gene_other_info, by = "Module")
@@ -546,7 +546,7 @@ p <-ggraph(Layout_Data) +
 
 p
 
-ggsave(filename = "前十个模块的operon信息和regulon调控信息.pdf", plot = p, width = 12, height = 10, device = "pdf")
+ggsave(filename = "Operons and regulators of the ten largest modules.pdf", plot = p, width = 12, height = 10, device = "pdf")
 
 
 

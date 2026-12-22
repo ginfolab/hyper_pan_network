@@ -1,18 +1,18 @@
 # Figure4_mapping.R - map old modules (617), units (666) and groups (65)
 # to RegulonDB with the Figure 4 method, unchanged.
-# Method = the earlier script "最新Figure S7 双环饼图统计模块和regulonDB之间的关系.R":
+# Method = the earlier script "double-ring pie charts of the modules and RegulonDB (script for the submitted Figure 4).R":
 #   overlap = shared genes; Precision = overlap / (K-12 genes of the entity, i.e. genes with a B number,
 #   = Size_only_K12); Recall = overlap / Term_size; F = 2PR/(P+R); Perfect_F_Cut 0.8; minOverlapSize 1.
 #   A (entity view): best term per entity, ordered by state (Perfect > Subset > Contains > Partial), then F,
 #     then type priority Operon > RC_strict > RC_extended > Regulon.  B/C: best entity per operon / regulon.
 # The original script read a precomputed table (Gephi/Module2Function(Remove_noK12).RDS). Here the same
 # numbers are computed from gene sets; for the 617 modules this reproduces every count of Figure 4.
-# Inputs (~/Desktop/Rwork/test/New_Escherichia_coli/): RegulonDB/最新的RegulonDB基因注释.RDS,
+# Inputs (~/Desktop/Rwork/test/New_Escherichia_coli/): RegulonDB/The latest annotation of RegulonDB genes.RDS,
 #   Module_Gene_Region_Annotation.RDS (B_name -> K-12 flag), Gephi/Module_relation_node1.RDS (S1 modules),
 #   grp2_units_hyper.csv and group2_byNumber_hyper_c8_u9_g4.csv (outputs of 02_units_groups_Figure5).
 suppressMessages({library(dplyr); library(tidyr); library(data.table)})
 base_dir <- Sys.getenv("BASE", "/Users/jiangzhenbo/Desktop/Rwork/test/New_Escherichia_coli"); S <- Sys.getenv("SCHEME2", ".")
-A <- readRDS(file.path(base_dir, "RegulonDB/最新的RegulonDB基因注释.RDS")) %>% as.data.frame()
+A <- readRDS(file.path(base_dir, "RegulonDB/The latest annotation of RegulonDB genes.RDS")) %>% as.data.frame()
 G <- readRDS(file.path(base_dir, "Module_Gene_Region_Annotation.RDS")) %>% as.data.frame()
 mods <- readRDS(file.path(base_dir, "Gephi/Module_relation_node1.RDS")) %>% filter(Module_type == "S1") %>% as.data.frame()
 u <- fread(file.path(S, "grp2_units_hyper.csv")); g2 <- fread(file.path(S, "group2_byNumber_hyper_c8_u9_g4.csv"))

@@ -225,7 +225,7 @@ test1 <- Function_term_table %>% mutate(lable = str_replace_all(Term_clustid,"Ec
   select(-Type_priority,-Term_clustid,-lable)  %>%
   rename(Term_clustid =   label_sorted)
 
-saveRDS(test, "/Users/jiangzhenbo/Desktop/Rwork/test/New_Escherichia_coli/RegulonDB/最新的RegulonDB基因注释(dupli).RDS")
+saveRDS(test, "/Users/jiangzhenbo/Desktop/Rwork/test/New_Escherichia_coli/RegulonDB/The latest annotation of RegulonDB genes (with duplicates).RDS")
 ################2. Then build the latest RC table ################
 
 
@@ -235,7 +235,7 @@ library(data.table)
 library(stringr)
 library(dplyr)
 # read and process Function_term_table
-Function_term_table <-  as.data.table(readRDS("/Users/jiangzhenbo/Desktop/Rwork/test/New_Escherichia_coli/RegulonDB/最新的RegulonDB基因注释(dupli).RDS")) %>% select(Function_term, Term_clustid,Term_size, Type)
+Function_term_table <-  as.data.table(readRDS("/Users/jiangzhenbo/Desktop/Rwork/test/New_Escherichia_coli/RegulonDB/The latest annotation of RegulonDB genes (with duplicates).RDS")) %>% select(Function_term, Term_clustid,Term_size, Type)
 Function_term_table[, Term_clustid := str_split(as.character(Term_clustid), ",\\s*")]
 
 # expand Function_term_table: one gene per row
@@ -366,7 +366,7 @@ Function_term_table_final <- Function_term_table_final_closed %>%
 Function_term_table_final <- Function_term_table_final %>%
   mutate(Term_clustid = sapply(Term_clustid, function(x) paste(x, collapse = ", ")))
 
-saveRDS(Function_term_table_final, "/Users/jiangzhenbo/Desktop/Rwork/test/New_Escherichia_coli/RegulonDB/最新的RegulonDB基因注释(dupli).RDS")
+saveRDS(Function_term_table_final, "/Users/jiangzhenbo/Desktop/Rwork/test/New_Escherichia_coli/RegulonDB/The latest annotation of RegulonDB genes (with duplicates).RDS")
 
 
 

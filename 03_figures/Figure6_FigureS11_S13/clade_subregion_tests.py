@@ -1,8 +1,8 @@
 """Tests behind the clade and subregion descriptions of Figure 6 (Supp. Tables S1 and S8).
 
 Usage: python clade_subregion_tests.py <New_Escherichia_coli folder> <regdb.csv> [output folder]
-  regdb.csv = RegulonDB/最新的RegulonDB基因注释.RDS exported to CSV in R:
-      x <- readRDS(".../最新的RegulonDB基因注释.RDS"); write.csv(x[, !sapply(x, is.list)], "regdb.csv", row.names = FALSE)
+  regdb.csv = RegulonDB/The latest annotation of RegulonDB genes.RDS exported to CSV in R:
+      x <- readRDS(".../The latest annotation of RegulonDB genes.RDS"); write.csv(x[, !sapply(x, is.list)], "regdb.csv", row.names = FALSE)
 
 Writes:
   Subregion_regulon_enrichment.csv     one-sided Fisher test of each RegulonDB regulon in each subregion

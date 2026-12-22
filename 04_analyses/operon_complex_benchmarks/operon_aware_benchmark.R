@@ -12,7 +12,7 @@ UNITS <- Sys.getenv("UNITS", paste0(B, "FigureS9B_scheme2/inputs/units_666_genes
 A <- as.data.table(readRDS(paste0(B, "Module_Gene_Region_Annotation.RDS")))
 k12set <- unique(A[!is.na(B_name) & B_name != "", Ec_clustid])            # precision counts K-12 genes only, as in Figure 4
 U <- fread(UNITS); ul <- U[, .(gene = unlist(strsplit(genes, ";"))), by = unit]
-R <- as.data.table(readRDS(paste0(B, "RegulonDB/最新的RegulonDB基因注释.RDS")))[, .(Function_term, Term_clustid, Term_size, Type)]
+R <- as.data.table(readRDS(paste0(B, "RegulonDB/The latest annotation of RegulonDB genes.RDS")))[, .(Function_term, Term_clustid, Term_size, Type)]
 R[, Type := fcase(Type == "RC_only", "RC_strict", Type == "RC_muti", "RC_extended", default = Type)]
 tl <- R[, .(gene = trimws(unlist(strsplit(Term_clustid, ",")))), by = .(Function_term, Type, Term_size)]
 

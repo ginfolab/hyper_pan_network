@@ -4,6 +4,10 @@ Scripts that draw the figures and tables of the paper. Most `.R` scripts compute
 
 ## Folders
 
+### `Figure1/`
+
+`Figure1_redraw.py` draws Figure 1. Every U value of panel A is counted from the toy example in the script. The network drawings of panel B come from BioRender artwork (`Figure1B_original_artwork.png`), which is not included because it is not covered by the MIT license.
+
 ### `Figure2_FigureS2_S3/` — network types across the support threshold U
 
 | Script | Output |
@@ -40,6 +44,21 @@ Scripts that draw the figures and tables of the paper. Most `.R` scripts compute
 | `clade_subregion_tests.py` | Regulator enrichment of the ten subregions (Table S8) and enrichment of design features in clades and branches |
 | `density_QSR/` | Blocks for modularity, within-unit edge density, between-unit edge ratio and same-subregion link density, with robustness and specificity controls |
 
+### `FigureS7/`
+
+`FigureS7.py` draws Figure S7: the regulons most enriched in each subregion of Figure 6 and its KEGG functions (Sankey diagram). Input: Additional file 2 (Table S2).
+
+### `FigureS8/`
+
+`FigureS8.py` draws Figure S8: within-unit density of the 152 units in the 106 datasets, in the order, clades and subregions of Figure 6. It reads the output of `FigureS9_TableS7/FigureS9B_edge_counts.R` and of `Figure6.R`; the arguments are listed in its header.
+
+### `TableS2_S3_S5/` — regions of Figure 6 in the supplementary tables
+
+| Script | Output |
+|---|---|
+| `region_enrichment.R` | Enrichment of the ten subregions (region rows of Tables S2 and S3) |
+| `update_tables_fig6_regions.py` | Tables S2, S3 and S5 with the Figure 6 regions and the new region rows |
+
 ### `FigureS9_TableS7/` — edge types by clade
 
 | Script | Output |
@@ -56,9 +75,6 @@ Scripts that draw the figures and tables of the paper. Most `.R` scripts compute
 | Script | Output |
 |---|---|
 | `Figure S1.R` | Figure S1 |
-| `Figure S8. Transcriptional status of the E. coli functional architecture across network clades.R` | Figure S8 |
-| `S11. Combined density of heat maps and stacked charts with accompanying diagrams.R` | Module density heatmap with distribution plots |
-| `The latest Figure S9, the Sankey diagram, illustrates the relationship between subregions, regulons and KEGG.R` | Sankey diagram of subregions, regulons and KEGG modules |
 | `The U distribution of the module.R` | Distribution of U within modules |
 | `Table1 and Table3 and annotation Module Group Region.R` | Tables 1 and 3; module, group and region annotation |
 | `Table 2 Processing of the latest GSE sort file.R` | Table 2 |

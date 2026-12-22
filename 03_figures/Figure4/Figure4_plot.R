@@ -32,7 +32,7 @@ Module2Function <- data.table::fread(file.path(in_dir, "Fig4_pairs_Unit_666.csv"
 Module_info <- data.table::fread(file.path(in_dir, "ids_Unit_666.csv")) %>% select(Id)
 
 # 3. Background sets of all operons and regulons
-All_Annotations <- readRDS(file.path(base_dir, "RegulonDB/最新的RegulonDB基因注释.RDS"))
+All_Annotations <- readRDS(file.path(base_dir, "RegulonDB/The latest annotation of RegulonDB genes.RDS"))
 
 # ==============================================================================
 # Part 1: module view (formerly Figure S7)

@@ -29,6 +29,8 @@ Set the output folder with `FIG56_OUT` and the interpreters with `RS` and `PY`; 
 | `34_fig5_xgmml.py` | Cytoscape XGMML file (`File > Import > Network from File`) |
 | `35_fig5_preview.py` | PNG preview of the network |
 | `36_fig5_build_cytoscape.R` | Optional: builds the network in a running Cytoscape session through RCy3 |
+| `Figure5_from_cys.py` | **Final Figure 5 (A–C)**, drawn from the Cytoscape session `06_Cyto/Figure5_new_Fig6regions.cys` |
+| `update_cys_fig6_regions.py` | Writes the Figure 6 regions and the styles of panels B and C into the Cytoscape session |
 | `GO_enrichment_propagated.R` | GO enrichment of modules, submodules, groups and subregions (Table S2) |
 | `add_GO_to_tables.py` | Adds the GO results to Tables S2 and S3 |
 

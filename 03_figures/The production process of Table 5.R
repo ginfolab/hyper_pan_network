@@ -38,7 +38,7 @@ for (col_name in target_cols) {
 library(writexl)
 
 # keep the .xlsx extension
-output_filename <- "/Users/jiangzhenbo/Desktop/Rwork/test/New_Escherichia_coli/paper图片/Table5 Genomic_Network_Positions_and_Annotations.xlsx"
+output_filename <- "/Users/jiangzhenbo/Desktop/Rwork/test/New_Escherichia_coli/paper_figures/Table5 Genomic_Network_Positions_and_Annotations.xlsx"
 output_path <- file.path(output_filename)
 
 # use write_xlsx to export a real Excel file

@@ -15,10 +15,10 @@ Code and data for a hypergraph-based pan-network of 106 *E. coli* RNA-seq datase
 |---|---|---|
 | [`01_pipeline/`](./01_pipeline) | Pan-genome index, SRA download and Salmon quantification, TPM integration, correlation, AP clustering, itemset mining, core network, RegulonDB benchmarks | Core network, Tables 1–3 inputs |
 | [`02_units_groups_Figure5/`](./02_units_groups_Figure5) | Submodules, the 666-unit table and the 65 groups; Figure 5 network (edges, layout, COG colours, Cytoscape file); GO enrichment of the tables | Figure 5, Tables S2, S3 |
-| [`03_figures/`](./03_figures) | Scripts that draw the figures and tables | Figures 2, 4, 6 and supplementary figures; Tables 1–3, 5, S7 |
+| [`03_figures/`](./03_figures) | Scripts that draw the figures and tables | Figures 1, 2, 4, 6 and supplementary figures; Tables 1–3, 5, S2, S3, S5, S7 |
 | [`04_analyses/`](./04_analyses) | Benchmarks and robustness analyses | Operon and protein-complex benchmarks, U-threshold sensitivity, dataset covariates (Table S6), laboratory sensitivity and runtime |
 | [`05_data/`](./05_data) | AP clustering of all datasets, RegulonDB annotation, gene list | Inputs |
-| [`06_Cyto/`](./06_Cyto) | Module node and edge tables for Cytoscape | Network views |
+| [`06_Cyto/`](./06_Cyto) | Module node and edge tables for Cytoscape; Cytoscape session of Figure 5 | Network views |
 | [`07_Annotation/`](./07_Annotation) | GO, KEGG module, gene name and mobile-element annotation | Inputs |
 
 Each folder has its own `README.md` with the run order.

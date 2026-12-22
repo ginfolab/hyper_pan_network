@@ -21,7 +21,7 @@
 #   order of a Python set of strings depends on the per-process string-hash key (PYTHONHASHSEED not set ->
 #   random), and the force layouts depend on node order. FIG5_ORDER=graph (default) uses the deterministic
 #   order of the supernode graph instead; FIG5_ORDER=set reproduces the original hash-dependent behaviour.
-# Inputs : Module(Cyto)_relation_node(最新修改label和颜色).txt, 最新点为模块核心网络检测共享超边.cys;
+# Inputs : Module(Cyto)_relation_node.txt, Module_network_shared_hyperedges.cys;
 #          <OUT>/units_hyper.csv, <OUT>/groups_hyper_c8_u9_g4.csv, <OUT>/Fig5_new_edges.txt, <OUT>/work/fig5_edges_u11.csv
 # Output : <OUT>/work/fig5_nodes_layout.txt  (302 nodes x 27 columns; input of 33_);
 #          <OUT>/work/fig5_nodes_stageC.txt (intermediate after step C, for verification)
@@ -32,8 +32,8 @@ from collections import defaultdict
 import numpy as np, pandas as pd, networkx as nx
 from matplotlib.colors import to_hex
 
-NODE_FILE = "/Users/jiangzhenbo/Desktop/Rwork/test/New_Escherichia_coli/Gephi/Cyto/Module(Cyto)_relation_node(最新修改label和颜色).txt"
-CYS_FILE = "/Users/jiangzhenbo/Desktop/Rwork/test/New_Escherichia_coli/Gephi/Cyto/最新点为模块核心网络检测共享超边.cys"
+NODE_FILE = "/Users/jiangzhenbo/Desktop/Rwork/test/New_Escherichia_coli/Gephi/Cyto/Module(Cyto)_relation_node.txt"
+CYS_FILE = "/Users/jiangzhenbo/Desktop/Rwork/test/New_Escherichia_coli/Gephi/Cyto/Module_network_shared_hyperedges.cys"
 OUT = os.environ.get("FIG56_OUT", "/Users/jiangzhenbo/Desktop/Rwork/test/Fig5_Fig6_output")
 ORDER = os.environ.get("FIG5_ORDER", "graph")
 for f in [NODE_FILE, CYS_FILE, f"{OUT}/units_hyper.csv", f"{OUT}/groups_hyper_c8_u9_g4.csv",

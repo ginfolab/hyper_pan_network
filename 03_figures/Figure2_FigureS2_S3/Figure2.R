@@ -8,13 +8,13 @@
 # Inputs (one folder, INDIR):
 #   final_old001_method_gene_pair_U_clean.RDS, final_old005_method_gene_pair_U_clean.RDS,
 #   final_Hyper_edge_U_clean.RDS          - edge lists (Source, Target, Universality)
-#   最新的RegulonDB基因注释.RDS            - RegulonDB terms (Type == "Operon" used)
+#   The latest annotation of RegulonDB genes.RDS            - RegulonDB terms (Type == "Operon" used)
 #   New_pangenome_Escherichia_coli_TPM5.xlsx - 106 TPM sheets (WGCNA arm)
 #   ica_pair_support_base300_s1.csv.gz    - from ica_votes_base300.py (ICA arm, all pairs with support >= 1)
 # Output (OUTDIR): fig2_original3.csv, fig2_ica.csv, fig2_wgcna.csv
 #
 # Panel definitions (as in the earlier scripts "Figure 2- Figure S3 .R" and
-# "external index 模块mapping Operon的统计图.R"):
+# "External index module mapping of Operon's statistical graph.R"):
 #   A-C  unweighted graph of pairs with support >= U; modularity = Newman Q of the method's
 #        own partition on that graph; clustering = global transitivity.
 #   D    (module, operon) pairs with F >= 0.5; P = overlap/|module|, R = overlap/|operon|
@@ -34,7 +34,7 @@ SEED <- 2026; U_D <- 5:70; U_MAX <- 200; NCORE <- as.integer(Sys.getenv("NCORE",
 inp <- function(f) file.path(INDIR, f)
 
 ## ---- RegulonDB operons and the panel-D rule -------------------------------------------
-ref <- as.data.frame(readRDS(inp("最新的RegulonDB基因注释.RDS")))
+ref <- as.data.frame(readRDS(inp("The latest annotation of RegulonDB genes.RDS")))
 op <- ref[ref$Type == "Operon", ]; opg <- strsplit(op$Term_clustid, ", ", fixed = TRUE)
 op_long <- data.table(op = rep(seq_along(opg), lengths(opg)), gene = unlist(opg)); op_size <- op$Term_size
 operon_map <- function(mem) {

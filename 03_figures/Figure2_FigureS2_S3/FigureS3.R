@@ -18,7 +18,7 @@ DIRS <- strsplit(Sys.getenv("INDIRS", "."), ":")[[1]]; OUTDIR <- Sys.getenv("OUT
 inp <- function(f) { p <- file.path(DIRS, f); p <- p[file.exists(p)]; if (!length(p)) stop("missing ", f); p[1] }
 SEED <- 2026; U_GRID <- 5:70; NCORE <- as.integer(Sys.getenv("NCORE", "8"))
 
-ref <- as.data.frame(readRDS(inp("最新的RegulonDB基因注释.RDS")))
+ref <- as.data.frame(readRDS(inp("The latest annotation of RegulonDB genes.RDS")))
 op <- ref[ref$Type == "Operon", ]; opg <- strsplit(op$Term_clustid, ", ", fixed = TRUE)
 op_long <- data.table(op = rep(seq_along(opg), lengths(opg)), gene = unlist(opg)); op_size <- op$Term_size
 operon_pairs <- function(mem) {           # mapped (module, operon) pairs with their P and R

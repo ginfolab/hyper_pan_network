@@ -75,7 +75,7 @@ Module_relation_node <- Module_info_final %>%
          !Module_type %in% "S2") %>%
   select(-Interval)
 #write.table(Module_relation_node,"/Users/jiangzhenbo/Desktop/Rwork/test/New_Escherichia_coli/Gephi/Cyto/Module(Cyto)_relation_node.txt",sep = "\t",quote = F,row.names = F)
-saveRDS(Module_relation_node,"/Users/jiangzhenbo/Desktop/Rwork/test/New_Escherichia_coli/Gephi/Pan_network_Module_Info(删除无变化module).RDS")
+saveRDS(Module_relation_node,"/Users/jiangzhenbo/Desktop/Rwork/test/New_Escherichia_coli/Gephi/Pan_network_Module_Info(unchanged modules removed).RDS")
 Modulesize <- test_module %>%
   filter(Module_type != "S2")%>%
   select("Module","Module_size")

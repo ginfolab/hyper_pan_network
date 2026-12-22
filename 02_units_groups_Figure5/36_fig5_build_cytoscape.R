@@ -4,7 +4,7 @@
 ## Builds the new Figure 5 network inside the authors' existing Cytoscape session, reusing its ModuLand style.
 ## Alternative without R: Cytoscape > File > Import > Network from File > <FIG56_OUT>/Figure5_new.xgmml
 ## Requirements: Cytoscape 3.9+ running; R package RCy3 (BiocManager::install("RCy3")).
-## Inputs : the Cytoscape session 最新点为模块核心网络检测共享超边.cys (opened, not modified);
+## Inputs : the Cytoscape session Module_network_shared_hyperedges.cys (opened, not modified);
 ##          <FIG56_OUT>/Fig5_new_nodes.txt, <FIG56_OUT>/Fig5_new_edges.txt (from 31_-33_)
 ## Output : <FIG56_OUT>/Figure5_new.cys
 ## The three input paths below must point to your files,
@@ -14,7 +14,7 @@
 ## Requirements: Cytoscape (3.9+) open; R package RCy3 (BiocManager::install("RCy3"))
 ## Paths below are the real ones; FIG56_OUT may be set to another output folder.
 library(RCy3)
-cys_in   <- "/Users/jiangzhenbo/Desktop/Rwork/test/New_Escherichia_coli/Gephi/Cyto/最新点为模块核心网络检测共享超边.cys"  # original session (kept unchanged)
+cys_in   <- "/Users/jiangzhenbo/Desktop/Rwork/test/New_Escherichia_coli/Gephi/Cyto/Module_network_shared_hyperedges.cys"  # original session (kept unchanged)
 data_dir <- Sys.getenv("FIG56_OUT", "/Users/jiangzhenbo/Desktop/Rwork/test/Fig5_Fig6_output")                        # folder with the two tables
 cys_out  <- file.path(data_dir, "Figure5_new.cys")                                                                    # new session to write
 stopifnot(file.exists(cys_in), file.exists(file.path(data_dir, "Fig5_new_nodes.txt")), file.exists(file.path(data_dir, "Fig5_new_edges.txt")))

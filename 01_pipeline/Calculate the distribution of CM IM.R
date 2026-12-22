@@ -147,7 +147,7 @@ p_combined_density <- (p_unweighted_density + p_weighted_density) +
   plot_layout(ncol = 2, guides = "collect") & 
   theme(legend.position = "bottom")
 
-output_pdf_combined <- file.path(base_path, "paper图片", paste0("FigureS12_Quartile_Legend_Comparison_PCC", PCC_power, ".pdf"))
+output_pdf_combined <- file.path(base_path, "paper_figures", paste0("FigureS12_Quartile_Legend_Comparison_PCC", PCC_power, ".pdf"))
 
 # full canvas width to fit both plots (28 x 10)
 ggsave(output_pdf_combined, plot = p_combined_density, width = 28, height = 10, device = cairo_pdf)

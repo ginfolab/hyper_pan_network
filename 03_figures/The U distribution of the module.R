@@ -5,7 +5,7 @@ library(ggrepel) # use ggrepel to avoid overlapping text
 Gene2U_original <- read.table("/Users/jiangzhenbo/Desktop/Rwork/test/New_Escherichia_coli/Gephi/Cyto/Escherichia_coli_single_network_node_U15Gephi.txt",header=T,sep="\t")
 Gene2U <- Gene2U_original %>% select(Gene = id, Universality =  Weight, Module = Step_1)
 
-Module2Size_original <- read.table('/Users/jiangzhenbo/Desktop/Rwork/test/New_Escherichia_coli/Gephi/Cyto/Module(Cyto)_relation_node(最新).txt', header=T, sep="\t")
+Module2Size_original <- read.table('/Users/jiangzhenbo/Desktop/Rwork/test/New_Escherichia_coli/Gephi/Cyto/Module(Cyto)_relation_node(without labels).txt', header=T, sep="\t")
 Module2Size <- Module2Size_original %>% select(Module = Node, Module_size = Size)
 
 Module_region <- read.table("/Users/jiangzhenbo/Desktop/Rwork/test/New_Escherichia_coli/Gephi/Cyto/Module_region.txt", header=T, sep="\t")

@@ -30,7 +30,7 @@ go <- fread(paste0(B, "K12_genome_order.txt"))$Ec_clustid
 pos <- data.table(gene = go, idx = seq_along(go))[!duplicated(gene)]
 cpos <- pos[gene %in% unique(A$Ec_clustid)][order(idx)][, block := cumsum(c(1, diff(idx) != 1))]
 adj <- cpos[, .(id = paste0("Adj_", block), gene)]                 # 694 adjacency blocks
-R <- as.data.table(readRDS(paste0(B, "RegulonDB/最新的RegulonDB基因注释.RDS")))
+R <- as.data.table(readRDS(paste0(B, "RegulonDB/The latest annotation of RegulonDB genes.RDS")))
 g2op <- unique(R[Type == "Operon", .(gene = trimws(unlist(strsplit(Term_clustid, ",")))), by = .(op = Function_term)])
 tl <- unique(pg[cpx %in% keep, .(term = cpx, gene = Ec_clustid)]); tsz <- tl[, .(Term_size = .N), by = term]
 opmap <- function(dt) { x <- merge(dt, g2op, by = "gene", all.x = TRUE, allow.cartesian = TRUE); x[is.na(op), op := paste0("solo_", gene)]; unique(x[, !"gene"]) }
