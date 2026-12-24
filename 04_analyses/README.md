@@ -6,8 +6,8 @@ Each script states its inputs and usage in its header.
 
 | Script | Analysis |
 |---|---|
-| `operon_aware_benchmark.R`, `operon_aware_benchmark_plot.py` | Units compared with RegulonDB operons, RC_strict, RC_extended and regulons, against random gene sets and genome-order baselines |
-| `complex_benchmark.R`, `complex_benchmark_plot.py` | Units compared with *E. coli* protein complexes (Complex Portal) |
+| `operon_aware_benchmark.R`, `operon_aware_benchmark_plot.py` | Units compared with RegulonDB operons, RC_strict, RC_extended and regulons, against random gene sets and genome-order baselines (Figure S14) |
+| `complex_benchmark.R`, `complex_benchmark_plot.py` | Units compared with *E. coli* protein complexes (Complex Portal; Figure S15) |
 | `strand_blocks.R` | Strand-aware genome-order baselines (blocks of adjacent genes), sourced by the two benchmarks |
 | `unit_locus_span.R` | Number of genome loci spanned by each unit |
 | `AP_coclustering_equivalence_check.R` | Compares the hyperedge support U with a plain count of AP co-clustering per gene pair |

@@ -14,7 +14,7 @@
 import os, itertools
 import numpy as np, pandas as pd, fim
 
-AP_FILE = "/Users/jiangzhenbo/Desktop/Rwork/test/New_Escherichia_coli/PCC/APcluster_info/AP_info_all_0.5.txt"
+AP_FILE = os.environ.get("AP_FILE", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "05_data", "AP_info_all_0.5.txt"))
 OUT = os.environ.get("FIG56_OUT", "/Users/jiangzhenbo/Desktop/Rwork/test/Fig5_Fig6_output")
 W = os.path.join(OUT, "work"); assert os.path.exists(AP_FILE)
 P_SEED = 10; U_SPLIT = 15; U_ATTACH2 = 11

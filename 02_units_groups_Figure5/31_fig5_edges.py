@@ -16,7 +16,7 @@ import os, re, itertools
 from collections import defaultdict
 import numpy as np, pandas as pd, fim
 
-AP_FILE = "/Users/jiangzhenbo/Desktop/Rwork/test/New_Escherichia_coli/PCC/APcluster_info/AP_info_all_0.5.txt"
+AP_FILE = os.environ.get("AP_FILE", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "05_data", "AP_info_all_0.5.txt"))
 OUT = os.environ.get("FIG56_OUT", "/Users/jiangzhenbo/Desktop/Rwork/test/Fig5_Fig6_output")
 for f in [AP_FILE, f"{OUT}/units_hyper.csv", f"{OUT}/groups_hyper_c8_u9_g4.csv"]:
     assert os.path.exists(f), f"missing input: {f}"

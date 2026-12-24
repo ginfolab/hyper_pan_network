@@ -45,13 +45,7 @@ bash New_Run_paired_TPM_size.sh
 ```
 
 ### Step 4: TPM Integration & Quality Control
-Aggregates the individual `TPM.txt` outputs into a unified expression matrix. This script applies critical quality controls: filtering out low-expressed genes, capping overly large datasets to 30 samples to prevent size bias, and discarding datasets with fewer than 15 valid samples.
-
-> 💡 Precaution (Dataset Size Balancing): To prevent statistical bias from oversized datasets during network inference, this script enforces a strict sample balancing mechanism: it caps large datasets to a maximum of 30 samples and completely discards datasets with fewer than 15 valid samples.
-
-```bash
-Rscript Combine_TPM.R
-```
+The first part of the step 5 script reads the `TPM.txt` file of every dataset and writes one Excel sheet per dataset. It keeps genes with TPM >= 5 in at least one sample, samples with more than 1,000 of these genes detected (TPM > 0), and datasets with at least 15 samples. All samples that pass are used; the number of samples per dataset is not limited.
 
 ---
 
@@ -66,12 +60,21 @@ Rscript Combine_TPM.R
 Rscript "From integrating the TPM files to Apriori (histogram-based statistical network features).R"
 ```
 
+### Step 6: Core Network and Modules
+Counts the datasets in which each gene pair shares an AP cluster (U), keeps the pairs with U >= 15 (9,764 pairs, 2,604 genes) and runs Louvain clustering (igraph, edge weight U^2, resolution 1). Level 1 of the hierarchy gives the modules.
+
+> 💡 Precaution: The Louvain partition of the paper was computed once without a fixed random seed. It is stored in [`../05_data/core_network_louvain_modules.csv`](../05_data/core_network_louvain_modules.csv) and used by all later steps. A new run gives a similar, not an identical, partition (608–632 modules in 60 runs, median adjusted Rand index 0.92); the script prints the agreement.
+
+```bash
+Rscript "Core network and Louvain modules.R"
+```
+
 ---
 
 ## Phase 3: Benchmarking & Biological Optimization
 
-### Step 6: Internal Topological Benchmarking
-Calculates network topological properties (Modularity, Clustering Coefficient, Density) across varying Universality ($U$) cutoffs. Identifies the stabilization point ($U=15$) where the core network forms. Figure 2 and Figures S2–S3 are drawn by the scripts in [`../03_figures/Figure2_FigureS2_S3`](../03_figures/Figure2_FigureS2_S3).
+### Step 7: Internal Topological Benchmarking
+Calculates network topological properties (Modularity, Clustering Coefficient, Density) across varying Universality ($U$) cutoffs. The modularity of the hypergraph-based network reaches a plateau at $U=15$, the cutoff of the core network. Figure 2 and Figures S2–S3 are drawn by the scripts in [`../03_figures/Figure2_FigureS2_S3`](../03_figures/Figure2_FigureS2_S3).
 
 > 💡 Precaution: This script dynamically detects available CPU cores and allocates availableCores() - 3 to the furrr backend. If running on a constrained environment or a personal laptop, manually adjust num_cores inside the script to avoid system freezing.
 
@@ -79,22 +82,22 @@ Calculates network topological properties (Modularity, Clustering Coefficient, D
 Rscript "Internal index compares differences in network types (such as modularity, etc.).R"
 ```
 
-### Step 7: Regulatory Ground Truth Preparation
+### Step 8: Regulatory Ground Truth Preparation
 Parses standard transcriptional regulation definitions from RegulonDB (v12.0). It constructs hierarchical reference dictionaries for Operons, `RC_only` (RC_strict in the paper), `RC_muti` (RC_extended in the paper), and Regulons to serve as biological ground truth for downstream validation.
 
 ```bash
 Rscript "Create the Regulon and Regulon_combination files.R"
 ```
 
-### Step 8: External Biological Benchmarking
+### Step 9: External Biological Benchmarking
 Benchmarks the derived core modules against the RegulonDB Operon reference. It computes Precision, Recall, and Mapped Counts across $U$ cutoffs and counts every module–operon pair with F-score >= 0.5. Figure 2D and Figure S3 use a stricter rule: modules and operons are matched one to one and share at least two genes. They are computed by the scripts in [`../03_figures/Figure2_FigureS2_S3`](../03_figures/Figure2_FigureS2_S3).
 
 ```bash
 Rscript "External index module mapping of Operon's statistical graph.R"
 ```
 
-### Step 9: Core Module Mapping & Threshold Optimization
-Systematically maps the finalized core communities against the full hierarchical RegulonDB tiers. It dynamically scans F-score thresholds (0.1 to 1.0) to optimize boundaries and outputs comprehensive statistical visuals (ridge plots, stacked bar charts) and regulatory tree graphs via `ggraph`. The mapping of Figure 4 (best match of each unit, operon and regulon; every match needs at least two shared genes) is computed by the scripts in [`../03_figures/Figure4`](../03_figures/Figure4).
+### Step 10: Core Module Mapping & Threshold Optimization
+Maps the modules of step 6 against the full hierarchical RegulonDB tiers. It dynamically scans F-score thresholds (0.1 to 1.0) to optimize boundaries and outputs comprehensive statistical visuals (ridge plots, stacked bar charts) and regulatory tree graphs via `ggraph`. The mapping of Figure 4 (best match of each unit, operon and regulon; every match needs at least two shared genes) is computed by the scripts in [`../03_figures/Figure4`](../03_figures/Figure4).
 
 ```bash
 Rscript "Query_pan_network(Creating the Core Network Module).R"

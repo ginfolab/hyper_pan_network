@@ -13,7 +13,7 @@
 import os
 import pandas as pd, fim
 
-AP_FILE = "/Users/jiangzhenbo/Desktop/Rwork/test/New_Escherichia_coli/PCC/APcluster_info/AP_info_all_0.5.txt"
+AP_FILE = os.environ.get("AP_FILE", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "05_data", "AP_info_all_0.5.txt"))
 OUT = os.environ.get("FIG56_OUT", "/Users/jiangzhenbo/Desktop/Rwork/test/Fig5_Fig6_output")
 CUT, U = 8, 9
 os.makedirs(f"{OUT}/work/group_in", exist_ok=True)

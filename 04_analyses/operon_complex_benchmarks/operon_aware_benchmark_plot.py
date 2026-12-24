@@ -33,7 +33,7 @@ def draw(data_dir, out_png=None):
     rnd = pd.read_csv(data_dir / "operon_aware_benchmark_random_reps.csv")
     blk = blk[blk.set == BASELINE]
     nterm = res.drop_duplicates("target").set_index("target")["n_terms"]
-    fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.7))   # same canvas as the previous version
+    fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.7))
     x = np.arange(len(TARGETS)); w = 0.27
     for ax, thr, letter in zip(axes, [0.8, 0.5], "AB"):
         yu = res[(res.threshold == thr) & (res.set == UNITS)].set_index("target")["count"].reindex(TARGETS).values

@@ -47,7 +47,6 @@ fwrite(nulls, paste0(OUT, Sys.getenv("NULL_OUT", "S9B_permutation_null.csv")))
 obs_t <- rbind(obs$all, obs$r2)
 # Two-sided permutation p on the location of the observed value in the null:
 # p = min(1, 2 * min(P(null <= obs), P(null >= obs))), each tail (1 + count) / (N + 1).
-# (The first version compared |null| with |obs|, which cannot detect an observed shift smaller than the null.)
 p2 <- function(z, o) min(1, 2 * min((1 + sum(z <= o)) / (length(z) + 1), (1 + sum(z >= o)) / (length(z) + 1)))
 summ <- merge(obs_t, nulls[, .(null_median_mean = mean(median_diff), null_median_lo = quantile(median_diff, .025), null_median_hi = quantile(median_diff, .975),
                                null_r_mean = mean(r_rb), null_r_lo = quantile(r_rb, .025), null_r_hi = quantile(r_rb, .975)), by = .(edge, region)], by = c("edge","region"))

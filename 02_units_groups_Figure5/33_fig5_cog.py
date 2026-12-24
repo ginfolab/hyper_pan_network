@@ -1,6 +1,6 @@
 # =====================================================================================
 # 33_fig5_cog.py  -  Figure 5, step F3: COG annotation, final node table, COG comparison figures
-# Method = the author's original module annotation (reproduced 617/617 colours in the original analysis,
+# Method = the annotation of the 617 modules (this script reproduces all 617 module colours,
 # applied to the 666 units and the 65 multi-unit groups:
 #   Strategy A: one-sided hypergeometric test against all 27,727 genes of Ec_gene2go (terms with > 10,000 genes
 #     excluded = clusterProfiler maxGSSize 10000), BH, q-value with pi0 at lambda 0.05; COG categories with
@@ -9,7 +9,7 @@
 #   Strategy B (only if A gave nothing): most frequent valid COG among the unit's annotation rows (cog_anno of
 #     Module_Gene_Region_Annotation), divided by the number of distinct genes, >= B_THRESHOLD.
 #     Ties: category more frequent among units of the same group, then random (numpy default_rng(1)).
-#   B_THRESHOLD = 0.60; 0.80 = original submission (used for panel a and COG_80).
+#   B_THRESHOLD = 0.60; 0.80 = stricter setting (column COG_80).
 # Colours: category_color_clean.txt (cog rows); short names: MBGD_anno.txt (first 15 characters + "...").
 # Node-table colour columns:
 #   SubRegion_color = SubRegion legend colours of the authors' Figure (PARAMETER SUBREGION_LEGEND below, read off the

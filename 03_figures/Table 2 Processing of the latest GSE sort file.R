@@ -1,3 +1,4 @@
+# Table S1 of Additional file 2: the 106 GEO series with clade, samples used, sequencing platform and curated information.
 # Load the required packages
 library(readxl)
 library(writexl)
@@ -6,7 +7,7 @@ library(purrr)
 library(GEOquery) # for fetching data from NCBI
 
 # =========================================================================
-# Part 1: extract the exact samples used (Used_GSM_IDs & Sample_Count, required by NAR)
+# Part 1: extract the exact samples used (Used_GSM_IDs & Sample_Count)
 # =========================================================================
 tpm_file <- "/Users/jiangzhenbo/Desktop/Rwork/test/New_Escherichia_coli/PCC/New_pangenome_Escherichia_coli_TPM5.xlsx"
 dataset_names <- excel_sheets(tpm_file)
@@ -29,7 +30,7 @@ sample_info_list <- map_dfr(dataset_names, function(gse) {
 
 
 # =========================================================================
-# Part 2: restore the GEO download code (Sequencing_Platform etc.)
+# Part 2: GEO metadata (sequencing platform)
 # =========================================================================
 message("Fetching GEO metadata from NCBI (106 datasets; this takes a few minutes)...")
 geo_fetch_list <- map_dfr(dataset_names, function(gse) {
@@ -53,7 +54,7 @@ geo_fetch_list <- map_dfr(dataset_names, function(gse) {
   
   data.frame(
     Dataset = gse,
-    Sequencing_Platform = platforms, # new columns required by NAR
+    Sequencing_Platform = platforms, # sequencing platform
     stringsAsFactors = FALSE
   )
 })
@@ -65,34 +66,22 @@ geo_fetch_list <- map_dfr(dataset_names, function(gse) {
 # 1. Read the existing NLP and curated information table
 original_gse_data <- read_excel("/Users/jiangzhenbo/Desktop/Rwork/test/GSE_info.xlsx")
 
-# 2. Get the Clade groups from the heatmap (original logic)
-data_order <- readRDS("/Users/jiangzhenbo/Desktop/Rwork/test/New_Escherichia_coli/Heatmap_AutoCluster_Qc_FDR0.05_TOP0.05.RDS")
-pdf(NULL) 
-ht_drawn <- draw(data_order) 
-dev.off() 
+# 2. Dataset clades of Figure 6 (output of Figure6_FigureS11_S13/Figure6.R; columns Dataset, Clade)
+dataset_clade_info <- read.delim("/Users/jiangzhenbo/Desktop/Rwork/test/New_Escherichia_coli/Figure6_scheme2_2026-12-17/Dataset_Clade_Mapping_scheme2.txt")
 
-r_order_list <- row_order(ht_drawn)
-original_rownames <- rownames(data_order@matrix)
-
-dataset_clade_info <- map_dfr(seq_along(r_order_list), ~ data.frame(
-  Dataset = original_rownames[r_order_list[[.x]]],
-  Clade = paste0("Clade_", .x),
-  stringsAsFactors = FALSE
-))
-
-# 3. Left join: Table 2 keeps its structure and gets the new data
+# 3. Left join
 final_table2 <- dataset_clade_info %>%
   left_join(sample_info_list, by = "Dataset") %>%    # add the exact samples and counts
   left_join(geo_fetch_list, by = "Dataset") %>%      # add the sequencing platform
   left_join(original_gse_data, by = "Dataset") %>%   # keep all NLP and other information
-  # reorder columns so the columns NAR asks for come first
+  # reorder columns
   select(
     Dataset, Clade, Sample_Count, Sequencing_Platform, Used_GSM_IDs,
     everything() # all other original columns (summary, NLP terms, etc.) follow
   )
 
 # 4. Write the final table
-output_path <- "/Users/jiangzhenbo/Desktop/Rwork/test/New_Escherichia_coli/paper_figures/Table2_GSE_info_sorted_NAR_Ready.xlsx"
+output_path <- "/Users/jiangzhenbo/Desktop/Rwork/test/New_Escherichia_coli/paper_figures/TableS1_GSE_info.xlsx"
 write_xlsx(final_table2, path = output_path)
 
-message(">>> Table 2 in NAR format generated. Path: ", output_path)
+message(">>> Table written to: ", output_path)

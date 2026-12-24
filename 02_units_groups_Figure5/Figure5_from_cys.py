@@ -1,16 +1,14 @@
 # =====================================================================================
-# Figure5_from_cys.py  -  Figure 5 (A-C) drawn from the user's own Cytoscape session
+# Figure5_from_cys.py  -  Figure 5 (A-C) drawn from the Cytoscape session 06_Cyto/Figure5_new_Fig6regions.cys
 #
 # Layout, node sizes, node labels, edge widths, edge colours/line types and group boxes are read
-# unchanged from the session's network view (the user's latest Figure 5A, "Figure5_groups.cys",
-# 2026-12-22, view "Figure5_new"). Only the node fill differs between panels:
+# unchanged from the session's network view ("Figure5_new"). Only the node fill differs between panels:
 #   A  Module_color_hex  - submodules of the 11 largest modules coloured by parent module; Modules 1, 11,
 #                          44, 179 and 307 in light grey; other units white (as in the session's style)
 #   B  Function_color    - COG category of each unit (strategy A enrichment, else >= 60% of the unit's genes;
 #                          column COG_term of the session), white = no category
 #   C  Figure 6 subregion - read from Unit_Region_Mapping_scheme2.txt (the 152 units of Figure 6);
 #                          units not in Figure 6 are white (checked: all 179 have 2-4 genes).
-#      The session's own Region / SubRegion columns are the OLD regions and are NOT used.
 # Usage : python Figure5_from_cys.py <session.cys> <Unit_Region_Mapping_scheme2.txt> <OUT_DIR>
 # Output: <OUT_DIR>/Figure5_new.png (300 dpi) and .pdf (vector), Figure5_node_colours.csv (per unit: group,
 #         COG term, Figure 6 subregion and the three fill colours, for import into Cytoscape)

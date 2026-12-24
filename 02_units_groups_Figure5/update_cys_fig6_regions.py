@@ -1,7 +1,7 @@
 # =====================================================================================
-# update_cys_fig6_regions.py  -  put the Figure 6 regions into the user's Figure 5 Cytoscape session
+# update_cys_fig6_regions.py  -  put the Figure 6 regions into the Figure 5 Cytoscape session
 #
-# The session "Figure5_groups.cys" (2026-12-22) still carries the OLD regions in its node table (columns Region,
+# The node table of the input session "Figure5_groups.cys" has the region columns of the layout step (columns Region,
 # SubRegion, Region_color, SubRegion_color, Region_inherited_from_parent). This script writes a copy of the
 # session in which, for every unit node:
 #   SubRegion / Region          = the unit's subregion / region in Figure 6 (Unit_Region_Mapping_scheme2.txt;

@@ -8,19 +8,19 @@ Builds the 666 units (606 modules + 60 submodules) and the 65 multi-unit groups 
 bash run_all.sh        # steps 10–16, then 30–35
 ```
 
-Set the output folder with `FIG56_OUT` and the interpreters with `RS` and `PY`; the input paths are set at the top of each script. Needs R (data.table, Matrix, igraph) and Python (pandas, numpy, networkx, matplotlib, pyfim).
+Set the output folder with `FIG56_OUT` and the interpreters with `RS` and `PY`; steps 10–16 and 31 read `05_data/` of this repository; the other input paths are set at the top of each script. Needs R (data.table, Matrix, igraph) and Python (pandas, numpy, networkx, matplotlib, pyfim).
 
 ## Steps
 
 | Script | Step |
 |---|---|
-| `10_module_gene_map.R` | Gene → module map of the 617 Louvain modules of the core network |
+| `10_module_gene_map.R` | Gene → module map of the 617 Louvain modules (`05_data/core_network_louvain_modules.csv`) |
 | `11_submodule_inputs.py` | Inputs for splitting the 11 modules with more than 20 genes |
 | `12_submodule_merge.R` | Hypergraph-modularity merge of seed units into submodules |
 | `13_unit_table.py` | Final unit table (666 units) |
 | `14_group_input.py` | Hyperedges for the group layer (c = 8, u = 9) |
 | `15_group_run.R` | Group layer: hypergraph modularity (weight U², γ = 4) |
-| `16_group_table.py` | Multi-unit groups (≥ 2 units) named G1…G65 by size |
+| `16_group_table.py` | Multi-unit groups (≥ 2 units) named G1…G65 by size; groups of equal size take the order of the paper (`05_data/units_and_groups.csv`) |
 | `lib_grouping.R` | Hypergraph-modularity optimiser used by steps 12 and 15 |
 | `30_fig5_gene_annotation.R` | Gene annotation table (RDS → CSV) for step 33 |
 | `31_fig5_edges.py` | Unit-pair edges from maximal hyperedges |
@@ -36,4 +36,4 @@ Set the output folder with `FIG56_OUT` and the interpreters with `RS` and `PY`; 
 
 ## Inputs
 
-`05_data/AP_info_all_0.5.txt`, the module annotation of the core network, `07_Annotation/Ec_gene2go`, `07_Annotation/Ec_go2term`, and the Cytoscape node table in `06_Cyto/`.
+`05_data/AP_info_all_0.5.txt`, `05_data/core_network_louvain_modules.csv`, the gene annotation table (step 30), `07_Annotation/Ec_gene2go`, `07_Annotation/Ec_go2term`, and the Cytoscape node table in `06_Cyto/`.

@@ -2,10 +2,10 @@
 # Figure 6: modularity profile with the units (606 modules + 60 submodules)
 # Port of "Figure 6 heatmap and violin plots 3.0.R" (Ecoli folder), the script that drew the earlier Figure 6.
 # Changes:
-#   - columns = the 152 units with >= 5 genes (was 123 modules of scheme 1);
+#   - columns = the 152 units with >= 5 genes;
 #     Q_c per dataset from FigureS9B_scheme2/Raw_Weighted_Top5PCT_withModularity_PCC1_scheme2_units.csv
 #     (same Q_c formula; for unsplit units identical to PCC/Community_Performance_FDR005_Top005.RDS)
-#   - size exponent k refitted on these units exactly as in "Calculation of the slope of Modularity.R" (lm(log Q_c ~ log Size), Q_c > 0)
+#   - size exponent k fitted on these units (lm(log Q_c ~ log Size), Q_c > 0)
 #   - unit annotations: size = genes in the unit; core / K12 ratio from the unit's genes; hyperedges = itemsets with
 #     >= 2 genes in the unit (rule that reproduces numberOfItemsets for all 617 original modules); hyperedge U for the
 #     violin strip = itemsets with >= 1 gene in the unit (as Itemset2MG_relation(Overlap >=1)); gene U = Weight of the unit's genes

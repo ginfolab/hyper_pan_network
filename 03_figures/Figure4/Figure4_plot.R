@@ -45,7 +45,7 @@ Module_info <- data.table::fread(file.path(in_dir, "ids_Unit_666.csv")) %>% sele
 All_Annotations <- readRDS(file.path(base_dir, "RegulonDB/The latest annotation of RegulonDB genes.RDS"))
 
 # ==============================================================================
-# Part 1: module view (formerly Figure S7)
+# Part 1: module view
 # ==============================================================================
 message(">>> Processing the module view (Figure S7)...")
 Priority_mod <- c("Operon", "RC_strict", "RC_extended", "Regulon", "No_mapping")

@@ -47,7 +47,7 @@ In Figures 2D and S3, modules and operons are matched one to one: pairs with an 
 | `clade_subregion_tests.py` | Regulator enrichment of the ten subregions (Table S8) and enrichment of design features in clades and branches |
 | `clade_resampling.py` | Stability of the clades, subregions and regions under resampling (tables of Figure S12), number of clusters (PAC), and clades with undetected units treated as missing |
 | `clades_K12_datasets_only.py` | Clades recomputed from the K-12 datasets only and from random subsets of the same size; input: Additional file 2 (Tables S1 and S6) |
-| `density_QSR/` | Blocks for modularity, within-unit edge density, between-unit edge ratio and same-subregion link density, with robustness and specificity controls |
+| `density_QSR/` | Figure S13 (`block_modularity_density_Q_figure.py`): blocks for modularity, within-unit edge density and same-subregion link density, with robustness and specificity controls |
 
 Two scripts in the same folder draw Figure S11 and Figure S12: `FigureS11.R` (log Q_c against log unit size, with the exponent used in Figure 6) and `FigureS12.py` (stability of the clade of each dataset; drawn from `FigureS12_datasets.csv` and `FigureS12_subclades.csv`, the output of `clade_resampling.py`).
 
@@ -72,12 +72,18 @@ The input and output tables are stored in `data/`, so `02_draw_figures.py` can b
 
 `FigureS8.py` draws Figure S8: within-unit density of the 152 units in the 106 datasets, in the order, clades and subregions of Figure 6. It reads the output of `FigureS9_TableS7/FigureS9B_edge_counts.R` and of `Figure6.R`; the arguments are listed in its header.
 
-### `TableS2_S3_S5/` — regions of Figure 6 in the supplementary tables
+### `TableS2_S3_S5/` — functional enrichment and regions in the supplementary tables
 
 | Script | Output |
 |---|---|
-| `region_enrichment.R` | Enrichment of the ten subregions (region rows of Tables S2 and S3) |
-| `update_tables_fig6_regions.py` | Tables S2, S3 and S5 with the Figure 6 regions and the new region rows |
+| `enrichment_nodes.py` | Gene lists of the modules, submodules, groups and subregions, from the tables in `05_data/` |
+| `region_enrichment.R` | Enrichment of these gene lists (all rows of Table S2; hypergeometric test, BH, q < 0.05, ≥ 5 genes) |
+| `update_tables_fig6_regions.py` | Tables S2, S3 and S5 with the regions of Figure 6 |
+
+```bash
+python enrichment_nodes.py nodes.csv core_genes.txt
+Rscript region_enrichment.R nodes.csv core_genes.txt ../../07_Annotation/Ec_gene2go ../../07_Annotation/Ec_go2term ../../07_Annotation/Ec_core_gene2GO_propagated.csv enrichment.csv
+```
 
 ### `FigureS9_TableS7/` — edge types by clade
 
@@ -99,7 +105,6 @@ The input and output tables are stored in `data/`, so `02_draw_figures.py` can b
 | Script | Output |
 |---|---|
 | `FigureS1.py` | Figure S1 |
-| `The U distribution of the module.R` | Distribution of U within modules |
-| `Table1 and Table3 and annotation Module Group Region.R` | Tables 1 and 3; module, group and region annotation |
-| `Table 2 Processing of the latest GSE sort file.R` | Table 2 |
-| `The production process of Table 5.R` | Table 5 |
+| `Table1 and Table3 and annotation Module Group Region.R` | First version of Tables S2 and S3 (enrichment and summary of the modules) and the gene annotation table; submodules, the 65 groups, GO terms and the regions of Figure 6 are added by `TableS2_S3_S5/` and `../02_units_groups_Figure5/add_GO_to_tables.py` |
+| `Table 2 Processing of the latest GSE sort file.R` | Table S1: samples, sequencing platform and clade of the 106 datasets |
+| `The production process of Table 5.R` | Table S5: gene annotation (units and regions are added by `TableS2_S3_S5/`) |

@@ -12,6 +12,14 @@ This directory stores the essential intermediate and background reference datase
   * **Description:** Contains the comprehensive Affinity Propagation (AP) clustering results derived from dataset-specific Pearson correlation matrices (at quality/parameter cutoff $q = 0.5$). 
   * **Purpose:** Serves as the fundamental input mapping table linking individual gene identifiers to their respective batch-specific AP clusters, forming the basis for subsequent itemset and hypergraph mining.
 
+* **[core_network_louvain_modules.csv](./core_network_louvain_modules.csv)**
+  * **Description:** The 2,604 genes of the core network (U >= 15) with their module (`Module`, 617 modules = level 1 of the Louvain hierarchy), the two higher Louvain levels and the largest U of their gene pairs (`max_U`).
+  * **Purpose:** Partition used in the paper; input of `02_units_groups_Figure5`. The highest level gives the pair-based groups of Figure S19.
+
+* **[units_and_groups.csv](./units_and_groups.csv)**
+  * **Description:** The 666 units (606 modules and 60 submodules) with parent module, genes, group (G1–G65; empty for units outside the groups) and the region and subregion of Figure 6 (152 units with at least five genes).
+  * **Purpose:** Final units, groups and regions of the paper.
+
 * **[The latest annotation of RegulonDB genes.RDS](./The%20latest%20annotation%20of%20RegulonDB%20genes.RDS)**
   * **Description:** The latest standardized background annotation database parsed from RegulonDB (v12.0) and custom combinatorial dictionaries (including Operons, Regulons, `RC_only`, and `RC_muti` tiers).
   * **Purpose:** Acts as the primary biological ground-truth reference for functional module matching, Precision/Recall benchmarking, and regulatory network mapping.

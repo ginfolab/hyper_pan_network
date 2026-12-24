@@ -1,6 +1,6 @@
 # =====================================================================================
 # 30_fig5_gene_annotation.R  -  Figure 5, step F0
-# Export the author's gene annotation table (RDS) to CSV for the COG annotation step (33_).
+# Export the gene annotation table (RDS) to CSV for the COG annotation step (33_).
 # The original analysis used exactly this export (write.csv of the RDS = module_gene_region_anno.csv,
 # byte-identical); 2,689 rows x 13 columns (Ec_clustid, Module, Group, SubRegion, Region, ..., cog_anno, ...).
 # Input  : /Users/jiangzhenbo/Desktop/Rwork/test/New_Escherichia_coli/Module_Gene_Region_Annotation.RDS

@@ -5,7 +5,7 @@
 set -e
 cd "$(dirname "$0")"
 export PYTHONPATH="${PYFIM_DIR:-}" PYTHONHASHSEED=0 MODULE_MAP="$2" FIG56_OUT="$3" U_SPLIT="$1" U_ATTACH2=$(( $1 - 4 ))
-export AP_FILE=${AP_FILE:-/Users/jiangzhenbo/Desktop/Rwork/test/New_Escherichia_coli/U_sensitivity_2026-12-19/AP_info_all_0.5_copy.txt}
+export AP_FILE=${AP_FILE:-$PWD/../../../05_data/AP_info_all_0.5.txt}
 mkdir -p "$FIG56_OUT"
 Rscript 10_module_gene_map.R && python 11_submodule_inputs.py && Rscript 12_submodule_merge.R && python 13_unit_table.py \
  && python 14_group_input.py && Rscript 15_group_run.R && python 16_group_table.py
