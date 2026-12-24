@@ -1,0 +1,107 @@
+Dataset,GEO_varying_characteristics,GEO_Genotype_or_strain,GEO_Time_or_growth_phase,GEO_Medium_or_nutrient,GEO_Treatment_or_stress,GEO_Library_or_assay
+GSE102381,genotype; time point,True,True,False,False,False
+GSE102672,genotype; hour,True,True,False,False,False
+GSE103421,genotype/variation; temperature; molecule subtype; treatment,True,False,False,True,True
+GSE104504,srain; growth phase; genotype,True,True,False,False,False
+GSE107093,strain; plasmid; synthetic circuit; treatment,True,False,False,True,False
+GSE107833,genotype; plasmid,True,False,False,False,False
+GSE108190,resistance; agent,True,False,False,True,False
+GSE108846,individual; disease state; carbon source,True,False,True,False,False
+GSE110137,moa; treatment concentration,False,False,False,True,False
+GSE111094,medium; genotype,True,False,True,False,False
+GSE111317,treatment; nitrogen condition,False,False,True,True,False
+GSE114358,carbon source; genotype/variation,True,False,True,False,False
+GSE120789,agent,False,False,False,True,False
+GSE122295,strain; media; supplement,True,False,True,True,False
+GSE122779,,False,False,False,False,False
+GSE124673,treatment; time,False,True,False,True,False
+GSE130799,genotype/variation; timepoint,True,True,False,False,False
+GSE133607,,False,False,False,False,False
+GSE134667,genotype; treatment,True,False,False,True,False
+GSE135516,,False,False,False,False,False
+GSE136977,genotype/variation; medium,True,False,True,False,False
+GSE137362,,False,False,False,False,False
+GSE140478,strain; genotype/variation; temperature,True,False,False,True,False
+GSE143855,media; genotype,True,False,True,False,False
+GSE144030,strain; time point (minutes); plasmid; ribosome depletion; arabinose concentration; time point,True,True,False,True,True
+GSE144604,,False,False,False,False,False
+GSE144943,timepoint; sample type; temperature treatment,False,True,False,True,True
+GSE149666,starting total rna; method; tex treatment,False,False,False,False,True
+GSE152619,time incubated,False,True,False,False,False
+GSE152664,genotype; treatment,True,False,False,True,False
+GSE152974,,False,False,False,False,False
+GSE156143,strain; culture; genotype,True,False,True,False,False
+GSE158198,time point; strain; sample port,True,True,True,False,False
+GSE158899,strain; genotype; media,True,False,True,False,False
+GSE159494,media; antibiotic,False,False,True,True,False
+GSE160082,treatment,False,False,False,True,False
+GSE161794,plasmid; time post-infection; ercc standard,True,True,False,False,True
+GSE161795,plasmid; time post-infection,True,True,False,False,False
+GSE164236,genotype/variation,True,False,False,False,False
+GSE165009,genotype; treatment; age,True,True,False,True,False
+GSE165151,strain; genotype,True,False,False,False,False
+GSE165421,strain; growth condition; genotype,True,True,False,False,False
+GSE168336,genotype; time point (h); od600,True,True,False,False,False
+GSE168963,genotype,True,False,False,False,False
+GSE169499,genotype,True,False,False,False,False
+GSE173614,genotype; strain id; treatment; infection time,True,True,False,True,False
+GSE174487,genotype/variation; growth,True,False,False,True,False
+GSE174575,genotype,True,False,False,False,False
+GSE175768,condition,False,True,False,False,False
+GSE182695,genotype,True,False,False,False,False
+GSE183363,genotype; treatment,True,False,False,True,False
+GSE184365,,False,False,False,False,False
+GSE185892,plasmid; induction,True,True,False,False,False
+GSE191073,,False,False,False,False,False
+GSE191313,condition; treatment,False,False,False,True,False
+GSE194037,treatment,False,False,False,True,False
+GSE195463,,False,False,False,False,False
+GSE197541,growth mode,False,False,True,False,False
+GSE197880,treatment; time-point,False,True,False,True,False
+GSE199248,genotype,True,False,False,False,False
+GSE202144,genotype,True,False,False,False,False
+GSE205717,strain; supplement added; time after_rifampicin_addition_(minutes),True,True,False,True,False
+GSE206047,timepoint,False,True,False,False,False
+GSE208658,time point; treatment,False,True,False,True,False
+GSE211026,treatment; time; phage moi; bacteriophage,False,True,False,True,False
+GSE212408,treatment,False,False,False,True,False
+GSE219270,treatment,False,False,False,True,False
+GSE220559,treatment,False,False,False,True,False
+GSE221155,strain; treatment,True,False,False,True,False
+GSE221314,genotype; treatment,True,False,False,True,False
+GSE221706,strain; culture type; time,True,True,True,False,False
+GSE224463,genotype; treatment,True,False,False,True,False
+GSE224608,strain; genotype,True,False,False,False,False
+GSE224889,strain,True,False,False,False,False
+GSE225096,strain; media; supplement,True,False,True,True,False
+GSE226643,growth,False,True,True,False,False
+GSE227624,genotype; treatment,True,False,False,True,False
+GSE228761,strain,True,False,False,False,False
+GSE235465,genotype; treatment; growth phase,True,True,False,True,False
+GSE40313,genotype/variation,True,False,False,False,False
+GSE45443,media; genotype,True,False,True,False,False
+GSE48151,culture/growth condition,False,False,False,True,False
+GSE54904,nitrogen source; genotype; medium,True,False,True,False,False
+GSE55199,medium; growth phase,False,True,True,False,False
+GSE56372,strain; ethanol treatment; ribosome-protected,True,False,False,True,True
+GSE58325,treatment; time,False,True,False,True,False
+GSE58927,strain; medium; growth phase,True,True,True,False,False
+GSE64848,strain,True,False,False,False,False
+GSE67402,time point; molecule subtype,False,True,False,False,True
+GSE71562,time,False,True,False,False,False
+GSE73673,genotype/variation; media; treatment,True,False,True,True,False
+GSE74809,genotype; growth phase,True,True,False,False,False
+GSE77325,strain; treatment,True,False,False,True,False
+GSE78814,genotype/variation; oxic/anoxic; carbon source,True,False,True,True,False
+GSE82341,location; gentamycin concentration (ug/ml),False,False,False,True,False
+GSE82343,mutation(s),True,False,False,False,False
+GSE85914,,False,False,False,False,False
+GSE88835,,False,False,False,False,False
+GSE90743,sample port; time,False,True,True,False,False
+GSE94117,growth time (hours); growth phase; carbon source; mg+2 (mm); mg+2 (levels); na+1 (mm); na+1 (levels),False,True,True,True,False
+GSE95318,strain; genotype/variation; time point,True,True,False,False,False
+GSE95575,treatment,False,False,False,True,False
+GSE96551,,False,False,False,False,False
+GSE96573,t7 strain; t7 genotype; time,False,True,False,True,False
+GSE97944,growth carbon source; strain,True,False,True,False,False
+GSE98890,,False,False,False,False,False
