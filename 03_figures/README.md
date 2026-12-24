@@ -59,6 +59,7 @@ Two scripts in the same folder draw Figure S11 and Figure S12: `FigureS11.R` (lo
 | `02_draw_figures.py` | Figures S16–S19: maximal cliques of gene pairs, coverage of modules from gene pairs and from hyperedges, submodules against parent modules, groups from hyperedges and from gene pairs |
 | `03_phantom_cliques.py` | Maximal cliques of gene pairs and closed itemsets at U ≥ 15, and the support of each clique (tables of Figure S16) |
 | `04_group_coregulation.py` | Co-regulated pairs in the groups from hyperedges and from gene pairs, against permuted group labels (table of Figure S19) |
+| `05_unit_links_pairs_vs_hyperedges.py` | Links between the units from gene pairs and from hyperedges at the same U, and the share of co-regulated links (numbers in the Results) |
 | `coverage/` | Modules of the four methods of Figure S17 at 16 values of U and the number of genes that matching RegulonDB terms cover (a match needs F-score ≥ 0.5 and at least two shared genes); see `coverage/README.md` |
 
 The input and output tables are stored in `data/`, so `02_draw_figures.py` can be run on its own.
