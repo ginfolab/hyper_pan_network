@@ -14,6 +14,12 @@ Each script states its inputs and usage in its header.
 
 In both benchmarks a term or complex is matched only by a unit or gene-order block that shares at least two genes with it (`MIN_SHARED` in the scripts); F-score thresholds are 0.8 and 0.5.
 
+## `AP_cluster_checks/`
+
+| Script | Analysis |
+|---|---|
+| `correlation_sign_within_clusters.py` | Sign of the Pearson correlation between genes that share an AP cluster, for all clusters and for the gene pairs of the core network |
+
 ## `U_threshold_sensitivity/`
 
 | Script | Analysis |
@@ -23,6 +29,7 @@ In both benchmarks a term or complex is matched only by a unit or gene-order blo
 | `groups_clades/run_U.sh` | Runs the unit and group pipeline (copies of `02_units_groups_Figure5` steps 10–16) at a given U |
 | `groups_clades/Usens_clades.R` | Rebuilds the Figure 6 dataset clades from a given unit table |
 | `groups_clades/compare_U.py` | Compares units, groups and clades at U ≥ 12 / 15 / 18 with those at U ≥ 15 |
+| `groups_clades/figure5_hub_links.py` | Links between the hub modules of Figure 5 and their partner groups in the networks rebuilt at U ≥ 12 and U ≥ 18 |
 
 `run_U.sh` needs `pyfim`; set `PYFIM_DIR` if it is not on the Python path.
 
