@@ -10,7 +10,7 @@ Each script states its inputs and usage in its header.
 | `complex_benchmark.R`, `complex_benchmark_plot.py` | Units compared with *E. coli* protein complexes (Complex Portal; Figure S15) |
 | `strand_blocks.R` | Strand-aware genome-order baselines (blocks of adjacent genes), sourced by the two benchmarks |
 | `unit_locus_span.R` | Number of genome loci spanned by each unit |
-| `AP_coclustering_equivalence_check.R` | Compares the hyperedge support U with a plain count of AP co-clustering per gene pair |
+| `AP_coclustering_equivalence_check.R` | Compares U with a plain count of AP co-clustering per gene pair, for all pairs and for the clique expansion of the closed itemsets at U ≥ 15 |
 
 In both benchmarks a term or complex is matched only by a unit or gene-order block that shares at least two genes with it (`MIN_SHARED` in the scripts); F-score thresholds are 0.8 and 0.5.
 

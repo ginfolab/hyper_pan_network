@@ -16,6 +16,8 @@ Scripts that draw the figures and tables of the paper. Most `.R` scripts compute
 | `Figure2_plot.py` | Figure 2 |
 | `FigureS2_metrics.R`, `FigureS2_plot.py` | Figure S2: density, scale-free R² and modularity vs density |
 | `FigureS3.R`, `FigureS3_plot.py` | Figure S3: precision and recall of the module–operon mapping |
+| `matched_network_size.R` | The five networks at the same number of genes (matched operons, modularity, clustering coefficient) and the modularity of degree-preserving random networks |
+| `data/Figure2_new_data.csv` | Data of Figure 2 (output of `Figure2.R`): size, modularity, clustering coefficient, density and matched operons of each network at every U |
 | `ica_votes_base300.py` | ICA network: per-dataset iModulons → gene-pair support |
 | `settings_grids/` | Choice of the WGCNA setting (60 settings: `wgcna_edges.py`, `wgcna_settings_grid.R`) and of the ICA setting (72 settings: `ica_settings_grid.R`) |
 | `ica_production/` | ICA runs on a PBS cluster (`prod.sh`, `job_ica3.sh`, `votes.sh`) |
