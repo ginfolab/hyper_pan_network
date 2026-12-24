@@ -1,0 +1,107 @@
+Dataset,Clade,Branch,stability_bootstrap_units,stability_subsample_datasets
+GSE96551,Clade_3,C3-i,0.549,0.963
+GSE165009,Clade_3,C3-i,0.953,0.982
+GSE96573,Clade_3,C3-i,0.922,0.986
+GSE191313,Clade_3,C3-i,0.91,0.979
+GSE102381,Clade_3,C3-i,0.927,0.986
+GSE144943,Clade_3,C3-i,0.92,0.978
+GSE161794,Clade_3,C3-i,0.932,0.985
+GSE208658,Clade_3,C3-i,0.906,0.963
+GSE152664,Clade_3,C3-i,0.862,0.982
+GSE67402,Clade_3,C3-i,0.792,0.975
+GSE149666,Clade_3,C3-ii (non-standard libraries),1.0,1.0
+GSE73673,Clade_3,C3-ii (non-standard libraries),0.999,1.0
+GSE58927,Clade_3,C3-ii (non-standard libraries),1.0,1.0
+GSE95318,Clade_3,C3-ii (non-standard libraries),1.0,1.0
+GSE64848,Clade_3,C3-ii (non-standard libraries),1.0,1.0
+GSE45443,Clade_3,C3-ii (non-standard libraries),1.0,1.0
+GSE165421,Clade_3,C3-ii (non-standard libraries),1.0,1.0
+GSE211026,Clade_3,C3-ii (non-standard libraries),1.0,1.0
+GSE58325,Clade_3,C3-ii (non-standard libraries),1.0,1.0
+GSE103421,Clade_3,C3-ii (non-standard libraries),0.996,1.0
+GSE168963,Clade_3,C3-ii (non-standard libraries),1.0,1.0
+GSE152974,Clade_3,C3-ii (non-standard libraries),0.979,0.999
+GSE212408,Clade_3,C3-ii (non-standard libraries),1.0,1.0
+GSE104504,Clade_3,C3-ii (non-standard libraries),0.687,0.679
+GSE224608,Clade_3,C3-ii (non-standard libraries),0.992,1.0
+GSE88835,Clade_3,C3-ii (non-standard libraries),0.978,1.0
+GSE98890,Clade_3,C3-ii (non-standard libraries),0.873,0.994
+GSE108846,Clade_2,"C2-i (diverse/clinical strains, older)",0.833,0.99
+GSE74809,Clade_2,"C2-i (diverse/clinical strains, older)",0.855,0.946
+GSE158899,Clade_2,"C2-i (diverse/clinical strains, older)",0.96,0.992
+GSE102672,Clade_2,"C2-i (diverse/clinical strains, older)",0.978,0.991
+GSE48151,Clade_2,"C2-i (diverse/clinical strains, older)",0.941,0.99
+GSE56372,Clade_2,"C2-i (diverse/clinical strains, older)",0.922,0.991
+GSE152619,Clade_2,C2-ii (starvation/stationary-rich),0.944,0.969
+GSE197880,Clade_2,C2-ii (starvation/stationary-rich),0.954,0.968
+GSE235465,Clade_2,C2-ii (starvation/stationary-rich),0.962,0.984
+GSE108190,Clade_2,C2-ii (starvation/stationary-rich),0.989,0.992
+GSE220559,Clade_2,C2-ii (starvation/stationary-rich),0.989,0.995
+GSE219270,Clade_2,C2-ii (starvation/stationary-rich),0.97,0.97
+GSE226643,Clade_2,C2-ii (starvation/stationary-rich),0.986,0.995
+GSE130799,Clade_2,C2-ii (starvation/stationary-rich),0.985,0.993
+GSE221155,Clade_2,C2-ii (starvation/stationary-rich),0.904,0.98
+GSE191073,Clade_2,C2-ii (starvation/stationary-rich),0.915,0.982
+GSE228761,Clade_2,C2-ii (starvation/stationary-rich),0.976,0.995
+GSE158198,Clade_2,C2-ii (starvation/stationary-rich),0.978,0.994
+GSE133607,Clade_2,C2-ii (starvation/stationary-rich),0.929,0.992
+GSE194037,Clade_2,C2-ii (starvation/stationary-rich),0.579,0.676
+GSE111317,Clade_2,C2-ii (starvation/stationary-rich),0.989,0.996
+GSE54904,Clade_2,C2-ii (starvation/stationary-rich),0.987,0.997
+GSE90743,Clade_2,C2-ii (starvation/stationary-rich),0.977,0.99
+GSE107833,Clade_2,C2-ii (starvation/stationary-rich),0.956,0.962
+GSE182695,Clade_2,C2-ii (starvation/stationary-rich),0.934,0.984
+GSE140478,Clade_2,C2-ii (starvation/stationary-rich),0.962,0.991
+GSE82341,Clade_2,C2-ii (starvation/stationary-rich),0.98,0.994
+GSE165151,Clade_2,C2-ii (starvation/stationary-rich),0.905,0.967
+GSE161795,Clade_2,C2-ii (starvation/stationary-rich),0.868,0.914
+GSE185892,Clade_2,C2-ii (starvation/stationary-rich),0.97,0.998
+GSE168336,Clade_2,C2-ii (starvation/stationary-rich),0.978,0.998
+GSE205717,Clade_2,C2-ii (starvation/stationary-rich),0.975,0.995
+GSE197541,Clade_2,C2-iii (miniBac-seq lab),0.685,0.766
+GSE184365,Clade_2,C2-iii (miniBac-seq lab),0.886,0.954
+GSE195463,Clade_2,C2-iii (miniBac-seq lab),0.886,0.924
+GSE183363,Clade_2,C2-iv (growth-condition compendia; CRP/flagella high),0.572,0.607
+GSE78814,Clade_2,C2-iv (growth-condition compendia; CRP/flagella high),0.64,0.771
+GSE55199,Clade_2,C2-iv (growth-condition compendia; CRP/flagella high),0.898,0.991
+GSE107093,Clade_2,C2-iv (growth-condition compendia; CRP/flagella high),0.866,0.961
+GSE77325,Clade_2,C2-iv (growth-condition compendia; CRP/flagella high),0.945,0.991
+GSE94117,Clade_2,C2-iv (growth-condition compendia; CRP/flagella high),0.937,0.965
+GSE156143,Clade_2,C2-iv (growth-condition compendia; CRP/flagella high),0.642,0.781
+GSE221706,Clade_2,C2-iv (growth-condition compendia; CRP/flagella high),0.612,0.783
+GSE120789,Clade_1,C1-singleton,0.988,0.996
+GSE160082,Clade_1,C1-singleton,0.378,0.296
+GSE169499,Clade_1,C1-nucleoid/supercoiling,0.614,0.599
+GSE40313,Clade_1,C1-nucleoid/supercoiling,0.33,0.391
+GSE114358,Clade_1,C1-ALE (evolved strains; Fur/ModE high),0.934,0.986
+GSE122779,Clade_1,C1-ALE (evolved strains; Fur/ModE high),0.994,0.995
+GSE164236,Clade_1,C1-ALE (evolved strains; Fur/ModE high),0.78,0.87
+GSE111094,Clade_1,C1-ALE (evolved strains; Fur/ModE high),0.99,0.996
+GSE224889,Clade_1,C1-ALE (evolved strains; Fur/ModE high),0.999,0.996
+GSE135516,Clade_1,C1-ALE (evolved strains; Fur/ModE high),0.999,0.998
+GSE221314,Clade_1,C1-ALE (evolved strains; Fur/ModE high),0.998,0.995
+GSE85914,Clade_1,C1-ALE (evolved strains; Fur/ModE high),0.904,0.972
+GSE173614,Clade_1,C1-singleton,0.296,0.218
+GSE174487,Clade_1,C1-nucleoid/supercoiling,0.065,0.067
+GSE134667,Clade_1,C1-nucleoid/supercoiling,0.078,0.038
+GSE82343,Clade_1,C1-nucleoid/supercoiling,0.065,0.052
+GSE174575,Clade_1,C1-single-perturbation compendia (ppGpp/ribosome high),0.689,0.518
+GSE227624,Clade_1,C1-single-perturbation compendia (ppGpp/ribosome high),0.957,0.988
+GSE110137,Clade_1,C1-single-perturbation compendia (ppGpp/ribosome high),0.876,0.953
+GSE95575,Clade_1,C1-single-perturbation compendia (ppGpp/ribosome high),0.986,0.985
+GSE122295,Clade_1,C1-single-perturbation compendia (ppGpp/ribosome high),0.765,0.696
+GSE97944,Clade_1,C1-single-perturbation compendia (ppGpp/ribosome high),0.957,0.945
+GSE143855,Clade_1,C1-single-perturbation compendia (ppGpp/ribosome high),0.985,0.971
+GSE225096,Clade_1,C1-single-perturbation compendia (ppGpp/ribosome high),0.982,0.949
+GSE159494,Clade_1,C1-single-perturbation compendia (ppGpp/ribosome high),0.767,0.764
+GSE144030,Clade_1,C1-single-perturbation compendia (ppGpp/ribosome high),0.541,0.486
+GSE224463,Clade_1,C1-single-perturbation compendia (ppGpp/ribosome high),0.402,0.42
+GSE206047,Clade_1,C1-antimicrobial/anaerobic,0.313,0.316
+GSE144604,Clade_1,C1-antimicrobial/anaerobic,0.412,0.326
+GSE175768,Clade_1,C1-antimicrobial/anaerobic,0.348,0.281
+GSE124673,Clade_1,C1-antimicrobial/anaerobic,0.497,0.383
+GSE71562,Clade_1,C1-antimicrobial/anaerobic,0.138,0.232
+GSE136977,Clade_1,C1-antimicrobial/anaerobic,0.698,0.503
+GSE202144,Clade_1,C1-antimicrobial/anaerobic,0.155,0.238
+GSE137362,Clade_1,C1-antimicrobial/anaerobic,0.187,0.133
+GSE199248,Clade_1,C1-antimicrobial/anaerobic,0.22,0.166

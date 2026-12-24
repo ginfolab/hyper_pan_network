@@ -1,12 +1,13 @@
 # =====================================================================================
 # FigureS3.R - Figure S3: precision and recall of the mapped (module, operon)
-# pairs (F >= 0.5) for the five networks of Figure 2, U = 5..70.
+# pairs (one-to-one, F >= 0.5, at least two shared genes) for the five networks of Figure 2, U = 5..70.
 # Same partitions and scoring as panel D of Figure2.R:
 #   original three: cluster_louvain(w = U^2, resolution 1), first level, seed 2026
-#   ICA:   cluster_louvain(w = s^2, resolution 8), first level, seed 2026
+#   ICA:   cluster_louvain(w = s^2, resolution 512), first level, seed 2026
 #   WGCNA: consensus top-2% TOM (U-th largest), hclust average + cutreeDynamic(deepSplit 4,
 #          minClusterSize 2) + consensus ME merge (cutHeight 0.25); grey dropped
-#   P = overlap/|module|, R = overlap/|operon| (full operon size), F = 2PR/(P+R); keep F >= 0.5
+#   P = overlap/|module|, R = overlap/|operon| (full operon size), F = 2PR/(P+R); keep F >= 0.5 and overlap >= 2,
+#   then match modules and operons one to one
 # Inputs: the edge lists, RegulonDB RDS and TPM workbook (project/), plus
 #   ica_pair_support_base300_s5.csv.gz and wgcna_cons_edges_top2pct.rds (made by Figure2.R).
 # Output: FigureS3_pairs.csv.gz (one row per mapped pair) and FigureS3_new_data.csv
@@ -21,12 +22,19 @@ SEED <- 2026; U_GRID <- 5:70; NCORE <- as.integer(Sys.getenv("NCORE", "8"))
 ref <- as.data.frame(readRDS(inp("The latest annotation of RegulonDB genes.RDS")))
 op <- ref[ref$Type == "Operon", ]; opg <- strsplit(op$Term_clustid, ", ", fixed = TRUE)
 op_long <- data.table(op = rep(seq_along(opg), lengths(opg)), gene = unlist(opg)); op_size <- op$Term_size
+# one-to-one matching: pairs are taken in the order of decreasing F (ties: more shared genes, then the order of the operon and of the module);
+# every module and every operon is used at most once
+one_to_one <- function(ov) {
+  o <- order(-round(ov$F, 9), -ov$N, ov$op, ov$mod); used_op <- used_mod <- integer(0); keep <- logical(nrow(ov))
+  for (i in o) if (!(ov$op[i] %in% used_op) && !(ov$mod[i] %in% used_mod)) { keep[i] <- TRUE; used_op <- c(used_op, ov$op[i]); used_mod <- c(used_mod, ov$mod[i]) }
+  ov[keep]
+}
 operon_pairs <- function(mem) {           # mapped (module, operon) pairs with their P and R
   m_size <- tabulate(mem); hit <- op_long[gene %in% names(mem)]
   if (!nrow(hit)) return(data.table())
   hit[, mod := mem[gene]]; ov <- hit[, .N, by = .(op, mod)]
   ov[, P := N / m_size[mod]][, R := N / op_size[op]][, F := 2 * P * R / (P + R)]
-  ov[F >= 0.5, .(op, mod, overlap = N, module_size = m_size[mod], operon_size = op_size[op], P, R, F)]
+  one_to_one(ov[F >= 0.5 - 1e-9 & N >= 2])[, .(op, mod, overlap = N, module_size = m_size[mod], operon_size = op_size[op], P, R, F)]
 }
 first_level <- function(cl) { m <- cl$memberships; if (is.null(m) || !nrow(m)) membership(cl) else m[1, ] }
 out <- list()
@@ -53,7 +61,7 @@ ica <- fread(cmd = paste("zcat", shQuote(inp("ica_pair_support_base300_s5.csv.gz
 for (u in U_GRID) {
   sub <- ica[s >= u]; if (!nrow(sub)) break
   g <- graph_from_data_frame(sub[, .(a, b)], directed = FALSE)
-  set.seed(SEED); cl <- cluster_louvain(g, weights = sub$s^2, resolution = 8)
+  set.seed(SEED); cl <- cluster_louvain(g, weights = sub$s^2, resolution = 512)
   pp <- operon_pairs(setNames(as.integer(factor(first_level(cl))), V(g)$name))
   if (nrow(pp)) out[[length(out) + 1]] <- pp[, `:=`(method = "ICA", U = u)]
 }

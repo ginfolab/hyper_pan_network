@@ -34,7 +34,7 @@ colnames(term2name) <- c("term", "name")
 # ==============================================================================
 all_genes_df <- data.frame()
 
-# --- A. Gephi modules ---
+# --- A. Louvain modules (igraph) ---
 clusters <- readRDS(file.path(gephi_path, "Gephi_cluster_info.RDS"))
 Final_step <- dim(clusters$memberships)[1]
 module_stats <- readRDS(file.path(gephi_path, "Ec_module_modularities.RDS")) 

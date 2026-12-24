@@ -11,21 +11,23 @@
 #   The latest annotation of RegulonDB genes.RDS            - RegulonDB terms (Type == "Operon" used)
 #   New_pangenome_Escherichia_coli_TPM5.xlsx - 106 TPM sheets (WGCNA arm)
 #   ica_pair_support_base300_s1.csv.gz    - from ica_votes_base300.py (ICA arm, all pairs with support >= 1)
-# Output (OUTDIR): fig2_original3.csv, fig2_ica.csv, fig2_wgcna.csv
+# Output (OUTDIR): fig2_original3.csv, fig2_ica.csv, fig2_wgcna.csv, wgcna_cons_edges_top2pct.rds (used by FigureS2_metrics.R and FigureS3.R)
 #
 # Panel definitions (as in the earlier scripts "Figure 2- Figure S3 .R" and
 # "External index module mapping of Operon's statistical graph.R"):
 #   A-C  unweighted graph of pairs with support >= U; modularity = Newman Q of the method's
 #        own partition on that graph; clustering = global transitivity.
-#   D    (module, operon) pairs with F >= 0.5; P = overlap/|module|, R = overlap/|operon|
-#        (full operon size); counted per row, as calculate_module_scores does.
+#   D    operons matched one to one by a module, with F >= 0.5 and at least two shared genes; P = overlap/|module|,
+#        R = overlap/|operon| (full operon size). One shared gene is enough for F = 0.5 when the module
+#        and the operon are small, so pairs that share a single gene are not counted.
 # Partitions:
 #   original three: A-C cluster_louvain(unweighted); D cluster_louvain(w = U^2, res = 1),
 #                   first level.  set.seed(2026) before every Louvain call.
-#   ICA:   cluster_louvain(w = s^2, resolution = 8), first level, seed 2026 (grid-best).
+#   ICA:   A-C cluster_louvain(unweighted); D cluster_louvain(w = s^2, resolution = 512), first level
+#          (best of 72 settings, see ica_settings_grid.R).
 #   WGCNA: beta 12 unsigned TOM, top 2% pairs per dataset, consensus = U-th largest value,
 #          hclust(average) + cutreeDynamic(deepSplit 4, minClusterSize 2) + consensus ME
-#          merge (max dissimilarity, cutHeight 0.25); grey genes dropped (grid-best).
+#          merge (max dissimilarity, cutHeight 0.25); grey genes dropped (best of 60 settings).
 # =====================================================================================
 suppressMessages({library(igraph); library(data.table); library(parallel)
                   library(WGCNA); library(dynamicTreeCut); library(fastcluster); library(readxl)})
@@ -37,12 +39,19 @@ inp <- function(f) file.path(INDIR, f)
 ref <- as.data.frame(readRDS(inp("The latest annotation of RegulonDB genes.RDS")))
 op <- ref[ref$Type == "Operon", ]; opg <- strsplit(op$Term_clustid, ", ", fixed = TRUE)
 op_long <- data.table(op = rep(seq_along(opg), lengths(opg)), gene = unlist(opg)); op_size <- op$Term_size
+# one-to-one matching: pairs are taken in the order of decreasing F (ties: more shared genes, then the order of the operon and of the module);
+# every module and every operon is used at most once
+one_to_one <- function(ov) {
+  o <- order(-round(ov$F, 9), -ov$N, ov$op, ov$mod); used_op <- used_mod <- integer(0); keep <- logical(nrow(ov))
+  for (i in o) if (!(ov$op[i] %in% used_op) && !(ov$mod[i] %in% used_mod)) { keep[i] <- TRUE; used_op <- c(used_op, ov$op[i]); used_mod <- c(used_mod, ov$mod[i]) }
+  ov[keep]
+}
 operon_map <- function(mem) {
   m_size <- tabulate(mem); hit <- op_long[gene %in% names(mem)]
   if (!nrow(hit)) return(c(pairs = 0, operons = 0))
   hit[, mod := mem[gene]]; ov <- hit[, .N, by = .(op, mod)]
   ov[, P := N / m_size[mod]][, R := N / op_size[op]][, F := 2 * P * R / (P + R)]
-  k <- ov[F >= 0.5]; c(pairs = nrow(k), operons = uniqueN(k$op))
+  k <- one_to_one(ov[F >= 0.5 - 1e-9 & N >= 2]); c(pairs = nrow(k), operons = uniqueN(k$op))
 }
 first_level <- function(cl) { m <- cl$memberships; if (is.null(m) || !nrow(m)) membership(cl) else m[1, ] }
 
@@ -70,18 +79,18 @@ for (nm in names(nets)) {
 }
 fwrite(rbindlist(rows), file.path(OUTDIR, "fig2_original3.csv"))
 
-## ---- 2. ICA arm: votes from ica_votes_base300.py, Louvain res 8, w = s^2 ----------------
+## ---- 2. ICA arm: votes from ica_votes_base300.py; D: Louvain resolution 512, w = s^2 --------
 ica <- fread(cmd = paste("zcat", shQuote(inp("ica_pair_support_base300_s1.csv.gz"))))
 ir <- list()
 for (u in 1:U_MAX) {
   sub <- ica[s >= u]; if (!nrow(sub)) break
   g <- graph_from_data_frame(sub[, .(a, b)], directed = FALSE)
-  set.seed(SEED); cl <- cluster_louvain(g, weights = sub$s^2, resolution = 8)
-  mem <- setNames(as.integer(factor(first_level(cl))), V(g)$name)
-  om <- if (u %in% U_D) operon_map(mem) else c(pairs = NA, operons = NA)
+  set.seed(SEED); cA <- cluster_louvain(g, weights = NA); mem <- NULL; om <- c(pairs = NA, operons = NA)
+  if (u %in% U_D) { set.seed(SEED); cl <- cluster_louvain(g, weights = sub$s^2, resolution = 512)
+                    mem <- setNames(as.integer(factor(first_level(cl))), V(g)$name); om <- operon_map(mem) }
   ir[[length(ir) + 1]] <- data.table(method = "ICA", U = u, n_nodes = vcount(g), n_edges = ecount(g),
-    avg_degree = mean(degree(g)), modularity = modularity(g, mem), clustering = transitivity(g, type = "global"),
-    density = edge_density(g), n_communities = max(mem), n_modules_D = max(mem),
+    avg_degree = mean(degree(g)), modularity = modularity(cA), clustering = transitivity(g, type = "global"),
+    density = edge_density(g), n_communities = length(sizes(cA)), n_modules_D = if (is.null(mem)) NA else max(mem),
     operon_pairs_D = om[["pairs"]], operons_D = om[["operons"]])
 }
 fwrite(rbindlist(ir), file.path(OUTDIR, "fig2_ica.csv"))
@@ -110,7 +119,7 @@ one_ds <- function(k) {                            # per-dataset TOM, top 2% of 
 }
 edges <- rbindlist(mclapply(seq_along(am), one_ds, mc.cores = NCORE, mc.preschedule = FALSE))
 setorder(edges, a, b, -v); edges[, rk := seq_len(.N), by = .(a, b)]   # rk == U  ->  U-th largest
-cons <- edges[, .(a, b, v, rk)]; rm(edges); invisible(gc())   # rk runs to 70: no pair is in more than 70 datasets' top 2%
+cons <- edges[, .(a, b, v, rk)]; rm(edges); invisible(gc()); saveRDS(cons, file.path(OUTDIR, "wgcna_cons_edges_top2pct.rds"))   # rk runs to 70: no pair is in more than 70 datasets' top 2%
 cons_ME_diss <- function(lab_vec) {
   mods <- sort(setdiff(unique(lab_vec), 0)); nm <- length(mods); if (nm < 2) return(NULL)
   Dlist <- list()

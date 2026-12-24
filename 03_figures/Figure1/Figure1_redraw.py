@@ -1,6 +1,6 @@
-# Figure 1 redrawn in the style of the submitted figure (2026-12-22).
+# Figure 1: conceptual framework and construction workflow.
 # Panel A: example of four datasets, six genes. Every U value is COUNTED from the toy networks/clusters below.
-# Panel B: workflow; the network and hyperedge drawings of steps 2-5 are cropped from the submitted artwork.
+# Panel B: workflow; the network and hyperedge drawings of steps 2-5 are cropped from the BioRender artwork.
 # Usage: python Figure1_redraw.py Figure1B_original_artwork.png OUT_PREFIX      (needs matplotlib, shapely, pillow)
 import sys, logging, itertools
 from collections import Counter

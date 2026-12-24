@@ -225,14 +225,10 @@ p_log_scaling <- ggplot(plot_data, aes(x = log(Size), y = log(Q_c))) +
   theme_bw(base_size = 14) +
   theme(
     panel.grid.minor = element_blank(),
-    plot.title = element_text(face = "bold", size = 14, hjust = 0.5),
-    plot.subtitle = element_text(size = 11, hjust = 0.5, color = "gray30"),
     axis.title = element_text(face = "bold")
   ) +
-  # axes and title
+  # axes
   labs(
-    title = "Empirical Power-Law Decoupling of Module Modularity",
-    subtitle = sprintf("Fitted Scaling Factor: k = %.3f (R² = %.3f, p < 2.2e-16)", slope_k, r_squared),
     x = expression(bold(log(Module~Size))),
     y = expression(bold(log(Raw~Modularity~Q[c])))
   ) +

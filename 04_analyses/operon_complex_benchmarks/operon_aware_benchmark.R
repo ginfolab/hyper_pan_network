@@ -7,6 +7,7 @@
 # Run from a folder that holds the inputs below, or set BASE / UNITS / GENE_INFO / STRAND_LIB.
 suppressMessages(library(data.table))
 EPS <- 1e-9   # [fixed 2026-12-16] F = 0.8 exactly can evaluate to 0.7999... in floating point (e.g. operon glgBXCAP); thresholds use a tolerance
+MIN_SHARED <- as.integer(Sys.getenv("MIN_SHARED", "2"))   # a term and a unit (or block) match only if they share at least this many genes
 B <- Sys.getenv("BASE", "/Users/jiangzhenbo/Desktop/Rwork/test/New_Escherichia_coli/")
 UNITS <- Sys.getenv("UNITS", paste0(B, "FigureS9B_scheme2/inputs/units_666_genes.csv"))   # units (same table as grp2_units_hyper.csv in the Groups folder)
 A <- as.data.table(readRDS(paste0(B, "Module_Gene_Region_Annotation.RDS")))
@@ -22,11 +23,11 @@ pos <- data.table(gene = go, idx = seq_along(go))[!duplicated(gene)]
 cp <- pos[gene %in% unique(A$Ec_clustid)][order(idx)][, block := cumsum(c(1, diff(idx) != 1))]
 adj <- cp[, .(id = paste0("Adj_", block), gene)]   # 694 blocks, median 2 genes
 
-# Gene-level P/R/F exactly as Figure 4 (checked: reproduces all 5,772 unit-term F values)
+# Gene-level P/R/F as in Figure 4; only pairs with at least MIN_SHARED shared genes are kept
 map_terms <- function(ent) {
   ent <- unique(ent); sz <- ent[, .(Size_only_K12 = sum(gene %in% k12set)), by = id]
   ov <- merge(ent, unique(tl[, .(Function_term, Type, Term_size, gene)]), by = "gene", allow.cartesian = TRUE)[, .(ov = .N), by = .(id, Function_term, Type, Term_size)]
-  ov <- merge(ov, sz, by = "id"); ov[, `:=`(P = ov / Size_only_K12, R = ov / Term_size)][, F := ifelse(P + R > 0, 2*P*R/(P+R), 0)]; ov[]
+  ov <- merge(ov, sz, by = "id"); ov[, `:=`(P = ov / Size_only_K12, R = ov / Term_size)][, F := ifelse(P + R > 0, 2*P*R/(P+R), 0)]; ov[ov >= MIN_SHARED]
 }
 # Transcription units: RegulonDB operons; a gene in no operon is its own unit
 g2op <- unique(tl[Type == "Operon", .(gene, op = Function_term)])

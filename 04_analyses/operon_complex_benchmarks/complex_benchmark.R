@@ -10,6 +10,7 @@
 # strand_blocks.R and K12_gene_info_precise-db.csv), complex_cross_locus_matches.csv and complex_cross_locus_matches_per_complex.csv.
 suppressMessages(library(data.table))
 EPS <- 1e-9   # [fixed 2026-12-16] tolerance for F thresholds (F = 0.8 exactly can evaluate to 0.7999... in floating point)
+MIN_SHARED <- as.integer(Sys.getenv("MIN_SHARED", "2"))   # a complex and a unit (or block) match only if they share at least this many genes
 B <- Sys.getenv("BASE", "/Users/jiangzhenbo/Desktop/Rwork/test/New_Escherichia_coli/")
 UP <- Sys.getenv("UNIPROT", paste0(B, "Complex_benchmark/UniProt.tsv"))
 CP <- Sys.getenv("CPX", paste0(B, "Complex_benchmark/83333.tsv"))
@@ -39,7 +40,7 @@ term_ops <- opmap(tl); nop <- term_ops[, .(n_op = uniqueN(op)), by = term]; mult
 score <- function(ent) {
   e <- unique(ent); sz <- e[, .(S = sum(gene %in% k12set)), by = id]
   ov <- merge(e, tl, by = "gene", allow.cartesian = TRUE)[, .(ov = .N), by = .(id, term)]
-  ov <- merge(merge(ov, sz, by = "id"), tsz, by = "term"); ov[, `:=`(P = ov / S, Rr = ov / Term_size)][, F := 2*P*Rr/(P+Rr)]
+  ov <- merge(merge(ov, sz, by = "id"), tsz, by = "term"); ov <- ov[ov >= MIN_SHARED]; ov[, `:=`(P = ov / S, Rr = ov / Term_size)][, F := 2*P*Rr/(P+Rr)]
   g <- ov[, .(bestF = max(F)), by = term]
   eo <- opmap(e[gene %in% k12set, .(id, gene)]); esz <- eo[, .(n_eop = .N), by = id]
   oo <- merge(eo, term_ops[term %in% multi], by = "op", allow.cartesian = TRUE)[, .(ov = .N), by = .(id, term)]
@@ -55,7 +56,7 @@ rnd <- rbindlist(lapply(1:200, function(i) { x <- copy(ul); x[, gene := sample(g
 fwrite(res, "complex_benchmark_long.csv"); fwrite(rnd, "complex_benchmark_random_reps.csv")
 bf <- function(ent) { e <- unique(ent); sz <- e[, .(S = sum(gene %in% k12set)), by = id]
   ov <- merge(e, tl, by = "gene", allow.cartesian = TRUE)[, .(ov = .N), by = .(id, term)]
-  ov <- merge(merge(ov, sz, by = "id"), tsz, by = "term"); ov[, F := 2*(ov/S)*(ov/Term_size)/((ov/S)+(ov/Term_size))]; ov[, .SD[which.max(F)], by = term] }
+  ov <- merge(merge(ov, sz, by = "id"), tsz, by = "term")[ov >= MIN_SHARED]; ov[, F := 2*(ov/S)*(ov/Term_size)/((ov/S)+(ov/Term_size))]; ov[, .SD[which.max(F)], by = term] }
 bu <- bf(ul); ba <- bf(adj)
 cmp <- merge(merge(tsz, bu[, .(term, unit = id, F_unit = F)], by = "term", all.x = TRUE), ba[, .(term, F_adj = F)], by = "term", all.x = TRUE)
 cmp <- merge(cmp, unique(cp[, .(term = cpx, name = `Recommended name`)]), by = "term")[, multiTU := term %in% multi]

@@ -1,0 +1,12 @@
+subclade,clade,n,mean_stability_bootstrap,mean_stability_subsample,together_bootstrap
+"C3-i mixed, low yield",Clade_3,10,0.8673,0.97777,0.85491
+C3-ii rich or +aa medium,Clade_3,17,0.97082,0.98068,0.94324
+C2-i strain sets,Clade_2,6,0.91483,0.98353,0.873
+C2-ii mixed designs,Clade_2,26,0.94388,0.97201,0.90548
+C2-iii M63 minimal,Clade_2,3,0.819,0.88125,0.86533
+C2-iv carbon/growth series,Clade_2,8,0.764,0.85626,0.723
+C1 unassigned,Clade_1,3,0.554,0.50316,0.44733
+C1 LB mutant series,Clade_1,5,0.2304,0.22931,0.6865
+C1 M9 ALE / knockouts,Clade_1,8,0.94975,0.97609,0.90614
+C1 perturbation series,Clade_1,11,0.80973,0.78851,0.72218
+C1 M9 mixed designs,Clade_1,9,0.32978,0.28646,0.69939

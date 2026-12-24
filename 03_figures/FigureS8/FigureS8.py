@@ -1,4 +1,4 @@
-"""Figure S8 (revision, 2026-12-22): within-unit weighted density of the 152 scheme-2 units
+"""Figure S8: within-unit weighted density of the 152 units
 in the 106 datasets, in the order and with the clades and subregions of Figure 6.
 
 Usage:
@@ -10,9 +10,9 @@ Usage:
   REGION_MAP       Figure6_scheme2_2026-12-17/Unit_Region_Mapping_scheme2.txt
   OUT_DIR          folder for FigureS8_scheme2.png and FigureS8_density_by_unit_dataset.csv
 
-Density, as in the submitted Figure S8 code: (d_S_IM + d_U_IM) / possible pairs of the unit genes
+Density: (d_S_IM + d_U_IM) / possible pairs of the unit genes
 present in the dataset's top-5% network; 0 where the unit is not cohesive (fewer than 3 genes in the
-network, or Q_c < 0 or missing). Scaled as in the submitted figure: log(1 + 15x), then min-max over
+network, or Q_c < 0 or missing). Scaled as log(1 + 15x), then min-max over
 the whole matrix.
 """
 import sys, os, itertools

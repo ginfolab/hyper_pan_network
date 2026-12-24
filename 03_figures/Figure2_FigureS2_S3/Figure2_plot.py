@@ -9,7 +9,7 @@ Networks with fewer than 30 nodes are left out of panels A-C (Q and C are not me
 Lines only; the one marker is the star at each curve's first peak (green dotted line: U = 15).
 Star = first peak of each curve: the first local maximum met when U increases
 (in C, read from right to left), ignoring wiggles whose prominence is < 2.5 % of that curve's range.
-Text: titles and axis labels 10 pt, legend 9 pt, ticks 8 pt (smallest 8 pt at 7.2 in wide).
+Text: axis labels 10 pt, legend 9 pt, ticks 8 pt (smallest 8 pt at 7.2 in wide).
 """
 import sys
 from pathlib import Path
@@ -93,10 +93,10 @@ for ax in (ax_a, ax_b, ax_d):
 ax_c.axvline(h15.n_nodes, color="darkgreen", ls=":", lw=1.0, zorder=0)
 ax_c.text(h15.n_nodes + 150, 1.0, f"U = 15 ({int(h15.n_nodes):,} nodes)", transform=ax_c.get_xaxis_transform(),
           fontsize=9, color="darkgreen", va="top")
-ax_a.set(xlabel="Universality cutoff (U)", ylabel="Modularity (Q)", title="Modularity")
-ax_b.set(xlabel="Universality cutoff (U)", ylabel="Clustering coefficient", title="Clustering coefficient")
-ax_c.set(xlabel="Number of nodes", ylabel="Modularity (Q)", title="Modularity vs. network size")
-ax_d.set(xlabel="Universality cutoff (U)", ylabel="Mapped operons (F ≥ 0.5)", title="Operons mapped by modules")
+ax_a.set(xlabel="Universality cutoff (U)", ylabel="Modularity (Q)")
+ax_b.set(xlabel="Universality cutoff (U)", ylabel="Clustering coefficient")
+ax_c.set(xlabel="Number of nodes", ylabel="Modularity (Q)")
+ax_d.set(xlabel="Universality cutoff (U)", ylabel="Mapped operons\n(one-to-one, F ≥ 0.5)")
 for ax in axs.flat:
     ax.margins(y=0.04)
 

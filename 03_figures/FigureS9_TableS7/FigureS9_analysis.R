@@ -1,4 +1,4 @@
-# Figure S9A/S9B and their statistics with the Figure 6 clades (36/43/27) and regions.
+# Figure S9B and its statistics with the Figure 6 clades (36/43/27) and regions. Figure S9A: FigureS9A_units.py.
 # Usage: Rscript FigureS9_analysis.R <New_Escherichia_coli folder> [output folder]
 # Inputs (under the base folder):
 #   FigureS9B_scheme2/Raw_Weighted_Top5PCT_withModularity_PCC1_scheme2_units.csv   (152 units x 106 datasets; edge strengths, Q_c)
@@ -7,7 +7,6 @@
 #   Figure6_scheme2_2026-12-17/Dataset_Clade_Mapping_scheme2.txt, Unit_Region_Mapping_scheme2.txt
 #   Figure6_scheme2_2026-12-17/Bootstrap_2026-12-19/Figure6_clade_stability_per_dataset.csv
 #   Dataset_features_curated.csv                                                   (column `mapping` = mapping rate, %)
-#   PCC/Raw_Weighted_7State_Top5PCT_withModularity_PCC1.csv, Module_Gene_Region_Annotation.RDS  (Figure S9A, original modules)
 suppressMessages({library(data.table); library(dplyr); library(tidyr); library(stringr); library(lme4); library(lmerTest)
   library(ggplot2); library(patchwork); library(ggrepel)})
 args <- commandArgs(TRUE); B <- if (length(args)) args[1] else "."; OUT <- if (length(args) > 1) args[2] else "."
@@ -84,54 +83,15 @@ panel <- function(e, lab = FALSE) {
     geom_errorbar(aes(xmin = pmax(0, x - xs), xmax = pmin(mx, x + xs)), orientation = "y", color = "grey75", width = 0, linewidth = 0.4, alpha = 0.5) +
     geom_point(aes(fill = Region, shape = Region), color = "#2C3E50", size = 2.6, stroke = 0.5, alpha = 0.85)
   if (lab) g <- g + geom_text_repel(data = filter(p, Group %in% "G1"), aes(label = Community), size = 2.6, color = "#C0392B", fontface = "bold",
-                                    max.overlaps = 100, box.padding = 0.6, point.padding = 0.4, segment.color = "grey30", segment.size = 0.4, min.segment.length = 0, seed = 2026)
+                                    max.overlaps = 100, box.padding = 0.75, point.padding = 0.4, force = 4, segment.color = "grey30", segment.size = 0.4, min.segment.length = 0, seed = 2026)
   g + scale_fill_manual(name = "Region (Figure 6):", values = pal, labels = c("Region 1", "Region 2")) +
     scale_shape_manual(name = "Region (Figure 6):", values = c(Region_1 = 21, Region_2 = 24), labels = c("Region 1", "Region 2")) +
-    coord_fixed(xlim = c(0, mx), ylim = c(0, mx)) + labs(title = e, x = "Clade 1 (mean strength per gene)", y = "Clade 2 (mean strength per gene)") +
+    coord_fixed(xlim = c(0, mx), ylim = c(0, mx)) + labs(x = sprintf("Clade 1 (mean %s strength per gene)", e), y = sprintf("Clade 2 (mean %s strength per gene)", e)) +
     theme_minimal() + theme(panel.border = element_rect(color = "#2C3E50", fill = NA, linewidth = 0.8),
       panel.grid.major = element_line(color = "grey92", linetype = "dotted"), panel.grid.minor = element_blank(),
-      plot.title = element_text(size = 11, face = "bold", color = "#2C3E50", hjust = 0.5, margin = margin(b = 4)),
       axis.title = element_text(size = 9, face = "bold", color = "#2C3E50"), axis.text = element_text(size = 8, color = "grey30"), plot.margin = margin(4, 4, 4, 4))
 }
 pb <- ((panel("IM") + panel("IG", TRUE)) / (panel("CG") + panel("Acc"))) + plot_layout(guides = "collect") &
   theme(legend.position = "bottom", legend.title = element_text(size = 9, face = "bold"), legend.text = element_text(size = 9))
-pb <- pb + plot_annotation(title = "B. Edge strength per unit, Clade 1 vs Clade 2 (Regions 1 and 2)",
-  subtitle = sprintf("Points are units (%d); bars are SD over datasets; dashed line y = x. Labels: units of group G1.", nrow(ax)),
-  theme = theme(plot.title = element_text(size = 12, face = "bold", color = "#2C3E50", hjust = 0.5, margin = margin(b = 3)),
-                plot.subtitle = element_text(size = 9, face = "italic", color = "grey40", hjust = 0.5, margin = margin(b = 6))))
+pb <- pb + plot_annotation(title = "B", theme = theme(plot.title = element_text(size = 12, face = "bold", hjust = 0, margin = margin(b = 2))))   # panel letter only
 ggsave(file.path(OUT, "FigureS9B_new_clades.png"), pb, width = 7.2, height = 7.6, dpi = 300, bg = "white", device = ragg::agg_png)
-
-# ---- Figure S9A (original 617 modules and their regions; Figure 6 clade labels) ----
-A <- as.data.table(readRDS(f("Module_Gene_Region_Annotation.RDS"))); msize <- A[!is.na(Module), .(n = uniqueN(Ec_clustid)), by = Module]
-raw0 <- fread(f("PCC/Raw_Weighted_7State_Top5PCT_withModularity_PCC1.csv"))[, Clade := NULL]; raw0 <- merge(raw0, cl2, by = "Dataset")
-lv <- c("Not cohesive", "Low (0-25%)", "Medium-Low (25-50%)", "Medium-High (50-75%)", "High (75-100%)")
-rc <- raw0 %>% distinct(Community, Region) %>% left_join(rename(as.data.frame(msize), Community = Module), by = "Community") %>%
-  group_by(Region) %>% summarise(Gene_Count = sum(n), .groups = "drop") %>% mutate(Width_A = 0.2 + 0.7 * Gene_Count / max(Gene_Count))
-dc <- as.data.frame(raw0) %>% filter(!is.na(Region), !is.na(Clade))
-q <- quantile(dc %>% filter(Ratio_Silenced == 0, Modularity > 0) %>% pull(Modularity), c(0, .25, .5, .75, 1), na.rm = TRUE)
-dg <- dc %>% mutate(Modularity_Group = factor(case_when(Ratio_Silenced == 1 | is.na(Modularity) | Modularity <= 0 ~ lv[1],
-    Modularity <= q[2] ~ lv[2], Modularity <= q[3] ~ lv[3], Modularity <= q[4] ~ lv[4], TRUE ~ lv[5]), levels = lv)) %>%
-  count(Clade, Region, Modularity_Group, name = "Module_Count") %>% group_by(Clade, Region) %>%
-  mutate(Total_Modules = sum(Module_Count), Proportion = Module_Count / Total_Modules,
-         Label_Text = ifelse(Proportion > 0.05, sprintf("%.1f", Proportion * 100), ""), Dummy_X = "") %>% ungroup() %>% left_join(rc, by = "Region")
-fwrite(dg, file.path(OUT, "FigureS9A_new_clades_data.csv"))
-nn <- table(cl2$Clade)
-dg <- dg %>% mutate(Region = factor(Region, c("Region_1","Region_2","Region_3"), c("Region 1","Region 2","Region 3")),
-                    Clade = factor(Clade, names(nn), sprintf("Clade %s (n = %d)", 1:3, as.integer(nn))))
-pa <- ggplot(dg, aes(Dummy_X, Proportion, fill = Modularity_Group)) +
-  geom_col(aes(width = Width_A), position = "stack", color = "#2C3E50", linewidth = 0.4) +
-  geom_text(aes(label = Label_Text, color = Modularity_Group), position = position_stack(vjust = 0.5), fontface = "bold", size = 2.7) +
-  scale_color_manual(values = setNames(c("black", "black", "black", "white", "white"), lv), guide = "none") +
-  facet_grid(Clade ~ Region, switch = "y") +
-  scale_fill_manual(name = "Modularity quantiles:", values = setNames(c("#BDC3C7", "#AED6F1", "#5DADE2", "#2874A6", "#154360"), lv), drop = FALSE,
-                    guide = guide_legend(nrow = 2, byrow = TRUE)) +
-  scale_y_continuous(labels = function(x) x * 100, expand = c(0, 0)) +
-  labs(x = NULL, y = "Proportion of modules (%)", title = "A. Composition of modules by modularity") +
-  theme_minimal() + theme(strip.text.x = element_text(size = 10, face = "bold", color = "#2C3E50", margin = margin(b = 4)),
-    strip.text.y.left = element_text(size = 9, face = "bold", color = "#2C3E50", angle = 90, margin = margin(r = 4)),
-    axis.title.y = element_text(size = 10, face = "bold", color = "#2C3E50", margin = margin(r = 6)), axis.text.y = element_text(size = 8, color = "grey30"),
-    panel.grid = element_blank(), panel.border = element_rect(color = "#2C3E50", fill = NA, linewidth = 0.7),
-    plot.title = element_text(size = 12, face = "bold", hjust = 0.5, margin = margin(b = 8), color = "#2C3E50"),
-    legend.title = element_text(size = 9, face = "bold"), legend.text = element_text(size = 8), plot.margin = margin(8, 6, 8, 8),
-    axis.text.x = element_blank(), axis.ticks.x = element_blank(), legend.position = "bottom")
-ggsave(file.path(OUT, "FigureS9A_new_clades.png"), pa, width = 7.2, height = 6.2, dpi = 300, bg = "white", device = ragg::agg_png)

@@ -18,9 +18,19 @@ suppressMessages({
 base_dir <- Sys.getenv("BASE", "/Users/jiangzhenbo/Desktop/Rwork/test/New_Escherichia_coli")
 in_dir <- Sys.getenv("IN", ".")
 out_dir <- Sys.getenv("OUT", ".")
-NUDGE <- as.numeric(Sys.getenv("NUDGE", "1.2")); XMAX <- as.numeric(Sys.getenv("XMAX", "5.2"))  # label offset 1.7 -> 1.2 and radial limit 5.9 -> 5.2: same label angles, pies drawn larger
+XMAX <- 5.2  # radial limit; the rings end at 3.5
+PANEL_IN <- 10.3 / 3; IN2R <- (XMAX - 1) / (0.4 * PANEL_IN)  # radial data units per inch (coord_polar draws the limit at 0.4 of the panel side)
+# Labels outside the rings: X, Y = centre of the label in inches from the centre of the pie; at = where the leader line starts (0-1, clockwise from the top); r = radius of that point
+polar <- function(X, Y) data.frame(px = 1 + sqrt(X^2 + Y^2) * IN2R, py = (atan2(X, Y) / (2 * pi)) %% 1)
+outside_labels <- function(lab, at, X, Y, r = 3.35) {
+  p <- polar(X, Y); d <- data.frame(lab = lab, x = r, y = at, nx = p$px - r, ny = p$py - at)
+  geom_text_repel(data = d, aes(x = x, y = y, label = lab), nudge_x = d$nx, nudge_y = d$ny, force = 0, force_pull = 0, max.iter = 0, box.padding = 0.08, point.padding = 0, min.segment.length = 0, segment.size = 0.4, segment.color = "grey30", size = 3.5, lineheight = 1, family = "Liberation Sans", fontface = "bold", max.overlaps = Inf, seed = 1)
+}
+radial <- function() list(coord_polar(theta = "y", clip = "off"), scale_x_continuous(limits = c(1, XMAX), oob = scales::oob_keep), scale_y_continuous(limits = c(0, 1), oob = scales::oob_keep, expand = c(0, 0)), theme_void())
+mid <- function(d, state) d$label_pos[as.character(d$Mapping_state) == state]
+lab_of <- function(d, state, pct = TRUE) { k <- d[as.character(d$Mapping_state) == state, ]; paste0(state, "\n(n=", k$n, if (pct) paste0(", ", k$percentage, "%"), ")") }
 Perfect_F_Cut  <- 0.8  
-minOverlapSize <- as.numeric(Sys.getenv("MIN_OVERLAP", "2"))  # Partial Overlap now needs >= 2 shared genes (was 1)
+minOverlapSize <- as.numeric(Sys.getenv("MIN_OVERLAP", "2"))  # every match needs at least two shared genes
 
 message(">>> Reading base data...")
 # 1. Module-to-function mapping table
@@ -45,6 +55,7 @@ Module2Term <- Module2Function %>%
   select(Id, Module_size, Function_term, Type, Term_size, overlap_genes_count, Precision, Recall, F_score) %>%
   mutate(Type = case_when(Type == "RC_only" ~ "RC_strict", Type == "RC_muti" ~ "RC_extended", TRUE ~ Type)) %>%
   mutate(Mapping_state = case_when(
+    overlap_genes_count < minOverlapSize ~ "No_mapping",
     F_score >= Perfect_F_Cut ~ "Perfect_Match",
     Precision >= Perfect_F_Cut ~ "Module_is_Subset",
     Recall >= Perfect_F_Cut ~ "Module_Contains_Term",
@@ -70,11 +81,13 @@ Color_Map_mod <- c("Perfect_Match"="firebrick4", "Module_is_Subset"="darkkhaki",
 p_module <- ggplot() +
   geom_rect(data=outer_mod, aes(ymin=ymin, ymax=ymax, xmin=3.2, xmax=3.5, fill=Mapping_state), color="white", linewidth=0.3) + scale_fill_manual(values=Color_Map_mod, guide="none") +
   new_scale_fill() + geom_rect(data=inner_mod, aes(ymin=ymin, ymax=ymax, xmin=1, xmax=3, fill=Type), color="white", linewidth=0.4) + scale_fill_manual(values=Color_Type_mod, guide="none") +
-  geom_text(data=inner_mod %>% filter(percentage >= 50), aes(x=2.45, y=label_pos, label=paste0(Type, "\n(n=", n, ", ", percentage, "%)")), size=3.5, family="Liberation Sans", fontface="bold") +
-  geom_text_repel(data=bind_rows(outer_mod %>% ungroup() %>% filter(n>=45, Mapping_state != "No_mapping") %>% transmute(x=3.3, label_pos, lab=paste0(Mapping_state, "\n(n=", n, ")")), inner_mod %>% ungroup() %>% filter(percentage >= 8, percentage < 50) %>% transmute(x=2.6, label_pos, lab=paste0(Type, "\n(n=", n, ", ", percentage, "%)"))), aes(x=x, y=label_pos, label=lab), size=3.5, family="Liberation Sans", fontface="bold", min.segment.length=0, force=5, direction="y", segment.size=0.4, segment.color="grey50", nudge_x=NUDGE, max.overlaps=Inf) +
-  coord_polar(theta="y") + xlim(1, XMAX) + theme_void() +
-  labs(title = "A. Module Mapping State", subtitle = "What annotations do modules capture?") +
-  theme(plot.title = element_text(hjust=0.5, face="bold", size=12), plot.subtitle = element_text(hjust=0.5, size=10, color="grey30", margin=margin(b=10)))
+  geom_text(data=cbind(inner_mod %>% ungroup() %>% filter(Type == "Operon"), polar(0.12, -0.285)), aes(x=px, y=py, label=paste0(Type, "\n(n=", n, ", ", percentage, "%)")), size=3.5, lineheight=1, family="Liberation Sans", fontface="bold") +
+  outside_labels(lab = c(lab_of(filter(outer_mod, Type == "Operon"), "Perfect_Match", FALSE), lab_of(filter(outer_mod, Type == "Operon"), "Module_is_Subset", FALSE)),
+                 at = c(0.10, mid(filter(outer_mod, Type == "Operon"), "Module_is_Subset")), X = c(1.05, 0.22), Y = c(1.12, -1.15)) +
+  outside_labels(lab = with(filter(ungroup(inner_mod), Type %in% c("RC_strict", "No_mapping")), paste0(Type, "\n(n=", n, ", ", percentage, "%)")),
+                 at = c(inner_mod$label_pos[inner_mod$Type == "RC_strict"], 0.92), X = c(-1.18, -0.95), Y = c(-0.95, 1.12), r = c(2.5, 3.35)) +
+  radial() +
+  labs(tag = "A") + theme(plot.tag = element_text(face="bold", size=15), plot.tag.position = c(0.03, 0.97))
 
 # ==============================================================================
 # Part 2: operon view 
@@ -85,7 +98,7 @@ Mapping_order_op <- c("Perfect_Match", "Operon_is_Subset", "Operon_Contains_Modu
 Operon_all <- All_Annotations %>% filter(Type == "Operon") %>% select(Function_term) %>% distinct()
 Operon_Final <- Module2Function %>% filter(Type == "Operon") %>%
   select(Id, Function_term, Term_size, overlap_genes_count, Precision, Recall, F_score) %>%
-  mutate(Mapping_state = case_when(F_score >= Perfect_F_Cut ~ "Perfect_Match", Recall >= Perfect_F_Cut ~ "Operon_is_Subset", Precision >= Perfect_F_Cut ~ "Operon_Contains_Module", overlap_genes_count >= minOverlapSize ~ "Partial Overlap", TRUE ~ "No_mapping")) %>%
+  mutate(Mapping_state = case_when(overlap_genes_count < minOverlapSize ~ "No_mapping", F_score >= Perfect_F_Cut ~ "Perfect_Match", Recall >= Perfect_F_Cut ~ "Operon_is_Subset", Precision >= Perfect_F_Cut ~ "Operon_Contains_Module", overlap_genes_count >= minOverlapSize ~ "Partial Overlap", TRUE ~ "No_mapping")) %>%
   filter(Mapping_state != "No_mapping") %>% mutate(Mapping_state = factor(Mapping_state, levels = Mapping_order_op)) %>%
   group_by(Function_term) %>% arrange(Mapping_state, desc(F_score)) %>% slice(1) %>% ungroup() %>%
   right_join(Operon_all, by = "Function_term") %>%
@@ -99,11 +112,10 @@ Color_Map_op <- c("Perfect_Match"="firebrick4", "Operon_is_Subset"="darkkhaki", 
 p_operon <- ggplot() +
   geom_rect(data=outer_op, aes(ymin=ymin, ymax=ymax, xmin=3.2, xmax=3.5, fill=Mapping_state), color="white", linewidth=0.3) + scale_fill_manual(values=Color_Map_op, guide="none") +
   new_scale_fill() + geom_rect(data=inner_op, aes(ymin=ymin, ymax=ymax, xmin=1, xmax=3, fill=Type), color="white", linewidth=0.4) + scale_fill_manual(values=c("Operon"="lightsalmon3"), guide="none") +
-  geom_text(data=inner_op, aes(x=2, y=label_pos, label=paste0("Total ", Type, "s\n(n=", n, ")")), size=3.5, family="Liberation Sans", fontface="bold") +
-  geom_text_repel(data=outer_op %>% filter(percentage >= 4), aes(x=3.3, y=label_pos, label=paste0(Mapping_state, "\n(n=", n, ", ", percentage, "%)")), size=3.5, family="Liberation Sans", fontface="bold", min.segment.length=0, force=5, direction="y", segment.size=0.4, segment.color="grey50", nudge_x=NUDGE, max.overlaps=Inf) +
-  coord_polar(theta="y") + xlim(1, XMAX) + theme_void() +
-  labs(title = "B. Operon-centric Mapping State", subtitle = "How completely are Operons captured?") +
-  theme(plot.title = element_text(hjust=0.5, face="bold", size=12), plot.subtitle = element_text(hjust=0.5, size=10, color="grey30", margin=margin(b=10)))
+  geom_text(data=inner_op, aes(x=2, y=label_pos, label=paste0("Total ", Type, "s\n(n=", n, ")")), size=3.5, lineheight=1, family="Liberation Sans", fontface="bold", color="black") +
+  outside_labels(lab = sapply(c("Perfect_Match", "Operon_is_Subset", "Operon_Contains_Module", "Partial Overlap", "No_mapping"), lab_of, d = outer_op), at = c(0.10, mid(outer_op, "Operon_is_Subset"), mid(outer_op, "Operon_Contains_Module"), mid(outer_op, "Partial Overlap"), 0.90), X = c(1.02, 1.0, 0.0, -0.95, -1.02), Y = c(1.12, -1.0, -1.45, -1.0, 1.12)) +
+  radial() +
+  labs(tag = "B") + theme(plot.tag = element_text(face="bold", size=15), plot.tag.position = c(0.03, 0.97))
 
 # ==============================================================================
 # Part 3: regulon view 
@@ -114,7 +126,7 @@ Mapping_order_reg <- c("Perfect_Match", "Regulon_is_Subset", "Regulon_Contains_M
 Regulon_all <- All_Annotations %>% filter(Type == "Regulon") %>% select(Function_term) %>% distinct()
 Regulon_Final <- Module2Function %>% filter(Type == "Regulon") %>%
   select(Id, Function_term, Term_size, overlap_genes_count, Precision, Recall, F_score) %>%
-  mutate(Mapping_state = case_when(F_score >= Perfect_F_Cut ~ "Perfect_Match", Recall >= Perfect_F_Cut ~ "Regulon_is_Subset", Precision >= Perfect_F_Cut ~ "Regulon_Contains_Module", overlap_genes_count >= minOverlapSize ~ "Partial Overlap", TRUE ~ "No_mapping")) %>%
+  mutate(Mapping_state = case_when(overlap_genes_count < minOverlapSize ~ "No_mapping", F_score >= Perfect_F_Cut ~ "Perfect_Match", Recall >= Perfect_F_Cut ~ "Regulon_is_Subset", Precision >= Perfect_F_Cut ~ "Regulon_Contains_Module", overlap_genes_count >= minOverlapSize ~ "Partial Overlap", TRUE ~ "No_mapping")) %>%
   filter(Mapping_state != "No_mapping") %>% mutate(Mapping_state = factor(Mapping_state, levels = Mapping_order_reg)) %>%
   group_by(Function_term) %>% arrange(Mapping_state, desc(F_score)) %>% slice(1) %>% ungroup() %>%
   right_join(Regulon_all, by = "Function_term") %>%
@@ -128,29 +140,23 @@ Color_Map_reg <- c("Perfect_Match"="firebrick4", "Regulon_is_Subset"="darkkhaki"
 p_regulon <- ggplot() +
   geom_rect(data=outer_reg, aes(ymin=ymin, ymax=ymax, xmin=3.2, xmax=3.5, fill=Mapping_state), color="white", linewidth=0.3) + scale_fill_manual(values=Color_Map_reg, guide="none") +
   new_scale_fill() + geom_rect(data=inner_reg, aes(ymin=ymin, ymax=ymax, xmin=1, xmax=3, fill=Type), color="white", linewidth=0.4) + scale_fill_manual(values=c("Regulon"="dodgerblue4"), guide="none") +
-  geom_text(data=inner_reg, aes(x=2, y=label_pos, label=paste0("Total ", Type, "s\n(n=", n, ")")), size=3.5, family="Liberation Sans", fontface="bold") +
-  geom_text_repel(data=outer_reg %>% filter(percentage >= 4), aes(x=3.3, y=label_pos, label=paste0(Mapping_state, "\n(n=", n, ", ", percentage, "%)")), size=3.5, family="Liberation Sans", fontface="bold", min.segment.length=0, force=5, direction="y", segment.size=0.4, segment.color="grey50", nudge_x=NUDGE, max.overlaps=Inf) +
-  coord_polar(theta="y") + xlim(1, XMAX) + theme_void() +
-  labs(title = "C. Regulon-centric Mapping State", subtitle = "How completely are Regulons captured?") +
-  theme(plot.title = element_text(hjust=0.5, face="bold", size=12), plot.subtitle = element_text(hjust=0.5, size=10, color="grey30", margin=margin(b=10)))
+  geom_text(data=inner_reg, aes(x=2, y=label_pos, label=paste0("Total ", Type, "s\n(n=", n, ")")), size=3.5, lineheight=1, family="Liberation Sans", fontface="bold", color="white") +
+  outside_labels(lab = sapply(c("Perfect_Match", "Regulon_Contains_Module", "Partial Overlap", "No_mapping"), lab_of, d = outer_reg), at = c(mid(outer_reg, "Perfect_Match"), 0.44, mid(outer_reg, "Partial Overlap"), 0.90), X = c(0.88, 0.45, -1.15, -0.95), Y = c(1.15, -1.17, -0.95, 1.12)) +
+  radial() +
+  labs(tag = "C") + theme(plot.tag = element_text(face="bold", size=15), plot.tag.position = c(0.03, 0.97))
 
 # ==============================================================================
 # Part 4: combine and export (patchwork)
 # ==============================================================================
 message(">>> Combining the three charts with patchwork...")
 
-# arrange the three charts side by side with an overall title
-combined_plot <- p_module + p_operon + p_regulon + 
-  plot_layout(ncol = 3) +
-  plot_annotation(
-    title = "Comprehensive Mapping Evaluation of Core-Network Modules",
-    theme = theme(plot.title = element_text(size = 13, face = "bold", hjust = 0.5, margin = margin(b = 6)))
-  )
+# arrange the three charts side by side
+combined_plot <- p_module + p_operon + p_regulon + plot_layout(ncol = 3)
 
 # save as a wide high-resolution PDF
-W_IN <- as.numeric(Sys.getenv("W_IN", "10.3")); H_IN <- as.numeric(Sys.getenv("H_IN", "4.6"))  # 10.3 in wide (was 24 x 8): at 7.2 in print width the 10-pt labels stay >= 7 pt; titles 12 pt, subtitles 10 pt, inner labels for types >= 8 %
+W_IN <- as.numeric(Sys.getenv("W_IN", "10.3")); H_IN <- as.numeric(Sys.getenv("H_IN", "3.5"))  # 10.3 in wide (was 24 x 8): at 7.2 in print width the 10-pt labels stay >= 7 pt; inner labels for types >= 8 %
 output_pdf <- file.path(out_dir, "Figure4.pdf")
 ggsave(output_pdf, plot = combined_plot, width = W_IN, height = H_IN, device = cairo_pdf)
-ggsave(file.path(out_dir, "Figure4.png"), plot = combined_plot, width = W_IN, height = H_IN, dpi = 300, device = ragg::agg_png)
+ggsave(file.path(out_dir, "Figure4.png"), plot = combined_plot, width = W_IN, height = H_IN, dpi = 300, bg = "white", device = ragg::agg_png)
 
 message(">>> Done. Three-ring figure saved to: ", output_pdf)

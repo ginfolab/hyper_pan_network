@@ -87,14 +87,14 @@ Rscript "Create the Regulon and Regulon_combination files.R"
 ```
 
 ### Step 8: External Biological Benchmarking
-Benchmarks the derived core modules against the RegulonDB Operon reference. It computes Precision, Recall, and Mapped Counts across dynamic $U$ cutoffs, demonstrating the superior biological fidelity of the hyperedge-based method over traditional pairwise thresholds.
+Benchmarks the derived core modules against the RegulonDB Operon reference. It computes Precision, Recall, and Mapped Counts across $U$ cutoffs and counts every module–operon pair with F-score >= 0.5. Figure 2D and Figure S3 use a stricter rule: modules and operons are matched one to one and share at least two genes. They are computed by the scripts in [`../03_figures/Figure2_FigureS2_S3`](../03_figures/Figure2_FigureS2_S3).
 
 ```bash
 Rscript "External index module mapping of Operon's statistical graph.R"
 ```
 
 ### Step 9: Core Module Mapping & Threshold Optimization
-Systematically maps the finalized core communities against the full hierarchical RegulonDB tiers. It dynamically scans F-score thresholds (0.1 to 1.0) to optimize boundaries and outputs comprehensive statistical visuals (ridge plots, stacked bar charts) and regulatory tree graphs via `ggraph`.
+Systematically maps the finalized core communities against the full hierarchical RegulonDB tiers. It dynamically scans F-score thresholds (0.1 to 1.0) to optimize boundaries and outputs comprehensive statistical visuals (ridge plots, stacked bar charts) and regulatory tree graphs via `ggraph`. The mapping of Figure 4 (best match of each unit, operon and regulon; every match needs at least two shared genes) is computed by the scripts in [`../03_figures/Figure4`](../03_figures/Figure4).
 
 ```bash
 Rscript "Query_pan_network(Creating the Core Network Module).R"

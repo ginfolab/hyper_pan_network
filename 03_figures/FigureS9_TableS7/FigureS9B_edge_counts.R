@@ -1,5 +1,5 @@
 # Figure S9B prerequisite, per-dataset IM / IG / CG / Acc edge strength and Q_c for the 666 units.
-# Port of "edge distribution of the modules in each dataset (script for the submitted Figures S10 and S11).R" (edge typing, counting and per-dataset network unchanged)
+# Edge typing, counting and per-dataset networks for the units,
 # plus the Q_c formula of "Calculate the Modularities of communities in each dataset (as stated in Figure 5).R".
 # Check: with the original 617-module partition it reproduces the original d_* columns, Valid_Nodes and Q_c of GSE102381 exactly.
 # Changes for the 666-unit partition:

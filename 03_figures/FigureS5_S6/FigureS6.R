@@ -59,8 +59,7 @@ name_pt <- 8; count_pt <- name_pt - 3                             # count line 3
 dk <- function(col, f = 0.55) grDevices::rgb(t(grDevices::col2rgb(col) * f) / 255)   # darker shade of each colour, for text
 labmap <- setNames(dk(cols$color), cols$Parent)
 
-ttl  <- element_text(size = 10, face = "bold", hjust = 0.5)
-base <- theme_bw(base_size = 9) + theme(plot.title = ttl, axis.title = element_text(size = 10), axis.text = element_text(size = 8),
+base <- theme_bw(base_size = 9) + theme(axis.title = element_text(size = 10), axis.text = element_text(size = 8),
                                        panel.grid.minor = element_blank())
 pA <- ggplot() +
   geom_ribbon(data = dens, aes(x = x, ymin = y0, ymax = y0 + h, group = unit, fill = Parent), alpha = 0.35, colour = NA) +
@@ -74,7 +73,7 @@ pA <- ggplot() +
   coord_cartesian(xlim = c(0, 100), clip = "off") +
   scale_y_continuous(breaks = row_y, labels = NULL, expand = expansion(add = c(0.15, 0.75))) +
   scale_x_continuous(breaks = c(0, 25, 50, 75, 100), expand = c(0, 0)) +
-  labs(title = "Universality", x = "Universality", y = NULL) +
+  labs(x = "Universality", y = NULL) +
   base + theme(panel.grid.major.x = element_blank(), panel.grid.major.y = element_line(colour = "grey85", linewidth = 0.3),
                axis.ticks.y = element_blank(), plot.margin = margin(5.5, 5.5, 5.5, 78))
 
@@ -83,7 +82,7 @@ pB <- ggplot() +
   geom_point(data = subs, aes(size, Closed, colour = Parent), size = 1.2) +
   scale_colour_manual(values = colmap, guide = "none") +
   scale_y_log10(labels = scales::label_comma()) +
-  labs(title = "Size vs hyperedges", x = "Unit size (genes)", y = "Closed hyperedges") + base
+  labs(x = "Unit size (genes)", y = "Closed hyperedges") + base
 
 pC <- ggplot() +
   geom_abline(intercept = 0, slope = 1, colour = "grey40", linetype = "dashed", linewidth = 0.4) +
@@ -92,7 +91,7 @@ pC <- ggplot() +
   scale_colour_manual(values = colmap, guide = "none") +
   scale_x_continuous(trans = "log1p", breaks = c(0, 10, 100, 1000), labels = scales::label_comma(), expand = expansion(mult = c(0.04, 0.12))) +
   scale_y_continuous(trans = "log1p", breaks = c(0, 10, 100, 1000, 10000, 100000), labels = scales::label_comma()) +
-  labs(title = "Closed vs maximal", x = "Maximal hyperedges", y = "Closed hyperedges") + base
+  labs(x = "Maximal hyperedges", y = "Closed hyperedges") + base
 
 p <- (pA + pB + pC) + plot_layout(widths = c(0.78, 1, 1)) + plot_annotation(tag_levels = "A") &
   theme(plot.tag = element_text(size = 11, face = "bold"))

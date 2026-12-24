@@ -1,6 +1,6 @@
 # Figure S7: top regulators -> Figure 6 subregions -> functions (Sankey), from Additional file 2, Table S2
 # Usage: python FigureS7.py "Additional file 2.xlsx" OUTDIR   (needs pandas, openpyxl, matplotlib)
-# Rules as in the submitted figure: top 3 regulons per subregion by adjusted p; functions = all significant KEGG categories,
+# Rules: top 3 regulons per subregion by adjusted p; functions = all significant KEGG categories,
 # or, where a subregion has none, KEGG modules, then TIGR, then COG. Each regulon-function pair of a subregion gets
 # weight = -log10(p.adj regulon) - log10(p.adj function), rescaled to 1-5 over all pairs.
 import sys, re, os

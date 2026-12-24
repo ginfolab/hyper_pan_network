@@ -250,19 +250,19 @@ raw_gene_univ_df <- Universality_df %>% filter(Type == "Gene") %>% rename(Value 
   left_join(m2r, by = c("Module_info" = "Module"))
 gene_univ_full_df <- process_plot_df(raw_gene_univ_df, FALSE)
 gene_univ_point_df <- process_plot_df(raw_gene_univ_df %>% group_by(Module_info, SubRegion, color_mapping) %>% summarise(Value = mean(Value, na.rm = TRUE), .groups = "drop"), TRUE)
-create_subregion_violin <- function(full_data, point_data, y_lab, title) {
+create_subregion_violin <- function(full_data, point_data, y_lab) {
   ggplot() +
     ggdist::stat_halfeye(data = full_data, aes(x = SubRegion, y = Value, fill = Region), adjust = 1, width = 1, .width = 0, justification = -0.2, point_colour = NA, alpha = 0.65, color = "black", linewidth = 0.4) +
     geom_boxplot(data = full_data, aes(x = SubRegion, y = Value), width = 0.1, outlier.shape = NA, alpha = 0.6, color = "black", fill = "white", linewidth = 0.5) +
     geom_jitter(data = point_data, aes(x = SubRegion, y = Value, color = color_mapping, alpha = Point_Alpha), width = 0.08, size = 2, stroke = 0.6) +
     scale_fill_manual(values = region_colors) + scale_color_identity() + scale_alpha_identity() + theme_minimal() +
-    labs(x = NULL, y = y_lab, title = title) +
+    labs(x = NULL, y = y_lab) +
     theme(axis.text.x = element_text(angle = 45, hjust = 1, vjust = 1, size = 10, color = "black"), axis.text.y = element_text(size = 10, color = "black"),
-          axis.title.y = element_text(size = 11), plot.title = element_text(size = 14, face = "bold", hjust = 0.5), panel.grid.major.x = element_blank(),
+          axis.title.y = element_text(size = 11), panel.grid.major.x = element_blank(),
           panel.grid.minor.x = element_blank(), panel.border = element_rect(color = "black", fill = NA, linewidth = 0.8), legend.position = "none")
 }
-p_mod  <- create_subregion_violin(modularity_full_df, modularity_point_df, "Scaled Modularity", "Modularity (Qc)") + coord_cartesian(ylim = c(0, 0.3))
-p_gene <- create_subregion_violin(gene_univ_full_df, gene_univ_point_df, "Gene Universality", "Gene Universality")
+p_mod  <- create_subregion_violin(modularity_full_df, modularity_point_df, expression("Scaled modularity (" * Q[c] * ")")) + coord_cartesian(ylim = c(0, 0.3))
+p_gene <- create_subregion_violin(gene_univ_full_df, gene_univ_point_df, "Gene universality")
 ggsave(file.path(OUT, "Figure6B_raincloud_scheme2.pdf"), p_mod + p_gene + plot_layout(ncol = 2), width = 18, height = 6)
 ggsave(file.path(OUT, "Figure6B_raincloud_scheme2.png"), p_mod + p_gene + plot_layout(ncol = 2), width = 18, height = 6, dpi = 200)
 # --- 10. combined Figure 6 (A heatmap + violin strip, B rainclouds), as the earlier figure ----------------------

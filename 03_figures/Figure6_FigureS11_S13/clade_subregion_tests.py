@@ -83,7 +83,7 @@ cl = pd.read_csv(F6 + "Dataset_Clade_Mapping_scheme2.txt", sep="\t").set_index("
 d = pd.DataFrame({"clade": cl.reindex(X.index), "meanQ": X.mean(axis=1), "active": (X > 0).mean(axis=1)})
 print(d.groupby("clade")[["meanQ", "active"]].median().round(3))
 print("Kruskal mean Q_c by clade p =", kruskal(*[g.meanQ for _, g in d.groupby("clade")]).pvalue)
-cv = pd.read_csv(F6 + "Covariates_R3req1_2026-12-21/TableS_dataset_covariates.csv")
+cv = pd.read_csv(F6 + "dataset_covariates/TableS_dataset_covariates.csv")
 dm = d.join(cv.set_index("Dataset")[["mapping_rate_pct", "design"]])
 dm.to_csv(f"{OUT}/Dataset_meanQ_mapping.csv")
 print("Spearman mapping rate vs mean Q_c:", spearmanr(dm.mapping_rate_pct, dm.meanQ, nan_policy="omit"))

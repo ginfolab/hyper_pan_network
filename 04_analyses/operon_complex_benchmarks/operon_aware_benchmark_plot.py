@@ -24,7 +24,7 @@ HATCH = {UNITS: "", "blocks": "//", RANDOM: ".."}
 
 def draw(data_dir, out_png=None):
     data_dir = Path(data_dir)
-    # paper figure rule: 7.2 in wide; titles and axis labels 10 pt, legend and bar numbers 9 pt, tick labels 8 pt
+    # paper figure rule: 7.2 in wide; axis labels 10 pt, legend and bar numbers 9 pt, tick labels 8 pt
     plt.rcParams.update({"font.size": 10, "axes.labelsize": 10, "axes.titlesize": 10, "xtick.labelsize": 8, "ytick.labelsize": 8,
                          "legend.fontsize": 9, "axes.spines.top": False, "axes.spines.right": False, "savefig.dpi": 400,
                          "savefig.bbox": "tight", "axes.titlelocation": "left"})
@@ -35,14 +35,14 @@ def draw(data_dir, out_png=None):
     nterm = res.drop_duplicates("target").set_index("target")["n_terms"]
     fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.7))   # same canvas as the previous version
     x = np.arange(len(TARGETS)); w = 0.27
-    for ax, thr, letter in zip(axes, [0.8, 0.5], "ab"):
+    for ax, thr, letter in zip(axes, [0.8, 0.5], "AB"):
         yu = res[(res.threshold == thr) & (res.set == UNITS)].set_index("target")["count"].reindex(TARGETS).values
         yb = blk[blk.threshold == thr].set_index("target")["count"].reindex(TARGETS).values
         ax.bar(x - w, yu, w, color=COLS[UNITS], hatch=HATCH[UNITS], edgecolor="#333333", linewidth=0.5, label=UNITS)
-        for xi, yi in zip(x - w, yu):
+        for xi, yi in zip(x - w - .03, yu):   # labels moved slightly apart so that neighbouring numbers do not touch
             ax.text(xi, yi, f"{yi}", ha="center", va="bottom", fontsize=9, color="#8A3B00")
         ax.bar(x, yb, w, color=COLS["blocks"], hatch=HATCH["blocks"], edgecolor="#333333", linewidth=0.5, label=BLOCK_LABEL)
-        for xi, yi in zip(x, yb):
+        for xi, yi in zip(x + .035, yb):
             ax.text(xi, yi, f"{yi}", ha="center", va="bottom", fontsize=9, color="#2E4A70")
         g = rnd[rnd.threshold == thr].groupby("target")["count"]
         y = g.mean().reindex(TARGETS).values
@@ -53,10 +53,9 @@ def draw(data_dir, out_png=None):
                     ecolor="#333333", elinewidth=0.8, capsize=2)
         ax.set_xticks(x)
         ax.set_xticklabels([f"{t}\n(n={nterm[tt]})" for t, tt in zip(SHORT, TARGETS)])
-        ax.set_ylabel("RegulonDB terms matched")
-        ax.set_title(f"Best F ≥ {thr}" + (" (near-exact match)" if thr == 0.8 else ""))
+        ax.set_ylabel(f"RegulonDB terms matched\n(best F ≥ {thr})")
         ax.margins(y=0.12)
-        ax.text(-0.2, 1.03, letter, transform=ax.transAxes, fontweight="bold", fontsize=11)
+        ax.text(-0.25, 1.03, letter, transform=ax.transAxes, fontweight="bold", fontsize=11)
     h, l = axes[0].get_legend_handles_labels()
     fig.legend(h, l, loc="lower center", ncol=3, frameon=False, bbox_to_anchor=(0.5, -0.01), columnspacing=1.0, handlelength=1.6)
     fig.tight_layout(rect=(0, 0.08, 1, 1))

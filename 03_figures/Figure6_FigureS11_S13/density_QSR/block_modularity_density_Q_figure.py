@@ -86,7 +86,7 @@ plt.rcParams.update({"font.size": 8, "axes.titlesize": 8, "xtick.labelsize": 7, 
 HL = "#E66100"
 fig, axs = plt.subplots(1, 3, figsize=(10.5, 5.3), gridspec_kw=dict(wspace=0.09, left=0.2, right=0.935, top=0.93, bottom=0.36))
 cm = plt.get_cmap("RdBu_r").copy(); cm.set_bad("#DDDDDD")
-panels = [(Zm, Qm, "Modularity (block figure)"), (zW, qW, "Within-unit edge density"), (zS, qS, ("Q_IG: links to group-mates beyond expectation" if QCOL == "Q_IG" else "Q_SR: links within subregion beyond expectation"))]
+panels = [(Zm, Qm, "Modularity"), (zW, qW, "Within-unit edge density"), (zS, qS, ("Links to group-mates ($Q_{IG}$)" if QCOL == "Q_IG" else "Links within subregion ($Q_{SR}$)"))]
 bsty = {"confirmed": dict(lw=1.6, ls="-", ec="black"), "stable": dict(lw=0.8, ls="-", ec="#333333"), "relative only": dict(lw=0.8, ls=(0, (2, 1.5)), ec="#333333")}
 own = [None, stW, stS]
 for k, (ax, (Zz, QQ, ttl)) in enumerate(zip(axs, panels)):
@@ -105,8 +105,8 @@ for k, (ax, (Zz, QQ, ttl)) in enumerate(zip(axs, panels)):
                 bbox=dict(boxstyle="square,pad=0.12", fc=HL, ec="none"))
     ax.set_xticks(range(len(SUBS))); ax.set_xticklabels([f"{s.split('_')[1]} {col_lab[s]}" for s in SUBS], rotation=55, ha="right", rotation_mode="anchor")
     ax.set_yticks(range(len(BR))); ax.set_yticklabels([f"{row_lab[x]} ({nmap[x]})" for x in BR] if k == 0 else [])
-    ax.tick_params(length=0); [sp.set_visible(False) for sp in ax.spines.values()]; ax.set_title(ttl, loc="left")
-    ax.text(-0.08 if k else -0.55, 1.02, "abc"[k], transform=ax.transAxes, fontsize=9, fontweight="bold", va="bottom", ha="left")
+    ax.tick_params(length=0); [sp.set_visible(False) for sp in ax.spines.values()]; ax.set_xlabel(ttl, fontsize=8)
+    ax.text(-0.08 if k else -0.55, 1.02, "ABC"[k], transform=ax.transAxes, fontsize=9, fontweight="bold", va="bottom", ha="left")
 cax = fig.add_axes([0.945, 0.52, 0.009, 0.38]); cb = fig.colorbar(im, cax=cax, ticks=[-6, -3, 0, 3, 6]); cb.set_label("Interaction z")
 def line(n_, b, s, name):
     r = Jk.loc[(b, s)]
@@ -117,9 +117,9 @@ txt = "\n".join(line(n_, b, s, nm) for n_, ((b, s), nm) in enumerate(zip(cand, n
 fig.legend(handles=[Line2D([0], [0], color="black", lw=1.6, label="confirmed outside branch"),
                     Line2D([0], [0], color="#333333", lw=0.8, label="stable only"),
                     Line2D([0], [0], color="#333333", lw=0.8, ls=(0, (2, 1.5)), label="relative only")],
-           loc="lower left", bbox_to_anchor=(0.005, 0.085), ncol=3, fontsize=7,
+           loc="lower left", bbox_to_anchor=(0.005, 0.02), ncol=3, fontsize=7,
            title="Boxes: modularity block status (all panels); bold = q < 0.05 in that panel", title_fontsize=7, alignment="left")
-fig.text(0.01, 0.06, ("Panel b: all 152 units. Panel c: Q_IG = IG weight/m - K_unit K_mates/(2m^2), same expectation as Q_c; 70 units that share a group (n.a.: none or < 3 genes)." if QCOL == "Q_IG" else "Panel b: all 152 units. Panel c: Q_SR = same-subregion weight/m - K_unit K_subregion-others/(2m^2), same expectation as Q_c; all 152 units."), fontsize=7)
+fig.text(0.01, -0.005, ("Panel B: all 152 units. Panel C: Q_IG = IG weight/m - K_unit K_mates/(2m^2), same expectation as Q_c; 70 units that share a group (n.a.: none or < 3 genes)." if QCOL == "Q_IG" else "Panel B: all 152 units. Panel C: Q_SR = same-subregion weight/m - K_unit K_subregion-others/(2m^2), same expectation as Q_c; all 152 units."), fontsize=7)
 # Shows: Branch x subregion blocks: three heatmaps (11 subclades x 10 subregions) of interaction z for modularity, within-unit edge density and degree-corrected between-unit modularity (Q_IG or Q_SR).
 # Methods:
 # 1. Edges: each dataset's top 5 % |PCC| network (FDR < 0.05), |r| weights; per unit, edge sums within the unit and to the other units of its group (IG, 70 units).

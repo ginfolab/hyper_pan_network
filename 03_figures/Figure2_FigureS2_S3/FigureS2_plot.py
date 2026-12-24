@@ -2,7 +2,7 @@
 Usage: python FigureS2_plot.py <FigureS2_new_data.csv> <Figure2_new_data.csv> <out.png>
 A, B: networks with >= 10 nodes (FigureS2_new_data.csv, U >= 5). C: networks with >= 30 nodes (Figure2_new_data.csv, U >= 1).
 C labels: Hyperedge-based is labelled at U = 15 only; every other method is labelled only at
-its lowest edge density. 7.2 in wide; titles/labels 10 pt, legend 9 pt, ticks 8 pt."""
+its lowest edge density. 7.2 in wide; axis labels 10 pt, legend 9 pt, ticks 8 pt."""
 import sys, numpy as np, pandas as pd, matplotlib.pyplot as plt, matplotlib.colors as mc
 from matplotlib.lines import Line2D
 from matplotlib.ticker import FixedLocator, NullLocator
@@ -26,8 +26,8 @@ for m in order:
     s = s2[s2.method == m].sort_values("U"); c, mk, ls = sty[m]
     draw_u(axA, s.U, s.density, s.U, c, mk, ls)
     sb = s.dropna(subset=["ScaleFree_R2"]); draw_u(axB, sb.U, sb.ScaleFree_R2, sb.U, c, mk, ls)
-axA.set_yscale("log"); axA.set_ylabel("Density"); axA.set_title("Network density")
-axB.set_ylabel("Scale-free fit (R²)"); axB.set_title("Scale-free topology"); axB.set_yscale("log")
+axA.set_yscale("log"); axA.set_ylabel("Network density")
+axB.set_ylabel("Scale-free fit (R²)"); axB.set_yscale("log")
 axB.yaxis.set_major_locator(FixedLocator([0.03, 0.1, 0.3, 1.0])); axB.yaxis.set_minor_locator(NullLocator())
 axB.set_yticklabels(["0.03", "0.10", "0.30", "1.00"]); axB.set_ylim(0.02, 1.25)
 for ax in (axA, axB):
@@ -53,7 +53,6 @@ for m, u, x, y in lab_pts:
     t = f"U = {u}"
     axC.annotate(t, (x, y), xytext=(dx, dy), textcoords="offset points", fontsize=8, color=dark(sty[m][0]), zorder=6)
 axC.set_yscale("log"); axC.margins(x=0.04, y=0.08); axC.set_xlabel("Modularity (Q)"); axC.set_ylabel("Edge density")
-axC.set_title("Modularity vs. edge density across U")
 for ax, l in zip((axA, axB, axC), "ABC"):
     ax.text(-0.11 if ax is not axC else -0.05, 1.04, l, transform=ax.transAxes, fontsize=11, fontweight="bold")
 h = [Line2D([], [], color=sty[m][0], marker=sty[m][1], ls=sty[m][2], lw=1.2, ms=5, mew=0, label=lab[m]) for m in order]

@@ -5,7 +5,7 @@ iModulon of d, else 0; s(a,b) = sum over the 106 datasets. Run on ccfep1;
 Keeps every pair with s >= 1 (was s >= 5) so that Figure 2 covers U = 1-4.
 The pairs with s >= 5 are identical in both runs (3,835,457 pairs).
 
-Usage: python ica_votes_base300.py <ica_out3 folder> <output .csv.gz>
+Usage: python ica_votes_base300.py <ica_out3 folder> <output .csv.gz> [base]
   ica_out3/ds###.npz are written by run_ica_v3.py and hold imod_flat_300 / imod_len_300.
 """
 import glob, os, sys
@@ -14,7 +14,7 @@ import pandas as pd
 from scipy import sparse
 
 src, dest = sys.argv[1], sys.argv[2]
-CUT = "300"
+CUT = sys.argv[3] if len(sys.argv) > 3 else "300"     # D'Agostino base: 300 (Figure 2), 550 or 800 (settings grid)
 files = sorted(f for f in glob.glob(os.path.join(src, "ds*.npz")) if not os.path.basename(f).startswith("._"))
 vocab, per_ds = {}, []
 for f in files:
@@ -46,5 +46,6 @@ acc = acc.tocoo()
 inv = np.empty(G, dtype=object)
 for g, i in vocab.items():
     inv[i] = g
-df = pd.DataFrame({"a": inv[acc.row], "b": inv[acc.col], "s": acc.data.astype(np.int16)})
-df[df.s >= 1].sort_values("s", ascending=False).to_csv(dest, index=False, compression="gzip")
+a, b = inv[acc.row], inv[acc.col]; swap = a > b                  # a < b and a fixed order of the rows, so that Louvain is reproducible
+df = pd.DataFrame({"a": np.where(swap, b, a), "b": np.where(swap, a, b), "s": acc.data.astype(np.int16)})
+df[df.s >= 1].sort_values(["s", "a", "b"], ascending=[False, True, True]).to_csv(dest, index=False, compression="gzip")

@@ -28,7 +28,7 @@ def draw(data_dir, out_png=None):
     blk = pd.read_csv(data_dir / "complex_benchmark_strand_counts.csv"); blk = blk[blk.set == BASELINE]
     res = pd.concat([res[res.set == "Units (this study)"], blk.assign(set="blocks")])
     fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.3))
-    for ax, thr, letter in zip(axes, [0.8, 0.5], "ab"):
+    for ax, thr, letter in zip(axes, [0.8, 0.5], "AB"):
         x = np.arange(len(TARGETS)); w = 0.27
         for k, s in enumerate(["Units (this study)", "blocks"]):
             v = [res.query("threshold==@thr and target==@t and set==@s")["count"].item() for t in TARGETS]
@@ -41,9 +41,8 @@ def draw(data_dir, out_png=None):
         ax.errorbar(x + w, m, yerr=[np.clip(np.subtract(m, lo), 0, None), np.clip(np.subtract(hi, m), 0, None)], fmt="none",
                     ecolor="#444", lw=0.8, capsize=2)
         ax.set_xticks(x); ax.set_xticklabels(LABS, fontsize=9); ax.set_ylim(0, 200 if thr == 0.5 else 130)   # 130: room for the legend above the bar labels
-        ax.set_title(f"Best F ≥ {thr}", loc="left")
-        ax.text(-0.2, 1.03, letter, transform=ax.transAxes, fontweight="bold", fontsize=12)
-    axes[0].set_ylabel("Complexes matched")
+        ax.set_ylabel(f"Complexes matched\n(best F ≥ {thr})")
+        ax.text(-0.25, 1.03, letter, transform=ax.transAxes, fontweight="bold", fontsize=12)
     axes[0].legend(frameon=False, loc="upper right", bbox_to_anchor=(1.06, 1.03), fontsize=9)
     fig.tight_layout()
     if out_png:
