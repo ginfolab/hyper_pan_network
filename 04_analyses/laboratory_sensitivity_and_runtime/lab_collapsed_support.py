@@ -56,11 +56,11 @@ best = min(range(2, 40), key=lambda L: abs(int((LU >= L).sum()) - len(core)))
 labset = set(LU.index[LU >= best]); coreset = set(core)
 add("matched lab threshold", best); add("edges at matched lab threshold", len(labset))
 add("Jaccard core vs lab-collapsed", round(len(coreset & labset) / len(coreset | labset), 3))
-add("share of core edges kept", round(len(coreset & labset) / len(coreset), 3))
+add("share of core edges kept", round(len(coreset & labset) / len(coreset), 4))
 # leave the largest lab out, threshold scaled to the remaining datasets
 thr = 15 * (len(ds_pairs) - len(sbrg)) / len(ds_pairs)
 noS = set(U_noS.index[U_noS >= round(thr)])
-add("SBRG-out threshold", round(thr)); add("SBRG-out share of core edges kept", round(len(coreset & noS) / len(coreset), 3))
+add("SBRG-out threshold", round(thr)); add("SBRG-out share of core edges kept", round(len(coreset & noS) / len(coreset), 4))
 add("SBRG-out Jaccard", round(len(coreset & noS) / len(coreset | noS), 3))
 # per unit: share of the unit's internal core edges kept under each variant
 rows = []
@@ -80,15 +80,12 @@ for col in ["kept_lab_collapsed", "kept_SBRG_out"]:
     add(f"{col}: units keeping >=80%", f"{int((pu[col] >= 0.8).sum())} / {len(pu)}")
 pd.DataFrame(out, columns=["measure", "value"]).to_csv(here / "lab_sensitivity_summary.csv", index=False)
 pd.Series(lab).rename("lab").rename_axis("Dataset").to_csv(here / "dataset_lab.csv")
-# reference: drop 19 random datasets (as many as the largest lab), same threshold
-rng = np.random.default_rng(2026); ref = []
-for _ in range(20):
-    keep = rng.choice(list(ds_pairs), len(ds_pairs) - len(sbrg), replace=False)
-    Ur = support(list(keep)).reindex(U.index, fill_value=0)
-    ref.append(len(coreset & set(Ur.index[Ur >= round(thr)])) / len(coreset))
-ref = np.array(ref)
-extra = [("random 19-dataset drop: share of core edges kept, mean", round(ref.mean(), 3)),
-         ("random 19-dataset drop: 2.5-97.5%", f"{np.quantile(ref, .025):.3f}-{np.quantile(ref, .975):.3f}"),
+# reference: drop 19 random datasets (as many as the largest lab), same threshold, 5,000 draws; only the core edges are needed
+names = list(ds_pairs); has = np.array([np.isin(core.values, ds_pairs[d]) for d in names], np.int16); total = has.sum(0)
+rng = np.random.default_rng(2026)
+ref = np.array([((total - has[rng.choice(len(names), len(sbrg), replace=False)].sum(0)) >= round(thr)).mean() for _ in range(5000)])
+extra = [("random 19-dataset drop: share of core edges kept, mean", round(ref.mean(), 4)),
+         ("random 19-dataset drop: 2.5-97.5%", f"{np.quantile(ref, .025):.4f}-{np.quantile(ref, .975):.4f}"),
          ("SBRG-out percentile among random drops", round(float((ref <= len(coreset & noS) / len(coreset)).mean()), 3))]
 for k, v in extra: print(k, v)
 pd.DataFrame(out + extra, columns=["measure", "value"]).to_csv(here / "lab_sensitivity_summary.csv", index=False)

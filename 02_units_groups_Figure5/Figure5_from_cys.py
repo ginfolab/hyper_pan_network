@@ -27,10 +27,11 @@ from matplotlib.collections import LineCollection
 NS = {"x": "http://www.cs.rpi.edu/XGMML", "cy": "http://www.cytoscape.org"}
 CY = "{http://www.cytoscape.org}"
 
-# Figure 6 subregion colours (oranges = Region 1, greens = Region 2, blues = Region 3; light -> dark by subregion)
-SUBREGION_COL = {"Region_1.1": "#FDBE85", "Region_1.2": "#FD8D3C", "Region_1.3": "#E6550D", "Region_1.4": "#A63603",
-                 "Region_2.1": "#A1D99B", "Region_2.2": "#41AB5D", "Region_2.3": "#005A32",
-                 "Region_3.1": "#9ECAE1", "Region_3.2": "#4292C6", "Region_3.3": "#084594"}
+# Figure 6 subregion colours (purples = Region 1, oranges = Region 2, blues = Region 3, the region colours of Figures 6, S7, S8 and S9;
+# light -> dark by subregion)
+SUBREGION_COL = {"Region_1.1": "#BCBBD8", "Region_1.2": "#8E8DBE", "Region_1.3": "#6C6A9F", "Region_1.4": "#54537C",
+                 "Region_2.1": "#F0C393", "Region_2.2": "#E18727", "Region_2.3": "#9D5E1B",
+                 "Region_3.1": "#80B9DA", "Region_3.2": "#0072B5", "Region_3.3": "#00507F"}
 # Short legend names of the COG functional categories (MBGD category ids; full names in Additional file 2, Table S4)
 COG_SHORT = {"cog_1.1": "Amino acid transport & metab. (E)", "cog_1.2": "Nucleotide transport & metab. (F)",
              "cog_1.3": "Lipid transport & metab. (I)", "cog_1.4": "Coenzyme transport & metab. (H)",

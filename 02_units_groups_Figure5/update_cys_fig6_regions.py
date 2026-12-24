@@ -19,10 +19,11 @@
 import sys, io, re, csv, zipfile
 import pandas as pd
 
-SUBREGION_COL = {"Region_1.1": "#FDBE85", "Region_1.2": "#FD8D3C", "Region_1.3": "#E6550D", "Region_1.4": "#A63603",
-                 "Region_2.1": "#A1D99B", "Region_2.2": "#41AB5D", "Region_2.3": "#005A32",
-                 "Region_3.1": "#9ECAE1", "Region_3.2": "#4292C6", "Region_3.3": "#084594"}
-REGION_COL = {"Region_1": "#FD8D3C", "Region_2": "#41AB5D", "Region_3": "#4292C6"}
+# purples = Region 1, oranges = Region 2, blues = Region 3, the region colours of Figures 6, S7, S8 and S9; light -> dark by subregion
+SUBREGION_COL = {"Region_1.1": "#BCBBD8", "Region_1.2": "#8E8DBE", "Region_1.3": "#6C6A9F", "Region_1.4": "#54537C",
+                 "Region_2.1": "#F0C393", "Region_2.2": "#E18727", "Region_2.3": "#9D5E1B",
+                 "Region_3.1": "#80B9DA", "Region_3.2": "#0072B5", "Region_3.3": "#00507F"}
+REGION_COL = {"Region_1": "#7876B1", "Region_2": "#E18727", "Region_3": "#0072B5"}
 NEW_STYLES = {"Figure5B_COG": "Function_color", "Figure5C_Fig6_subregion": "SubRegion_color"}
 
 

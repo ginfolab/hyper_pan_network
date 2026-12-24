@@ -39,6 +39,7 @@ In both benchmarks a term or complex is matched only by a unit or gene-order blo
 |---|---|
 | `dataset_covariates.py` | Technical and design covariates (sample count, strain, mapping rate, sequencing depth, experimental design) against the Figure 6 clades and modularity |
 | `TableS6.py` | Table S6: Q_c of each unit in each dataset, with clade and region |
+| `clade1_subsampling.py` (with `subsampling_network.c`) | Q_c of the Clade 1 datasets after random reduction to the sample counts of Clade 3 |
 
 ## `laboratory_sensitivity_and_runtime/`
 
