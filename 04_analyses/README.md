@@ -46,6 +46,8 @@ In both benchmarks a term or complex is matched only by a unit or gene-order blo
 |---|---|
 | `lab_collapsed_support.py` | Support counted by laboratory instead of dataset, the core network without the largest laboratory, and random removal of the same number of datasets |
 | `dataset_lab.csv` | Laboratory assigned to each dataset (60 laboratories) |
+| `clades_without_largest_lab.py` | Clades of Figure 6 without the laboratory with the most datasets, against 1,000 removals of the same number of random datasets |
+| `edge_strengths_without_largest_lab.R` | Mixed models of the edge types (Figure S9B) without the same laboratory |
 | `time_pair_support.py` | Runtime and memory of building the U ≥ 15 core network from the AP clusters |
 | `time_eclat_ap.R` | Runtime of the Eclat itemset mining and of AP clustering on example datasets |
 | `ap_runtime_six_datasets.csv`, `eclat_runtime.csv` | Measured runtimes and memory (Table S9) |
