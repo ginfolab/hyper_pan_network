@@ -46,6 +46,16 @@ In both benchmarks a term or complex is matched only by a unit or gene-order blo
 | `download_geo_sample_records.sh` | Downloads the GEO sample records used by `geo_categories_vs_clades.py` |
 | `geo_categories_per_dataset.csv` | Output of `geo_categories_vs_clades.py` (Table S1) |
 
+## `repeated_runs/`
+
+In six datasets some samples were sequenced in more than one run, and each run was used as one sample.
+
+| Script | Analysis |
+|---|---|
+| `runs_of_the_same_sample.csv` | Runs and GEO samples of the six datasets |
+| `average_repeated_runs.R` | Averages the TPM values of the runs of each sample and repeats the AP clustering of these datasets |
+| `compare_core_network.py` | Core network and clades of Figure 6 with the averaged runs, compared with those of the paper |
+
 ## `laboratory_sensitivity_and_runtime/`
 
 | Script | Analysis |
