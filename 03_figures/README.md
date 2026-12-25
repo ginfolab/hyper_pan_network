@@ -49,6 +49,8 @@ In Figures 2D and S3, modules and operons are matched one to one: pairs with an 
 | `clade_subregion_tests.py` | Regulator enrichment of the ten subregions (Table S8) and enrichment of design features in clades and branches |
 | `clade_resampling.py` | Stability of the clades, subregions and regions under resampling (tables of Figure S12), number of clusters (PAC), and clades with undetected units treated as missing |
 | `clades_K12_datasets_only.py` | Clades recomputed from the K-12 datasets only and from random subsets of the same size; input: Additional file 2 (Tables S1 and S6) |
+| `cluster_stability_checks.py` | How often two to six clades are reproduced under resampling, stability of the subclades and subregions as clusters, and the growth-medium test with units chosen by gene function; input: Additional file 2 (Tables S1 and S5) |
+| `clades_split_half.R` | Edge strengths of Clades 1 and 2 (mixed model of Figure S9B) with the clades defined on the other half of the modules |
 | `density_QSR/` | Figure S13 (`block_modularity_density_Q_figure.py`): blocks for modularity, within-unit edge density and same-subregion link density, with robustness and specificity controls |
 
 Two scripts in the same folder draw Figure S11 and Figure S12: `FigureS11.R` (log Q_c against log unit size, with the exponent used in Figure 6) and `FigureS12.py` (stability of the clade of each dataset; drawn from `FigureS12_datasets.csv` and `FigureS12_subclades.csv`, the output of `clade_resampling.py`).
