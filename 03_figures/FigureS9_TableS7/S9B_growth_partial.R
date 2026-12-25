@@ -3,15 +3,18 @@
 # ribosomal-protein genes rpl/rpm/rps present in that dataset); Pearson correlation of the residuals is the
 # partial correlation. p from t with n - 3 df, BH FDR, then FDR < 0.05 and the top 5% by |r|, as for the
 # original networks. Edge strengths per unit are then computed as in Figure S9B.
+# PROXY=PC1 uses the first principal component of the log2(TPM + 1) values of all genes in place of the
+# ribosomal-protein genes; the output then ends in _PC1.csv (compared in growth_proxy_models.R).
 source(Sys.getenv("S9B_COMMON", "S9B_common.R"))
 library(parallel); library(readxl)
 NCORES <- as.integer(Sys.getenv("NCORES", "2"))
+PROXY <- Sys.getenv("PROXY", "ribosomal"); stopifnot(PROXY %in% c("ribosomal", "PC1")); SUFFIX <- if (PROXY == "PC1") "_PC1" else ""
 xl <- paste0(B, "PCC/New_pangenome_Escherichia_coli_TPM5.xlsx")
 sheets <- excel_sheets(xl)
 gn <- fread(paste0(B, "Ec_gene_Name_ descr.txt"))
 ribo_ids <- unique(gid(gn[grepl("^rp[lms][A-Z]$", Gene_name), clustid]))
 cat("ribosomal-protein clusters:", length(ribo_ids), "\n")
-pdir <- paste0(OUT, "growth_partial/"); dir.create(pdir, showWarnings = FALSE)
+pdir <- paste0(OUT, "growth_partial", SUFFIX, "/"); dir.create(pdir, showWarnings = FALSE)
 
 one <- function(sh) {
   dst <- paste0(pdir, sh, ".csv")
@@ -22,6 +25,7 @@ one <- function(sh) {
   rb <- intersect(rownames(x), as.character(ribo_ids))
   lx <- log2(x[rb, , drop = FALSE] + 1); z <- t(scale(t(lx))); z <- z[is.finite(rowSums(z)), , drop = FALSE]
   g <- colMeans(z)
+  if (PROXY == "PC1") g <- prcomp(t(log2(x + 1)), center = TRUE, scale. = FALSE)$x[, 1]
   res <- t(apply(x, 1, function(v) resid(lm(v ~ g))))       # same raw-TPM scale as the original correlations
   keep <- apply(res, 1, sd) > 0; res <- res[keep, ]
   r <- cor(t(res)); ut <- which(upper.tri(r), arr.ind = TRUE)
@@ -37,5 +41,5 @@ one <- function(sh) {
   fwrite(out, dst); out
 }
 res <- rbindlist(mclapply(sheets, one, mc.cores = NCORES, mc.preschedule = FALSE))
-fwrite(res, paste0(OUT, "S9B_growth_partial_unit_strengths.csv"))
+fwrite(res, paste0(OUT, "S9B_growth_partial_unit_strengths", SUFFIX, ".csv"))
 print(rbind(clade_shift(res)[, region := "all"], clade_shift(res, "Region_2")[, region := "Region_2"]))

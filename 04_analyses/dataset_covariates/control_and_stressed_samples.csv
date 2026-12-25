@@ -1,0 +1,544 @@
+series,run,geo_sample,block,arm,condition
+GSE134667,SRR9732207,GSM3963052,delta-hupA,control,pH 7.0
+GSE134667,SRR9732208,GSM3963053,delta-hupA,control,pH 7.0
+GSE134667,SRR9732209,GSM3963054,delta-hupA,control,pH 7.0
+GSE134667,SRR9732213,GSM3963058,delta-hupA delta-hupB,control,pH 7.0
+GSE134667,SRR9732214,GSM3963059,delta-hupA delta-hupB,control,pH 7.0
+GSE134667,SRR9732215,GSM3963060,delta-hupA delta-hupB,control,pH 7.0
+GSE134667,SRR9732210,GSM3963055,delta-hupB,control,pH 7.0
+GSE134667,SRR9732211,GSM3963056,delta-hupB,control,pH 7.0
+GSE134667,SRR9732212,GSM3963057,delta-hupB,control,pH 7.0
+GSE134667,SRR9732219,GSM3963064,hupAE34K delta-hupB,control,pH 7.0
+GSE134667,SRR9732220,GSM3963065,hupAE34K delta-hupB,control,pH 7.0
+GSE134667,SRR9732221,GSM3963066,hupAE34K delta-hupB,control,pH 7.0
+GSE134667,SRR9732216,GSM3963061,hupAE34K hupB+,control,pH 7.0
+GSE134667,SRR9732217,GSM3963062,hupAE34K hupB+,control,pH 7.0
+GSE134667,SRR9732218,GSM3963063,hupAE34K hupB+,control,pH 7.0
+GSE134667,SRR9732201,GSM3963046,wild-type,control,pH 7.0
+GSE134667,SRR9732202,GSM3963047,wild-type,control,pH 7.0
+GSE134667,SRR9732203,GSM3963048,wild-type,control,pH 7.0
+GSE134667,SRR9732204,GSM3963049,wild-type,control,pH 7.0
+GSE134667,SRR9732205,GSM3963050,wild-type,control,pH 7.0
+GSE134667,SRR9732206,GSM3963051,wild-type,control,pH 7.0
+GSE134667,SRR9732225,GSM3963070,delta-hupA,stressed,pH 5.0
+GSE134667,SRR9732226,GSM3963071,delta-hupA,stressed,pH 5.0
+GSE134667,SRR9732227,GSM3963072,delta-hupA,stressed,pH 5.0
+GSE134667,SRR9732228,GSM3963073,delta-hupA delta-hupB,stressed,pH 5.0
+GSE134667,SRR9732229,GSM3963074,delta-hupA delta-hupB,stressed,pH 5.0
+GSE134667,SRR9732230,GSM3963075,delta-hupA delta-hupB,stressed,pH 5.0
+GSE134667,SRR9732234,GSM3963079,hupAE34K delta-hupB,stressed,pH 5.0
+GSE134667,SRR9732235,GSM3963080,hupAE34K delta-hupB,stressed,pH 5.0
+GSE134667,SRR9732236,GSM3963081,hupAE34K delta-hupB,stressed,pH 5.0
+GSE134667,SRR9732231,GSM3963076,hupAE34K hupB+,stressed,pH 5.0
+GSE134667,SRR9732232,GSM3963077,hupAE34K hupB+,stressed,pH 5.0
+GSE134667,SRR9732233,GSM3963078,hupAE34K hupB+,stressed,pH 5.0
+GSE134667,SRR9732222,GSM3963067,wild-type,stressed,pH 5.0
+GSE134667,SRR9732223,GSM3963068,wild-type,stressed,pH 5.0
+GSE134667,SRR9732224,GSM3963069,wild-type,stressed,pH 5.0
+GSE136977,SRR10075886,GSM4064237,pykF(C8Y),control,no antibiotic
+GSE136977,SRR10075887,GSM4064238,pykF(C8Y),control,no antibiotic
+GSE136977,SRR10075888,GSM4064239,pykF(C8Y),control,no antibiotic
+GSE136977,SRR10075898,GSM4064249,pykF(C8Y) rpoB(D516G),control,no antibiotic
+GSE136977,SRR10075899,GSM4064250,pykF(C8Y) rpoB(D516G),control,no antibiotic
+GSE136977,SRR10075900,GSM4064251,pykF(C8Y) rpoB(D516G),control,no antibiotic
+GSE136977,SRR10075892,GSM4064243,pykF(C8Y) rpoB(H526Y),control,no antibiotic
+GSE136977,SRR10075893,GSM4064244,pykF(C8Y) rpoB(H526Y),control,no antibiotic
+GSE136977,SRR10075894,GSM4064245,pykF(C8Y) rpoB(H526Y),control,no antibiotic
+GSE136977,SRR10075910,GSM4064261,pykF(C8Y) rpoB(I572S),control,no antibiotic
+GSE136977,SRR10075911,GSM4064262,pykF(C8Y) rpoB(I572S),control,no antibiotic
+GSE136977,SRR10075912,GSM4064263,pykF(C8Y) rpoB(I572S),control,no antibiotic
+GSE136977,SRR10075904,GSM4064255,pykF(C8Y) rpoB(L511R),control,no antibiotic
+GSE136977,SRR10075905,GSM4064256,pykF(C8Y) rpoB(L511R),control,no antibiotic
+GSE136977,SRR10075906,GSM4064257,pykF(C8Y) rpoB(L511R),control,no antibiotic
+GSE136977,SRR10075916,GSM4064267,pykF(C8Y) rpoB(Q148L),control,no antibiotic
+GSE136977,SRR10075917,GSM4064268,pykF(C8Y) rpoB(Q148L),control,no antibiotic
+GSE136977,SRR10075918,GSM4064269,pykF(C8Y) rpoB(Q148L),control,no antibiotic
+GSE136977,SRR10075922,GSM4064273,rpoB(T1037P),control,no antibiotic
+GSE136977,SRR10075923,GSM4064274,rpoB(T1037P),control,no antibiotic
+GSE136977,SRR10075924,GSM4064275,rpoB(T1037P),control,no antibiotic
+GSE136977,SRR10075946,GSM4064297,rpoB(T1037P) rpoB(I572F),control,no antibiotic
+GSE136977,SRR10075947,GSM4064298,rpoB(T1037P) rpoB(I572F),control,no antibiotic
+GSE136977,SRR10075948,GSM4064299,rpoB(T1037P) rpoB(I572F),control,no antibiotic
+GSE136977,SRR10075940,GSM4064291,rpoB(T1037P) rpoB(I572N),control,no antibiotic
+GSE136977,SRR10075941,GSM4064292,rpoB(T1037P) rpoB(I572N),control,no antibiotic
+GSE136977,SRR10075942,GSM4064293,rpoB(T1037P) rpoB(I572N),control,no antibiotic
+GSE136977,SRR10075934,GSM4064285,rpoB(T1037P) rpoB(L511R),control,no antibiotic
+GSE136977,SRR10075935,GSM4064286,rpoB(T1037P) rpoB(L511R),control,no antibiotic
+GSE136977,SRR10075936,GSM4064287,rpoB(T1037P) rpoB(L511R),control,no antibiotic
+GSE136977,SRR10075928,GSM4064279,rpoB(T1037P) rpoB(Q148L),control,no antibiotic
+GSE136977,SRR10075929,GSM4064280,rpoB(T1037P) rpoB(Q148L),control,no antibiotic
+GSE136977,SRR10075930,GSM4064281,rpoB(T1037P) rpoB(Q148L),control,no antibiotic
+GSE136977,SRR10075952,GSM4064303,rpoB(T1037P) rpoB(S508P),control,no antibiotic
+GSE136977,SRR10075953,GSM4064304,rpoB(T1037P) rpoB(S508P),control,no antibiotic
+GSE136977,SRR10075954,GSM4064305,rpoB(T1037P) rpoB(S508P),control,no antibiotic
+GSE136977,SRR10075889,GSM4064240,pykF(C8Y),stressed,7.5 uM rifampicin
+GSE136977,SRR10075890,GSM4064241,pykF(C8Y),stressed,7.5 uM rifampicin
+GSE136977,SRR10075891,GSM4064242,pykF(C8Y),stressed,7.5 uM rifampicin
+GSE136977,SRR10075901,GSM4064252,pykF(C8Y) rpoB(D516G),stressed,7.5 uM rifampicin
+GSE136977,SRR10075902,GSM4064253,pykF(C8Y) rpoB(D516G),stressed,7.5 uM rifampicin
+GSE136977,SRR10075903,GSM4064254,pykF(C8Y) rpoB(D516G),stressed,7.5 uM rifampicin
+GSE136977,SRR10075895,GSM4064246,pykF(C8Y) rpoB(H526Y),stressed,7.5 uM rifampicin
+GSE136977,SRR10075896,GSM4064247,pykF(C8Y) rpoB(H526Y),stressed,7.5 uM rifampicin
+GSE136977,SRR10075897,GSM4064248,pykF(C8Y) rpoB(H526Y),stressed,7.5 uM rifampicin
+GSE136977,SRR10075913,GSM4064264,pykF(C8Y) rpoB(I572S),stressed,7.5 uM rifampicin
+GSE136977,SRR10075914,GSM4064265,pykF(C8Y) rpoB(I572S),stressed,7.5 uM rifampicin
+GSE136977,SRR10075915,GSM4064266,pykF(C8Y) rpoB(I572S),stressed,7.5 uM rifampicin
+GSE136977,SRR10075907,GSM4064258,pykF(C8Y) rpoB(L511R),stressed,7.5 uM rifampicin
+GSE136977,SRR10075908,GSM4064259,pykF(C8Y) rpoB(L511R),stressed,7.5 uM rifampicin
+GSE136977,SRR10075909,GSM4064260,pykF(C8Y) rpoB(L511R),stressed,7.5 uM rifampicin
+GSE136977,SRR10075919,GSM4064270,pykF(C8Y) rpoB(Q148L),stressed,7.5 uM rifampicin
+GSE136977,SRR10075920,GSM4064271,pykF(C8Y) rpoB(Q148L),stressed,7.5 uM rifampicin
+GSE136977,SRR10075921,GSM4064272,pykF(C8Y) rpoB(Q148L),stressed,7.5 uM rifampicin
+GSE136977,SRR10075925,GSM4064276,rpoB(T1037P),stressed,7.5 uM rifampicin
+GSE136977,SRR10075926,GSM4064277,rpoB(T1037P),stressed,7.5 uM rifampicin
+GSE136977,SRR10075927,GSM4064278,rpoB(T1037P),stressed,7.5 uM rifampicin
+GSE136977,SRR10075949,GSM4064300,rpoB(T1037P) rpoB(I572F),stressed,7.5 uM rifampicin
+GSE136977,SRR10075950,GSM4064301,rpoB(T1037P) rpoB(I572F),stressed,7.5 uM rifampicin
+GSE136977,SRR10075951,GSM4064302,rpoB(T1037P) rpoB(I572F),stressed,7.5 uM rifampicin
+GSE136977,SRR10075943,GSM4064294,rpoB(T1037P) rpoB(I572N),stressed,7.5 uM rifampicin
+GSE136977,SRR10075944,GSM4064295,rpoB(T1037P) rpoB(I572N),stressed,7.5 uM rifampicin
+GSE136977,SRR10075945,GSM4064296,rpoB(T1037P) rpoB(I572N),stressed,7.5 uM rifampicin
+GSE136977,SRR10075937,GSM4064288,rpoB(T1037P) rpoB(L511R),stressed,7.5 uM rifampicin
+GSE136977,SRR10075938,GSM4064289,rpoB(T1037P) rpoB(L511R),stressed,7.5 uM rifampicin
+GSE136977,SRR10075939,GSM4064290,rpoB(T1037P) rpoB(L511R),stressed,7.5 uM rifampicin
+GSE136977,SRR10075931,GSM4064282,rpoB(T1037P) rpoB(Q148L),stressed,7.5 uM rifampicin
+GSE136977,SRR10075932,GSM4064283,rpoB(T1037P) rpoB(Q148L),stressed,7.5 uM rifampicin
+GSE136977,SRR10075933,GSM4064284,rpoB(T1037P) rpoB(Q148L),stressed,7.5 uM rifampicin
+GSE136977,SRR10075955,GSM4064306,rpoB(T1037P) rpoB(S508P),stressed,7.5 uM rifampicin
+GSE136977,SRR10075956,GSM4064307,rpoB(T1037P) rpoB(S508P),stressed,7.5 uM rifampicin
+GSE136977,SRR10075957,GSM4064308,rpoB(T1037P) rpoB(S508P),stressed,7.5 uM rifampicin
+GSE140478,SRR10465677,GSM4162731,strain A10F210,control,37 C
+GSE140478,SRR10465678,GSM4162732,strain A10F210,control,37 C
+GSE140478,SRR10465679,GSM4162733,strain A16F258,control,37 C
+GSE140478,SRR10465680,GSM4162734,strain A16F258,control,37 C
+GSE140478,SRR10465665,GSM4162719,strain A3F181,control,37 C
+GSE140478,SRR10465666,GSM4162720,strain A3F181,control,37 C
+GSE140478,SRR10465667,GSM4162721,strain A3F228,control,37 C
+GSE140478,SRR10465668,GSM4162722,strain A3F228,control,37 C
+GSE140478,SRR10465669,GSM4162723,strain A4F244,control,37 C
+GSE140478,SRR10465670,GSM4162724,strain A4F244,control,37 C
+GSE140478,SRR10465671,GSM4162725,strain A8F232,control,37 C
+GSE140478,SRR10465672,GSM4162726,strain A8F232,control,37 C
+GSE140478,SRR10465673,GSM4162727,strain A9F200,control,37 C
+GSE140478,SRR10465674,GSM4162728,strain A9F200,control,37 C
+GSE140478,SRR10465675,GSM4162729,strain A9F255,control,37 C
+GSE140478,SRR10465676,GSM4162730,strain A9F255,control,37 C
+GSE140478,SRR10465663,GSM4162717,strain Anc,control,37 C
+GSE140478,SRR10465664,GSM4162718,strain Anc,control,37 C
+GSE140478,SRR10465695,GSM4162749,strain A10F210,stressed,44 C
+GSE140478,SRR10465696,GSM4162750,strain A10F210,stressed,44 C
+GSE140478,SRR10465697,GSM4162751,strain A16F258,stressed,44 C
+GSE140478,SRR10465698,GSM4162752,strain A16F258,stressed,44 C
+GSE140478,SRR10465683,GSM4162737,strain A3F181,stressed,44 C
+GSE140478,SRR10465684,GSM4162738,strain A3F181,stressed,44 C
+GSE140478,SRR10465685,GSM4162739,strain A3F228,stressed,44 C
+GSE140478,SRR10465686,GSM4162740,strain A3F228,stressed,44 C
+GSE140478,SRR10465687,GSM4162741,strain A4F244,stressed,44 C
+GSE140478,SRR10465688,GSM4162742,strain A4F244,stressed,44 C
+GSE140478,SRR10465689,GSM4162743,strain A8F232,stressed,44 C
+GSE140478,SRR10465690,GSM4162744,strain A8F232,stressed,44 C
+GSE140478,SRR10465691,GSM4162745,strain A9F200,stressed,44 C
+GSE140478,SRR10465692,GSM4162746,strain A9F200,stressed,44 C
+GSE140478,SRR10465693,GSM4162747,strain A9F255,stressed,44 C
+GSE140478,SRR10465694,GSM4162748,strain A9F255,stressed,44 C
+GSE140478,SRR10465681,GSM4162735,strain Anc,stressed,44 C
+GSE140478,SRR10465682,GSM4162736,strain Anc,stressed,44 C
+GSE165421,SRR13520016,GSM5033066,delta hsdSMR,control,exponential phase
+GSE165421,SRR13520017,GSM5033067,delta hsdSMR,control,exponential phase
+GSE165421,SRR13520018,GSM5033068,delta hsdSMR,control,exponential phase
+GSE165421,SRR13520022,GSM5033072,hsdS-MG1655,control,exponential phase
+GSE165421,SRR13520023,GSM5033073,hsdS-MG1655,control,exponential phase
+GSE165421,SRR13520024,GSM5033074,hsdS-MG1655,control,exponential phase
+GSE165421,SRR13520034,GSM5033084,hsdS-UTI89,control,exponential phase
+GSE165421,SRR13520035,GSM5033085,hsdS-UTI89,control,exponential phase
+GSE165421,SRR13520036,GSM5033086,hsdS-UTI89,control,exponential phase
+GSE165421,SRR13520028,GSM5033078,hsdSMR-CFT073,control,exponential phase
+GSE165421,SRR13520029,GSM5033079,hsdSMR-CFT073,control,exponential phase
+GSE165421,SRR13520030,GSM5033080,hsdSMR-CFT073,control,exponential phase
+GSE165421,SRR13519998,GSM5033048,wt,control,exponential phase
+GSE165421,SRR13519999,GSM5033049,wt,control,exponential phase
+GSE165421,SRR13520000,GSM5033050,wt,control,exponential phase
+GSE165421,SRR13520001,GSM5033051,wt,control,exponential phase
+GSE165421,SRR13520002,GSM5033052,wt,control,exponential phase
+GSE165421,SRR13520003,GSM5033053,wt,control,exponential phase
+GSE165421,SRR13520004,GSM5033054,wt,control,exponential phase
+GSE165421,SRR13520005,GSM5033055,wt,control,exponential phase
+GSE165421,SRR13520006,GSM5033056,wt,control,exponential phase
+GSE165421,SRR13520019,GSM5033069,delta hsdSMR,stressed,stationary phase
+GSE165421,SRR13520020,GSM5033070,delta hsdSMR,stressed,stationary phase
+GSE165421,SRR13520021,GSM5033071,delta hsdSMR,stressed,stationary phase
+GSE165421,SRR13520025,GSM5033075,hsdS-MG1655,stressed,stationary phase
+GSE165421,SRR13520026,GSM5033076,hsdS-MG1655,stressed,stationary phase
+GSE165421,SRR13520027,GSM5033077,hsdS-MG1655,stressed,stationary phase
+GSE165421,SRR13520037,GSM5033087,hsdS-UTI89,stressed,stationary phase
+GSE165421,SRR13520038,GSM5033088,hsdS-UTI89,stressed,stationary phase
+GSE165421,SRR13520039,GSM5033089,hsdS-UTI89,stressed,stationary phase
+GSE165421,SRR13520031,GSM5033081,hsdSMR-CFT073,stressed,stationary phase
+GSE165421,SRR13520032,GSM5033082,hsdSMR-CFT073,stressed,stationary phase
+GSE165421,SRR13520033,GSM5033083,hsdSMR-CFT073,stressed,stationary phase
+GSE165421,SRR13520007,GSM5033057,wt,stressed,stationary phase
+GSE165421,SRR13520008,GSM5033058,wt,stressed,stationary phase
+GSE165421,SRR13520009,GSM5033059,wt,stressed,stationary phase
+GSE165421,SRR13520010,GSM5033060,wt,stressed,stationary phase
+GSE165421,SRR13520011,GSM5033061,wt,stressed,stationary phase
+GSE165421,SRR13520012,GSM5033062,wt,stressed,stationary phase
+GSE165421,SRR13520013,GSM5033063,wt,stressed,stationary phase
+GSE165421,SRR13520014,GSM5033064,wt,stressed,stationary phase
+GSE165421,SRR13520015,GSM5033065,wt,stressed,stationary phase
+GSE191073,SRR17249535,GSM5738301,polysome fraction A,control,exponential phase
+GSE191073,SRR17249543,GSM5738294,polysome fraction A,control,exponential phase
+GSE191073,SRR17249551,GSM5738287,polysome fraction A,control,exponential phase
+GSE191073,SRR17249540,GSM5738302,polysome fraction B,control,exponential phase
+GSE191073,SRR17249549,GSM5738295,polysome fraction B,control,exponential phase
+GSE191073,SRR17249550,GSM5738288,polysome fraction B,control,exponential phase
+GSE191073,SRR17249534,GSM5738303,polysome fraction C,control,exponential phase
+GSE191073,SRR17249542,GSM5738296,polysome fraction C,control,exponential phase
+GSE191073,SRR17249546,GSM5738289,polysome fraction C,control,exponential phase
+GSE191073,SRR17249537,GSM5738297,polysome fraction D,control,exponential phase
+GSE191073,SRR17249541,GSM5738304,polysome fraction D,control,exponential phase
+GSE191073,SRR17249545,GSM5738290,polysome fraction D,control,exponential phase
+GSE191073,SRR17249533,GSM5738305,polysome fraction E,control,exponential phase
+GSE191073,SRR17249538,GSM5738298,polysome fraction E,control,exponential phase
+GSE191073,SRR17249547,GSM5738291,polysome fraction E,control,exponential phase
+GSE191073,SRR17249532,GSM5738306,polysome fraction F,control,exponential phase
+GSE191073,SRR17249536,GSM5738299,polysome fraction F,control,exponential phase
+GSE191073,SRR17249544,GSM5738292,polysome fraction F,control,exponential phase
+GSE191073,SRR17249528,GSM5738307,polysome fraction G,control,exponential phase
+GSE191073,SRR17249539,GSM5738300,polysome fraction G,control,exponential phase
+GSE191073,SRR17249548,GSM5738293,polysome fraction G,control,exponential phase
+GSE191073,SRR17249519,GSM5738315,polysome fraction A,stressed,stationary phase
+GSE191073,SRR17249523,GSM5738322,polysome fraction A,stressed,stationary phase
+GSE191073,SRR17249527,GSM5738308,polysome fraction A,stressed,stationary phase
+GSE191073,SRR17249515,GSM5738323,polysome fraction B,stressed,stationary phase
+GSE191073,SRR17249520,GSM5738316,polysome fraction B,stressed,stationary phase
+GSE191073,SRR17249529,GSM5738309,polysome fraction B,stressed,stationary phase
+GSE191073,SRR17249514,GSM5738324,polysome fraction C,stressed,stationary phase
+GSE191073,SRR17249518,GSM5738317,polysome fraction C,stressed,stationary phase
+GSE191073,SRR17249526,GSM5738310,polysome fraction C,stressed,stationary phase
+GSE191073,SRR17249512,GSM5738325,polysome fraction D,stressed,stationary phase
+GSE191073,SRR17249521,GSM5738318,polysome fraction D,stressed,stationary phase
+GSE191073,SRR17249530,GSM5738311,polysome fraction D,stressed,stationary phase
+GSE191073,SRR17249511,GSM5738326,polysome fraction E,stressed,stationary phase
+GSE191073,SRR17249517,GSM5738319,polysome fraction E,stressed,stationary phase
+GSE191073,SRR17249525,GSM5738312,polysome fraction E,stressed,stationary phase
+GSE191073,SRR17249513,GSM5738327,polysome fraction F,stressed,stationary phase
+GSE191073,SRR17249522,GSM5738320,polysome fraction F,stressed,stationary phase
+GSE191073,SRR17249531,GSM5738313,polysome fraction F,stressed,stationary phase
+GSE191073,SRR17249510,GSM5738328,polysome fraction G,stressed,stationary phase
+GSE191073,SRR17249516,GSM5738321,polysome fraction G,stressed,stationary phase
+GSE191073,SRR17249524,GSM5738314,polysome fraction G,stressed,stationary phase
+GSE221314,SRR22811783,GSM6858243,strain 1_1,control,0 uM paraquat
+GSE221314,SRR22811784,GSM6858242,strain 1_1,control,0 uM paraquat
+GSE221314,SRR22811777,GSM6858249,strain 1_2,control,0 uM paraquat
+GSE221314,SRR22811778,GSM6858248,strain 1_2,control,0 uM paraquat
+GSE221314,SRR22811771,GSM6858255,strain 1_3,control,0 uM paraquat
+GSE221314,SRR22811772,GSM6858254,strain 1_3,control,0 uM paraquat
+GSE221314,SRR22811731,GSM6858263,strain 1_4,control,0 uM paraquat
+GSE221314,SRR22811732,GSM6858262,strain 1_4,control,0 uM paraquat
+GSE221314,SRR22811769,GSM6858273,strain 2_1,control,0 uM paraquat
+GSE221314,SRR22811770,GSM6858272,strain 2_1,control,0 uM paraquat
+GSE221314,SRR22811763,GSM6858279,strain 2_2,control,0 uM paraquat
+GSE221314,SRR22811764,GSM6858278,strain 2_2,control,0 uM paraquat
+GSE221314,SRR22811757,GSM6858285,strain 2_3,control,0 uM paraquat
+GSE221314,SRR22811758,GSM6858284,strain 2_3,control,0 uM paraquat
+GSE221314,SRR22811719,GSM6858291,strain 3_0,control,0 uM paraquat
+GSE221314,SRR22811720,GSM6858290,strain 3_0,control,0 uM paraquat
+GSE221314,SRR22811713,GSM6858297,strain 3_1,control,0 uM paraquat
+GSE221314,SRR22811714,GSM6858296,strain 3_1,control,0 uM paraquat
+GSE221314,SRR22811707,GSM6858303,strain 3_2,control,0 uM paraquat
+GSE221314,SRR22811708,GSM6858302,strain 3_2,control,0 uM paraquat
+GSE221314,SRR22811753,GSM6858305,strain 3_2,control,0 uM paraquat
+GSE221314,SRR22811754,GSM6858304,strain 3_2,control,0 uM paraquat
+GSE221314,SRR22811745,GSM6858313,strain 3_3,control,0 uM paraquat
+GSE221314,SRR22811746,GSM6858312,strain 3_3,control,0 uM paraquat
+GSE221314,SRR22811747,GSM6858311,strain 3_3,control,0 uM paraquat
+GSE221314,SRR22811748,GSM6858310,strain 3_3,control,0 uM paraquat
+GSE221314,SRR22811739,GSM6858319,strain 3_4,control,0 uM paraquat
+GSE221314,SRR22811740,GSM6858318,strain 3_4,control,0 uM paraquat
+GSE221314,SRR22811785,GSM6858241,strain 1_0,stressed,750 uM paraquat
+GSE221314,SRR22811786,GSM6858240,strain 1_0,stressed,750 uM paraquat
+GSE221314,SRR22811779,GSM6858247,strain 1_1,stressed,750 uM paraquat
+GSE221314,SRR22811780,GSM6858246,strain 1_1,stressed,750 uM paraquat
+GSE221314,SRR22811781,GSM6858245,strain 1_1,stressed,250 uM paraquat
+GSE221314,SRR22811782,GSM6858244,strain 1_1,stressed,250 uM paraquat
+GSE221314,SRR22811773,GSM6858253,strain 1_2,stressed,750 uM paraquat
+GSE221314,SRR22811774,GSM6858252,strain 1_2,stressed,750 uM paraquat
+GSE221314,SRR22811775,GSM6858251,strain 1_2,stressed,250 uM paraquat
+GSE221314,SRR22811776,GSM6858250,strain 1_2,stressed,250 uM paraquat
+GSE221314,SRR22811733,GSM6858261,strain 1_3,stressed,750 uM paraquat
+GSE221314,SRR22811734,GSM6858260,strain 1_3,stressed,750 uM paraquat
+GSE221314,SRR22811735,GSM6858259,strain 1_3,stressed,250 uM paraquat
+GSE221314,SRR22811736,GSM6858258,strain 1_3,stressed,250 uM paraquat
+GSE221314,SRR22811737,GSM6858257,strain 1_3,stressed,250 uM paraquat
+GSE221314,SRR22811738,GSM6858256,strain 1_3,stressed,250 uM paraquat
+GSE221314,SRR22811725,GSM6858269,strain 1_4,stressed,750 uM paraquat
+GSE221314,SRR22811726,GSM6858268,strain 1_4,stressed,750 uM paraquat
+GSE221314,SRR22811727,GSM6858267,strain 1_4,stressed,750 uM paraquat
+GSE221314,SRR22811728,GSM6858266,strain 1_4,stressed,750 uM paraquat
+GSE221314,SRR22811729,GSM6858265,strain 1_4,stressed,250 uM paraquat
+GSE221314,SRR22811730,GSM6858264,strain 1_4,stressed,250 uM paraquat
+GSE221314,SRR22811723,GSM6858271,strain 2_0,stressed,750 uM paraquat
+GSE221314,SRR22811724,GSM6858270,strain 2_0,stressed,750 uM paraquat
+GSE221314,SRR22811765,GSM6858277,strain 2_1,stressed,750 uM paraquat
+GSE221314,SRR22811766,GSM6858276,strain 2_1,stressed,750 uM paraquat
+GSE221314,SRR22811767,GSM6858275,strain 2_1,stressed,250 uM paraquat
+GSE221314,SRR22811768,GSM6858274,strain 2_1,stressed,250 uM paraquat
+GSE221314,SRR22811759,GSM6858283,strain 2_2,stressed,750 uM paraquat
+GSE221314,SRR22811760,GSM6858282,strain 2_2,stressed,750 uM paraquat
+GSE221314,SRR22811761,GSM6858281,strain 2_2,stressed,250 uM paraquat
+GSE221314,SRR22811762,GSM6858280,strain 2_2,stressed,250 uM paraquat
+GSE221314,SRR22811721,GSM6858289,strain 2_3,stressed,750 uM paraquat
+GSE221314,SRR22811722,GSM6858288,strain 2_3,stressed,750 uM paraquat
+GSE221314,SRR22811755,GSM6858287,strain 2_3,stressed,250 uM paraquat
+GSE221314,SRR22811756,GSM6858286,strain 2_3,stressed,250 uM paraquat
+GSE221314,SRR22811715,GSM6858295,strain 3_0,stressed,750 uM paraquat
+GSE221314,SRR22811716,GSM6858294,strain 3_0,stressed,750 uM paraquat
+GSE221314,SRR22811717,GSM6858293,strain 3_0,stressed,250 uM paraquat
+GSE221314,SRR22811718,GSM6858292,strain 3_0,stressed,250 uM paraquat
+GSE221314,SRR22811709,GSM6858301,strain 3_1,stressed,750 uM paraquat
+GSE221314,SRR22811710,GSM6858300,strain 3_1,stressed,750 uM paraquat
+GSE221314,SRR22811711,GSM6858299,strain 3_1,stressed,250 uM paraquat
+GSE221314,SRR22811712,GSM6858298,strain 3_1,stressed,250 uM paraquat
+GSE221314,SRR22811749,GSM6858309,strain 3_2,stressed,750 uM paraquat
+GSE221314,SRR22811750,GSM6858308,strain 3_2,stressed,750 uM paraquat
+GSE221314,SRR22811751,GSM6858307,strain 3_2,stressed,250 uM paraquat
+GSE221314,SRR22811752,GSM6858306,strain 3_2,stressed,250 uM paraquat
+GSE221314,SRR22811741,GSM6858317,strain 3_3,stressed,750 uM paraquat
+GSE221314,SRR22811742,GSM6858316,strain 3_3,stressed,750 uM paraquat
+GSE221314,SRR22811743,GSM6858315,strain 3_3,stressed,250 uM paraquat
+GSE221314,SRR22811744,GSM6858314,strain 3_3,stressed,250 uM paraquat
+GSE221314,SRR22811703,GSM6858323,strain 3_4,stressed,750 uM paraquat
+GSE221314,SRR22811704,GSM6858322,strain 3_4,stressed,750 uM paraquat
+GSE221314,SRR22811705,GSM6858321,strain 3_4,stressed,250 uM paraquat
+GSE221314,SRR22811706,GSM6858320,strain 3_4,stressed,250 uM paraquat
+GSE224463,SRR23332580,GSM7024742,"rpoS mutant, high osmolarity experiment",control,"high osmolarity, 0 min"
+GSE224463,SRR23332708,GSM7024730,"rpoS mutant, high osmolarity experiment",control,"high osmolarity, 0 min"
+GSE224463,SRR23332736,GSM7024736,"rpoS mutant, high osmolarity experiment",control,"high osmolarity, 0 min"
+GSE224463,SRR23332568,GSM7024592,"rpoS mutant, low temperature experiment",control,"low temperature, 0 min"
+GSE224463,SRR23332586,GSM7024706,"rpoS mutant, low temperature experiment",control,"low temperature, 0 min"
+GSE224463,SRR23332627,GSM7024580,"rpoS mutant, low temperature experiment",control,"low temperature, 0 min"
+GSE224463,SRR23332633,GSM7024568,"rpoS mutant, low temperature experiment",control,"low temperature, 0 min"
+GSE224463,SRR23332641,GSM7024556,"rpoS mutant, low temperature experiment",control,"low temperature, 0 min"
+GSE224463,SRR23332642,GSM7024700,"rpoS mutant, low temperature experiment",control,"low temperature, 0 min"
+GSE224463,SRR23332669,GSM7024694,"rpoS mutant, low temperature experiment",control,"low temperature, 0 min"
+GSE224463,SRR23332591,GSM7024712,"rpoS mutant, stationary phase experiment",control,"stationary phase, 0 min"
+GSE224463,SRR23332599,GSM7024688,"rpoS mutant, stationary phase experiment",control,"stationary phase, 0 min"
+GSE224463,SRR23332712,GSM7024676,"rpoS mutant, stationary phase experiment",control,"stationary phase, 0 min"
+GSE224463,SRR23332717,GSM7024682,"rpoS mutant, stationary phase experiment",control,"stationary phase, 0 min"
+GSE224463,SRR23332738,GSM7024724,"rpoS mutant, stationary phase experiment",control,"stationary phase, 0 min"
+GSE224463,SRR23332744,GSM7024718,"rpoS mutant, stationary phase experiment",control,"stationary phase, 0 min"
+GSE224463,SRR23332603,GSM7024664,"wild type, high osmolarity experiment",control,"high osmolarity, 0 min"
+GSE224463,SRR23332650,GSM7024670,"wild type, high osmolarity experiment",control,"high osmolarity, 0 min"
+GSE224463,SRR23332653,GSM7024658,"wild type, high osmolarity experiment",control,"high osmolarity, 0 min"
+GSE224463,SRR23332565,GSM7024586,"wild type, low temperature experiment",control,"low temperature, 0 min"
+GSE224463,SRR23332575,GSM7024574,"wild type, low temperature experiment",control,"low temperature, 0 min"
+GSE224463,SRR23332611,GSM7024628,"wild type, low temperature experiment",control,"low temperature, 0 min"
+GSE224463,SRR23332635,GSM7024562,"wild type, low temperature experiment",control,"low temperature, 0 min"
+GSE224463,SRR23332659,GSM7024634,"wild type, low temperature experiment",control,"low temperature, 0 min"
+GSE224463,SRR23332695,GSM7024598,"wild type, low temperature experiment",control,"low temperature, 0 min"
+GSE224463,SRR23332728,GSM7024622,"wild type, low temperature experiment",control,"low temperature, 0 min"
+GSE224463,SRR23332613,GSM7024616,"wild type, stationary phase experiment",control,"stationary phase, 0 min"
+GSE224463,SRR23332621,GSM7024604,"wild type, stationary phase experiment",control,"stationary phase, 0 min"
+GSE224463,SRR23332685,GSM7024640,"wild type, stationary phase experiment",control,"stationary phase, 0 min"
+GSE224463,SRR23332692,GSM7024610,"wild type, stationary phase experiment",control,"stationary phase, 0 min"
+GSE224463,SRR23332722,GSM7024652,"wild type, stationary phase experiment",control,"stationary phase, 0 min"
+GSE224463,SRR23332727,GSM7024646,"wild type, stationary phase experiment",control,"stationary phase, 0 min"
+GSE224463,SRR23332578,GSM7024735,"rpoS mutant, high osmolarity experiment",stressed,"high osmolarity, 180 min"
+GSE224463,SRR23332579,GSM7024734,"rpoS mutant, high osmolarity experiment",stressed,"high osmolarity, 120 min"
+GSE224463,SRR23332581,GSM7024741,"rpoS mutant, high osmolarity experiment",stressed,"high osmolarity, 180 min"
+GSE224463,SRR23332582,GSM7024740,"rpoS mutant, high osmolarity experiment",stressed,"high osmolarity, 120 min"
+GSE224463,SRR23332583,GSM7024739,"rpoS mutant, high osmolarity experiment",stressed,"high osmolarity, 90 min"
+GSE224463,SRR23332705,GSM7024733,"rpoS mutant, high osmolarity experiment",stressed,"high osmolarity, 90 min"
+GSE224463,SRR23332706,GSM7024732,"rpoS mutant, high osmolarity experiment",stressed,"high osmolarity, 60 min"
+GSE224463,SRR23332707,GSM7024731,"rpoS mutant, high osmolarity experiment",stressed,"high osmolarity, 30 min"
+GSE224463,SRR23332729,GSM7024746,"rpoS mutant, high osmolarity experiment",stressed,"high osmolarity, 120 min"
+GSE224463,SRR23332730,GSM7024745,"rpoS mutant, high osmolarity experiment",stressed,"high osmolarity, 90 min"
+GSE224463,SRR23332731,GSM7024744,"rpoS mutant, high osmolarity experiment",stressed,"high osmolarity, 60 min"
+GSE224463,SRR23332732,GSM7024743,"rpoS mutant, high osmolarity experiment",stressed,"high osmolarity, 30 min"
+GSE224463,SRR23332733,GSM7024747,"rpoS mutant, high osmolarity experiment",stressed,"high osmolarity, 180 min"
+GSE224463,SRR23332734,GSM7024738,"rpoS mutant, high osmolarity experiment",stressed,"high osmolarity, 60 min"
+GSE224463,SRR23332735,GSM7024737,"rpoS mutant, high osmolarity experiment",stressed,"high osmolarity, 30 min"
+GSE224463,SRR23332566,GSM7024594,"rpoS mutant, low temperature experiment",stressed,"low temperature, 180 min"
+GSE224463,SRR23332567,GSM7024593,"rpoS mutant, low temperature experiment",stressed,"low temperature, 120 min"
+GSE224463,SRR23332570,GSM7024569,"rpoS mutant, low temperature experiment",stressed,"low temperature, 120 min"
+GSE224463,SRR23332571,GSM7024570,"rpoS mutant, low temperature experiment",stressed,"low temperature, 180 min"
+GSE224463,SRR23332572,GSM7024571,"rpoS mutant, low temperature experiment",stressed,"low temperature, 240 min"
+GSE224463,SRR23332573,GSM7024572,"rpoS mutant, low temperature experiment",stressed,"low temperature, 300 min"
+GSE224463,SRR23332574,GSM7024573,"rpoS mutant, low temperature experiment",stressed,"low temperature, 90 min"
+GSE224463,SRR23332587,GSM7024705,"rpoS mutant, low temperature experiment",stressed,"low temperature, 150 min"
+GSE224463,SRR23332592,GSM7024711,"rpoS mutant, low temperature experiment",stressed,"low temperature, 150 min"
+GSE224463,SRR23332593,GSM7024710,"rpoS mutant, low temperature experiment",stressed,"low temperature, 120 min"
+GSE224463,SRR23332618,GSM7024597,"rpoS mutant, low temperature experiment",stressed,"low temperature, 90 min"
+GSE224463,SRR23332619,GSM7024596,"rpoS mutant, low temperature experiment",stressed,"low temperature, 300 min"
+GSE224463,SRR23332620,GSM7024595,"rpoS mutant, low temperature experiment",stressed,"low temperature, 240 min"
+GSE224463,SRR23332626,GSM7024581,"rpoS mutant, low temperature experiment",stressed,"low temperature, 120 min"
+GSE224463,SRR23332636,GSM7024561,"rpoS mutant, low temperature experiment",stressed,"low temperature, 90 min"
+GSE224463,SRR23332637,GSM7024560,"rpoS mutant, low temperature experiment",stressed,"low temperature, 300 min"
+GSE224463,SRR23332638,GSM7024559,"rpoS mutant, low temperature experiment",stressed,"low temperature, 240 min"
+GSE224463,SRR23332639,GSM7024558,"rpoS mutant, low temperature experiment",stressed,"low temperature, 180 min"
+GSE224463,SRR23332640,GSM7024557,"rpoS mutant, low temperature experiment",stressed,"low temperature, 120 min"
+GSE224463,SRR23332643,GSM7024699,"rpoS mutant, low temperature experiment",stressed,"low temperature, 150 min"
+GSE224463,SRR23332644,GSM7024698,"rpoS mutant, low temperature experiment",stressed,"low temperature, 120 min"
+GSE224463,SRR23332645,GSM7024697,"rpoS mutant, low temperature experiment",stressed,"low temperature, 90 min"
+GSE224463,SRR23332664,GSM7024709,"rpoS mutant, low temperature experiment",stressed,"low temperature, 90 min"
+GSE224463,SRR23332665,GSM7024708,"rpoS mutant, low temperature experiment",stressed,"low temperature, 60 min"
+GSE224463,SRR23332666,GSM7024707,"rpoS mutant, low temperature experiment",stressed,"low temperature, 30 min"
+GSE224463,SRR23332667,GSM7024696,"rpoS mutant, low temperature experiment",stressed,"low temperature, 60 min"
+GSE224463,SRR23332668,GSM7024695,"rpoS mutant, low temperature experiment",stressed,"low temperature, 30 min"
+GSE224463,SRR23332670,GSM7024704,"rpoS mutant, low temperature experiment",stressed,"low temperature, 120 min"
+GSE224463,SRR23332671,GSM7024703,"rpoS mutant, low temperature experiment",stressed,"low temperature, 90 min"
+GSE224463,SRR23332700,GSM7024585,"rpoS mutant, low temperature experiment",stressed,"low temperature, 90 min"
+GSE224463,SRR23332701,GSM7024584,"rpoS mutant, low temperature experiment",stressed,"low temperature, 300 min"
+GSE224463,SRR23332702,GSM7024583,"rpoS mutant, low temperature experiment",stressed,"low temperature, 240 min"
+GSE224463,SRR23332703,GSM7024582,"rpoS mutant, low temperature experiment",stressed,"low temperature, 180 min"
+GSE224463,SRR23332745,GSM7024702,"rpoS mutant, low temperature experiment",stressed,"low temperature, 60 min"
+GSE224463,SRR23332746,GSM7024701,"rpoS mutant, low temperature experiment",stressed,"low temperature, 30 min"
+GSE224463,SRR23332584,GSM7024728,"rpoS mutant, stationary phase experiment",stressed,"stationary phase, 240 min"
+GSE224463,SRR23332585,GSM7024727,"rpoS mutant, stationary phase experiment",stressed,"stationary phase, 180 min"
+GSE224463,SRR23332588,GSM7024715,"rpoS mutant, stationary phase experiment",stressed,"stationary phase, 180 min"
+GSE224463,SRR23332589,GSM7024714,"rpoS mutant, stationary phase experiment",stressed,"stationary phase, 120 min"
+GSE224463,SRR23332590,GSM7024713,"rpoS mutant, stationary phase experiment",stressed,"stationary phase, 90 min"
+GSE224463,SRR23332594,GSM7024693,"rpoS mutant, stationary phase experiment",stressed,"stationary phase, 150 min"
+GSE224463,SRR23332595,GSM7024692,"rpoS mutant, stationary phase experiment",stressed,"stationary phase, 120 min"
+GSE224463,SRR23332596,GSM7024691,"rpoS mutant, stationary phase experiment",stressed,"stationary phase, 90 min"
+GSE224463,SRR23332597,GSM7024690,"rpoS mutant, stationary phase experiment",stressed,"stationary phase, 60 min"
+GSE224463,SRR23332598,GSM7024689,"rpoS mutant, stationary phase experiment",stressed,"stationary phase, 30 min"
+GSE224463,SRR23332600,GSM7024687,"rpoS mutant, stationary phase experiment",stressed,"stationary phase, 150 min"
+GSE224463,SRR23332601,GSM7024686,"rpoS mutant, stationary phase experiment",stressed,"stationary phase, 120 min"
+GSE224463,SRR23332646,GSM7024685,"rpoS mutant, stationary phase experiment",stressed,"stationary phase, 90 min"
+GSE224463,SRR23332647,GSM7024684,"rpoS mutant, stationary phase experiment",stressed,"stationary phase, 60 min"
+GSE224463,SRR23332672,GSM7024679,"rpoS mutant, stationary phase experiment",stressed,"stationary phase, 90 min"
+GSE224463,SRR23332673,GSM7024678,"rpoS mutant, stationary phase experiment",stressed,"stationary phase, 60 min"
+GSE224463,SRR23332674,GSM7024677,"rpoS mutant, stationary phase experiment",stressed,"stationary phase, 30 min"
+GSE224463,SRR23332704,GSM7024726,"rpoS mutant, stationary phase experiment",stressed,"stationary phase, 120 min"
+GSE224463,SRR23332709,GSM7024729,"rpoS mutant, stationary phase experiment",stressed,"stationary phase, 300 min"
+GSE224463,SRR23332710,GSM7024717,"rpoS mutant, stationary phase experiment",stressed,"stationary phase, 300 min"
+GSE224463,SRR23332711,GSM7024716,"rpoS mutant, stationary phase experiment",stressed,"stationary phase, 240 min"
+GSE224463,SRR23332714,GSM7024683,"rpoS mutant, stationary phase experiment",stressed,"stationary phase, 30 min"
+GSE224463,SRR23332718,GSM7024681,"rpoS mutant, stationary phase experiment",stressed,"stationary phase, 150 min"
+GSE224463,SRR23332719,GSM7024680,"rpoS mutant, stationary phase experiment",stressed,"stationary phase, 120 min"
+GSE224463,SRR23332737,GSM7024725,"rpoS mutant, stationary phase experiment",stressed,"stationary phase, 90 min"
+GSE224463,SRR23332739,GSM7024723,"rpoS mutant, stationary phase experiment",stressed,"stationary phase, 300 min"
+GSE224463,SRR23332740,GSM7024722,"rpoS mutant, stationary phase experiment",stressed,"stationary phase, 240 min"
+GSE224463,SRR23332741,GSM7024721,"rpoS mutant, stationary phase experiment",stressed,"stationary phase, 180 min"
+GSE224463,SRR23332742,GSM7024720,"rpoS mutant, stationary phase experiment",stressed,"stationary phase, 120 min"
+GSE224463,SRR23332743,GSM7024719,"rpoS mutant, stationary phase experiment",stressed,"stationary phase, 90 min"
+GSE224463,SRR23332602,GSM7024665,"wild type, high osmolarity experiment",stressed,"high osmolarity, 30 min"
+GSE224463,SRR23332604,GSM7024661,"wild type, high osmolarity experiment",stressed,"high osmolarity, 90 min"
+GSE224463,SRR23332605,GSM7024660,"wild type, high osmolarity experiment",stressed,"high osmolarity, 60 min"
+GSE224463,SRR23332648,GSM7024663,"wild type, high osmolarity experiment",stressed,"high osmolarity, 180 min"
+GSE224463,SRR23332649,GSM7024662,"wild type, high osmolarity experiment",stressed,"high osmolarity, 120 min"
+GSE224463,SRR23332651,GSM7024669,"wild type, high osmolarity experiment",stressed,"high osmolarity, 180 min"
+GSE224463,SRR23332652,GSM7024659,"wild type, high osmolarity experiment",stressed,"high osmolarity, 30 min"
+GSE224463,SRR23332675,GSM7024668,"wild type, high osmolarity experiment",stressed,"high osmolarity, 120 min"
+GSE224463,SRR23332676,GSM7024667,"wild type, high osmolarity experiment",stressed,"high osmolarity, 90 min"
+GSE224463,SRR23332677,GSM7024666,"wild type, high osmolarity experiment",stressed,"high osmolarity, 60 min"
+GSE224463,SRR23332678,GSM7024672,"wild type, high osmolarity experiment",stressed,"high osmolarity, 60 min"
+GSE224463,SRR23332679,GSM7024671,"wild type, high osmolarity experiment",stressed,"high osmolarity, 30 min"
+GSE224463,SRR23332713,GSM7024675,"wild type, high osmolarity experiment",stressed,"high osmolarity, 180 min"
+GSE224463,SRR23332715,GSM7024674,"wild type, high osmolarity experiment",stressed,"high osmolarity, 120 min"
+GSE224463,SRR23332716,GSM7024673,"wild type, high osmolarity experiment",stressed,"high osmolarity, 90 min"
+GSE224463,SRR23332562,GSM7024599,"wild type, low temperature experiment",stressed,"low temperature, 120 min"
+GSE224463,SRR23332563,GSM7024588,"wild type, low temperature experiment",stressed,"low temperature, 180 min"
+GSE224463,SRR23332564,GSM7024587,"wild type, low temperature experiment",stressed,"low temperature, 120 min"
+GSE224463,SRR23332569,GSM7024591,"wild type, low temperature experiment",stressed,"low temperature, 90 min"
+GSE224463,SRR23332576,GSM7024575,"wild type, low temperature experiment",stressed,"low temperature, 120 min"
+GSE224463,SRR23332577,GSM7024563,"wild type, low temperature experiment",stressed,"low temperature, 120 min"
+GSE224463,SRR23332610,GSM7024629,"wild type, low temperature experiment",stressed,"low temperature, 30 min"
+GSE224463,SRR23332614,GSM7024625,"wild type, low temperature experiment",stressed,"low temperature, 90 min"
+GSE224463,SRR23332616,GSM7024624,"wild type, low temperature experiment",stressed,"low temperature, 60 min"
+GSE224463,SRR23332617,GSM7024623,"wild type, low temperature experiment",stressed,"low temperature, 30 min"
+GSE224463,SRR23332622,GSM7024603,"wild type, low temperature experiment",stressed,"low temperature, 90 min"
+GSE224463,SRR23332623,GSM7024602,"wild type, low temperature experiment",stressed,"low temperature, 300 min"
+GSE224463,SRR23332624,GSM7024601,"wild type, low temperature experiment",stressed,"low temperature, 240 min"
+GSE224463,SRR23332625,GSM7024600,"wild type, low temperature experiment",stressed,"low temperature, 180 min"
+GSE224463,SRR23332628,GSM7024579,"wild type, low temperature experiment",stressed,"low temperature, 90 min"
+GSE224463,SRR23332629,GSM7024578,"wild type, low temperature experiment",stressed,"low temperature, 300 min"
+GSE224463,SRR23332630,GSM7024565,"wild type, low temperature experiment",stressed,"low temperature, 240 min"
+GSE224463,SRR23332631,GSM7024566,"wild type, low temperature experiment",stressed,"low temperature, 300 min"
+GSE224463,SRR23332632,GSM7024567,"wild type, low temperature experiment",stressed,"low temperature, 90 min"
+GSE224463,SRR23332634,GSM7024564,"wild type, low temperature experiment",stressed,"low temperature, 180 min"
+GSE224463,SRR23332656,GSM7024626,"wild type, low temperature experiment",stressed,"low temperature, 120 min"
+GSE224463,SRR23332657,GSM7024636,"wild type, low temperature experiment",stressed,"low temperature, 60 min"
+GSE224463,SRR23332658,GSM7024635,"wild type, low temperature experiment",stressed,"low temperature, 30 min"
+GSE224463,SRR23332660,GSM7024633,"wild type, low temperature experiment",stressed,"low temperature, 150 min"
+GSE224463,SRR23332661,GSM7024632,"wild type, low temperature experiment",stressed,"low temperature, 120 min"
+GSE224463,SRR23332662,GSM7024631,"wild type, low temperature experiment",stressed,"low temperature, 90 min"
+GSE224463,SRR23332663,GSM7024630,"wild type, low temperature experiment",stressed,"low temperature, 60 min"
+GSE224463,SRR23332686,GSM7024639,"wild type, low temperature experiment",stressed,"low temperature, 150 min"
+GSE224463,SRR23332687,GSM7024627,"wild type, low temperature experiment",stressed,"low temperature, 150 min"
+GSE224463,SRR23332696,GSM7024590,"wild type, low temperature experiment",stressed,"low temperature, 300 min"
+GSE224463,SRR23332697,GSM7024589,"wild type, low temperature experiment",stressed,"low temperature, 240 min"
+GSE224463,SRR23332698,GSM7024577,"wild type, low temperature experiment",stressed,"low temperature, 240 min"
+GSE224463,SRR23332699,GSM7024576,"wild type, low temperature experiment",stressed,"low temperature, 180 min"
+GSE224463,SRR23332725,GSM7024638,"wild type, low temperature experiment",stressed,"low temperature, 120 min"
+GSE224463,SRR23332726,GSM7024637,"wild type, low temperature experiment",stressed,"low temperature, 90 min"
+GSE224463,SRR23332555,GSM7024621,"wild type, stationary phase experiment",stressed,"stationary phase, 150 min"
+GSE224463,SRR23332556,GSM7024620,"wild type, stationary phase experiment",stressed,"stationary phase, 120 min"
+GSE224463,SRR23332557,GSM7024619,"wild type, stationary phase experiment",stressed,"stationary phase, 90 min"
+GSE224463,SRR23332558,GSM7024618,"wild type, stationary phase experiment",stressed,"stationary phase, 60 min"
+GSE224463,SRR23332559,GSM7024607,"wild type, stationary phase experiment",stressed,"stationary phase, 90 min"
+GSE224463,SRR23332560,GSM7024606,"wild type, stationary phase experiment",stressed,"stationary phase, 60 min"
+GSE224463,SRR23332561,GSM7024605,"wild type, stationary phase experiment",stressed,"stationary phase, 30 min"
+GSE224463,SRR23332606,GSM7024649,"wild type, stationary phase experiment",stressed,"stationary phase, 180 min"
+GSE224463,SRR23332607,GSM7024648,"wild type, stationary phase experiment",stressed,"stationary phase, 120 min"
+GSE224463,SRR23332608,GSM7024647,"wild type, stationary phase experiment",stressed,"stationary phase, 90 min"
+GSE224463,SRR23332609,GSM7024655,"wild type, stationary phase experiment",stressed,"stationary phase, 180 min"
+GSE224463,SRR23332612,GSM7024617,"wild type, stationary phase experiment",stressed,"stationary phase, 30 min"
+GSE224463,SRR23332615,GSM7024615,"wild type, stationary phase experiment",stressed,"stationary phase, 150 min"
+GSE224463,SRR23332654,GSM7024657,"wild type, stationary phase experiment",stressed,"stationary phase, 300 min"
+GSE224463,SRR23332655,GSM7024656,"wild type, stationary phase experiment",stressed,"stationary phase, 240 min"
+GSE224463,SRR23332681,GSM7024644,"wild type, stationary phase experiment",stressed,"stationary phase, 240 min"
+GSE224463,SRR23332682,GSM7024643,"wild type, stationary phase experiment",stressed,"stationary phase, 180 min"
+GSE224463,SRR23332683,GSM7024642,"wild type, stationary phase experiment",stressed,"stationary phase, 120 min"
+GSE224463,SRR23332684,GSM7024641,"wild type, stationary phase experiment",stressed,"stationary phase, 90 min"
+GSE224463,SRR23332688,GSM7024614,"wild type, stationary phase experiment",stressed,"stationary phase, 120 min"
+GSE224463,SRR23332689,GSM7024613,"wild type, stationary phase experiment",stressed,"stationary phase, 90 min"
+GSE224463,SRR23332690,GSM7024612,"wild type, stationary phase experiment",stressed,"stationary phase, 60 min"
+GSE224463,SRR23332691,GSM7024611,"wild type, stationary phase experiment",stressed,"stationary phase, 30 min"
+GSE224463,SRR23332693,GSM7024609,"wild type, stationary phase experiment",stressed,"stationary phase, 150 min"
+GSE224463,SRR23332694,GSM7024608,"wild type, stationary phase experiment",stressed,"stationary phase, 120 min"
+GSE224463,SRR23332720,GSM7024654,"wild type, stationary phase experiment",stressed,"stationary phase, 120 min"
+GSE224463,SRR23332721,GSM7024653,"wild type, stationary phase experiment",stressed,"stationary phase, 90 min"
+GSE224463,SRR23332723,GSM7024651,"wild type, stationary phase experiment",stressed,"stationary phase, 300 min"
+GSE224463,SRR23332724,GSM7024650,"wild type, stationary phase experiment",stressed,"stationary phase, 240 min"
+GSE74809,SRR2932637,GSM1933954,Wild-type,control,early exponential phase
+GSE74809,SRR2932638,GSM1933955,Wild-type,control,early exponential phase
+GSE74809,SRR2932647,GSM1933964,Wild-type,control,mid-exponential phase
+GSE74809,SRR2932648,GSM1933965,Wild-type,control,mid-exponential phase
+GSE74809,SRR2932645,GSM1933962,del rpoS,control,early exponential phase
+GSE74809,SRR2932646,GSM1933963,del rpoS,control,early exponential phase
+GSE74809,SRR2932655,GSM1933972,del rpoS,control,mid-exponential phase
+GSE74809,SRR2932656,GSM1933973,del rpoS,control,mid-exponential phase
+GSE74809,SRR2932639,GSM1933956,del rsd,control,early exponential phase
+GSE74809,SRR2932640,GSM1933957,del rsd,control,early exponential phase
+GSE74809,SRR2932649,GSM1933966,del rsd,control,mid-exponential phase
+GSE74809,SRR2932650,GSM1933967,del rsd,control,mid-exponential phase
+GSE74809,SRR2932643,GSM1933960,del rsd; del ssrS,control,early exponential phase
+GSE74809,SRR2932644,GSM1933961,del rsd; del ssrS,control,early exponential phase
+GSE74809,SRR2932653,GSM1933970,del rsd; del ssrS,control,mid-exponential phase
+GSE74809,SRR2932654,GSM1933971,del rsd; del ssrS,control,mid-exponential phase
+GSE74809,SRR2932641,GSM1933958,del ssrS,control,early exponential phase
+GSE74809,SRR2932642,GSM1933959,del ssrS,control,early exponential phase
+GSE74809,SRR2932651,GSM1933968,del ssrS,control,mid-exponential phase
+GSE74809,SRR2932652,GSM1933969,del ssrS,control,mid-exponential phase
+GSE74809,SRR2932667,GSM1933984,Wild-type,stressed,stationary phase
+GSE74809,SRR2932668,GSM1933985,Wild-type,stressed,stationary phase
+GSE74809,SRR2932677,GSM1933994,Wild-type,stressed,late stationary phase
+GSE74809,SRR2932678,GSM1933995,Wild-type,stressed,late stationary phase
+GSE74809,SRR2932675,GSM1933992,del rpoS,stressed,stationary phase
+GSE74809,SRR2932676,GSM1933993,del rpoS,stressed,stationary phase
+GSE74809,SRR2932685,GSM1934002,del rpoS,stressed,late stationary phase
+GSE74809,SRR2932686,GSM1934003,del rpoS,stressed,late stationary phase
+GSE74809,SRR2932669,GSM1933986,del rsd,stressed,stationary phase
+GSE74809,SRR2932670,GSM1933987,del rsd,stressed,stationary phase
+GSE74809,SRR2932679,GSM1933996,del rsd,stressed,late stationary phase
+GSE74809,SRR2932680,GSM1933997,del rsd,stressed,late stationary phase
+GSE74809,SRR2932673,GSM1933990,del rsd; del ssrS,stressed,stationary phase
+GSE74809,SRR2932674,GSM1933991,del rsd; del ssrS,stressed,stationary phase
+GSE74809,SRR2932683,GSM1934000,del rsd; del ssrS,stressed,late stationary phase
+GSE74809,SRR2932684,GSM1934001,del rsd; del ssrS,stressed,late stationary phase
+GSE74809,SRR2932671,GSM1933988,del ssrS,stressed,stationary phase
+GSE74809,SRR2932672,GSM1933989,del ssrS,stressed,stationary phase
+GSE74809,SRR2932681,GSM1933998,del ssrS,stressed,late stationary phase
+GSE74809,SRR2932682,GSM1933999,del ssrS,stressed,late stationary phase

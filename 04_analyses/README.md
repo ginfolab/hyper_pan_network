@@ -40,6 +40,8 @@ In both benchmarks a term or complex is matched only by a unit or gene-order blo
 | `dataset_covariates.py` | Technical and design covariates (sample count, strain, mapping rate, sequencing depth, experimental design) against the Figure 6 clades and modularity |
 | `TableS6.py` | Table S6: Q_c of each unit in each dataset, with clade and region |
 | `clade1_subsampling.py` (with `subsampling_network.c`) | Q_c of the Clade 1 datasets after random reduction to the sample counts of Clade 3 |
+| `control_and_stressed_samples.py` (with `control_and_stressed_network.c`) | Networks from control samples only, stressed samples only and equal mixtures of both, in eight series |
+| `control_and_stressed_samples.csv` | Control and stressed samples of the eight series: run, GEO sample, strain and condition |
 | `geo_categories_vs_clades.py` | Experimental conditions of each series (genotype, time, medium, treatment, library), assigned from the GEO sample characteristics by a fixed rule, tested against the clades |
 | `download_geo_sample_records.sh` | Downloads the GEO sample records used by `geo_categories_vs_clades.py` |
 | `geo_categories_per_dataset.csv` | Output of `geo_categories_vs_clades.py` (Table S1) |

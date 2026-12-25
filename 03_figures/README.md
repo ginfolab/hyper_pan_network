@@ -95,7 +95,8 @@ Rscript region_enrichment.R nodes.csv core_genes.txt ../../07_Annotation/Ec_gene
 |---|---|
 | `FigureS9B_edge_counts.R` | Per-dataset IM / IG / CG / Acc edge strength and Q_c for the 666 units (run first) |
 | `S9B_common.R` | Shared setup (sourced by the scripts below) |
-| `S9B_growth_partial.R` | Edge strengths after removing a shared growth axis |
+| `S9B_growth_partial.R` | Edge strengths after removing a shared growth axis (ribosomal-protein genes; with `PROXY=PC1` the first principal component) |
+| `growth_proxy_models.R` | Mixed models of the edge types in the original networks and without either growth proxy |
 | `S9B_permutation_null.R` | Label-permutation null for the clade differences |
 | `S9B_degree_preserving_null.c`, `S9B_degree_preserving_null.py` | Degree-preserving null of the dataset networks, label-permutation null for every region |
 | `S9B_modularity_split.py` | Split of the modularity difference between clades into within-unit, network-size and expectation parts; size of each dataset network |
